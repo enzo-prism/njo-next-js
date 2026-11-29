@@ -1,5 +1,13 @@
 import { type CSSProperties } from "react";
-import { GoldFlurry, SeasonPlay } from "@/components/seasonal/season-client";
+import {
+  AmbientToggle,
+  GoldFlurry,
+  Medallion,
+  SeasonPlay,
+  StarMap,
+} from "@/components/seasonal/season-client";
+
+export { AvatarLaurel } from "@/components/seasonal/season-client";
 
 /*
  * Homepage pieces of the December "Season's Greetings" layer: gold foil, evergreen and warm light
@@ -11,38 +19,55 @@ import { GoldFlurry, SeasonPlay } from "@/components/seasonal/season-client";
  * "Seasonal layer".
  */
 
-/** "Season's Greetings" chip at the top of the home hero. */
+/**
+ * The hero greeting row: a navy chip with the greeting set in the brand's
+ * serif in gold foil (it reads "Merry Christmas" on Dec 24-25 and "Happy New
+ * Year" from Dec 26), the pause control for the looping decorations, and,
+ * below the desktop breakpoint, the compact star chart tucked into the
+ * hero's top-right corner. Greeting only: no hours, offers or claims.
+ */
 export function SeasonGreeting() {
+  const from = (
+    <span className="hidden lg:inline"> from Dr. Njo &amp; the Dental Strategies team</span>
+  );
   return (
-    <p className="njo-season-only njo-greeting">
-      <span aria-hidden="true" className="njo-art njo-art-sprig njo-greeting-sprig" />
-      <span>
-        Season&rsquo;s Greetings<span className="hidden sm:inline"> from Dr. Njo &amp; the Dental Strategies team</span>
-      </span>
-    </p>
+    <div className="njo-season-only njo-greeting-row">
+      <p className="njo-greeting">
+        <span aria-hidden="true" className="njo-art njo-art-star njo-greeting-star" />
+        <span className="njo-greeting-text">
+          <span className="njo-phase-advent">Season&rsquo;s Greetings{from}</span>
+          <span className="njo-phase-eve">Merry Christmas{from}</span>
+          <span className="njo-phase-newyear">Happy New Year{from}</span>
+        </span>
+      </p>
+      <AmbientToggle />
+      <StarMap variant="compact" />
+    </div>
   );
 }
 
-const SPARKLES: readonly CSSProperties[] = [
-  { top: "-10%", left: "-8%", width: 18, animationDelay: "2s" },
-  { top: "16%", right: "-4%", width: 12, animationDelay: "2.45s" },
-  { top: "-16%", left: "62%", width: 14, animationDelay: "2.8s" },
-];
-
 /**
- * The hero's signature moment: a gold-foil mat traces around the photo,
- * then an evergreen wreath bound in gold ribbon sweeps into being over a
- * corner of the frame, its bow ties on, and three foil sparkles wink.
- * Render inside the photo column's `relative` wrapper.
+ * The hero's signature: a gilt foil frame that wraps the photo slideshow
+ * (with a slow light sweep across the foil), a gold star chart of the
+ * December sky above it, warm light pooling on the photo at dusk and night,
+ * and a lit medallion on the frame's corner. Render inside the photo
+ * column's `relative` wrapper.
  */
 export function HeroWreath() {
   return (
-    <div aria-hidden="true" className="njo-season-only">
-      <span className="njo-frame" />
-      <span className="njo-art njo-art-constellation njo-constellation" />
+    <div aria-hidden="true" className="njo-season-only njo-hero-art">
+      <span className="njo-frame-glow" />
+      <span className="njo-frame">
+        <span className="njo-frame-sheen" />
+        <span className="njo-frame-sheen njo-frame-sheen-ambient" />
+      </span>
+      <span className="njo-pool" />
+      <StarMap variant="wide" />
+      {NEW_YEAR_GLINTS.map((style, index) => (
+        <span key={index} className="njo-art njo-art-star njo-ny-glint" style={style} />
+      ))}
       <span className="njo-wreath-seal">
-        <span className="njo-art njo-art-wreath njo-wreath" />
-        <span className="njo-art njo-art-bow njo-bow" />
+        <Medallion />
         {SPARKLES.map((style, index) => (
           <span key={index} className="njo-art njo-art-star njo-sparkle" style={style} />
         ))}
@@ -50,6 +75,18 @@ export function HeroWreath() {
     </div>
   );
 }
+
+// New Year week: champagne glints on the frame's corners.
+const NEW_YEAR_GLINTS: readonly CSSProperties[] = [
+  { top: -22, left: -20, width: 26, animationDelay: "0s" },
+  { top: 18, left: -30, width: 14, animationDelay: "1.1s" },
+  { top: -30, right: 46, width: 16, animationDelay: "0.6s" },
+];
+
+const SPARKLES: readonly CSSProperties[] = [
+  { top: "-8%", left: "-6%", width: 18, animationDelay: "2s" },
+  { top: "14%", right: "-6%", width: 12, animationDelay: "2.45s" },
+];
 
 /** Two ornaments that drop in on their threads from the top of the stats
  *  band (desktop only, in the band's top padding). */

@@ -54,6 +54,7 @@ import { getPreviousEventPrograms, getUpcomingEventPrograms } from "@/data/event
 import { buildResourceArticlePath, resourceArticles } from "@/data/resource-articles";
 import { CONTACT_PATH } from "@/config/site";
 import {
+  AvatarLaurel,
   ClosingBandLights,
   HeroWreath,
   SeasonGreeting,
@@ -171,15 +172,19 @@ export default function Home({
           <div className="space-y-7">
             <SeasonGreeting />
             <div className="flex items-center gap-3">
-              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border shadow-sm">
-                <Image
-                  src="/dr-njo-headshot.webp"
-                  alt="Michael Njo, DDS — professional headshot"
-                  fill
-                  sizes="48px"
-                  className="object-cover object-top"
-                  priority
-                />
+              <span className="relative h-12 w-12 shrink-0">
+                <span className="relative block h-12 w-12 overflow-hidden rounded-full border border-border shadow-sm">
+                  <Image
+                    src="/dr-njo-headshot.webp"
+                    alt="Michael Njo, DDS — professional headshot"
+                    fill
+                    sizes="48px"
+                    className="object-cover object-top"
+                    priority
+                  />
+                </span>
+                {/* December seasonal layer: laurel ring (hidden out of season). */}
+                <AvatarLaurel />
               </span>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
                 Michael Njo, DDS · Dental Strategies

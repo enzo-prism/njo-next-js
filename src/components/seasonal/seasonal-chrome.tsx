@@ -24,16 +24,30 @@ export function HeaderSparkle() {
   return <span aria-hidden="true" className="njo-season-only njo-art njo-art-star njo-header-sparkle" />;
 }
 
-/** Garland and greeting at the top of the site footer (all routes; no JS). */
+/** Garland and greeting at the top of the site footer (all routes; no JS).
+ *  The copy follows the phase: Season's Greetings, Merry Christmas on
+ *  Dec 24-25, Happy New Year from Dec 26. */
 export function FooterGreeting() {
   return (
     <div className="njo-season-only njo-footer-greeting">
       <span aria-hidden="true" className="njo-garland" />
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-2 px-4 pb-2 pt-12 text-center sm:px-6">
         <span aria-hidden="true" className="njo-art njo-art-wreath njo-footer-wreath" />
-        <p className="njo-footer-title font-serif">Season&rsquo;s Greetings</p>
+        <p className="njo-footer-title font-serif">
+          <span className="njo-phase-advent">Season&rsquo;s Greetings</span>
+          <span className="njo-phase-eve">Merry Christmas</span>
+          <span className="njo-phase-newyear">Happy New Year</span>
+        </p>
         <p className="max-w-xl text-balance text-sm leading-relaxed text-slate-300">
-          Wishing you, your team, and your patients a joyful holiday season and a prosperous new year.
+          <span className="njo-phase-advent">
+            Wishing you, your team, and your patients a joyful holiday season and a prosperous new year.
+          </span>
+          <span className="njo-phase-eve">
+            Wishing you, your team, and your patients a joyful Christmas and a prosperous new year.
+          </span>
+          <span className="njo-phase-newyear">
+            Wishing you, your team, and your patients a healthy, prosperous new year.
+          </span>
           <span className="mt-1 block text-slate-400">&mdash; Dr. Michael Njo &amp; Dental Strategies</span>
         </p>
       </div>
