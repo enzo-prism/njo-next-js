@@ -765,24 +765,17 @@ assert.ok(
 const spotlightPost = communityPosts.find((post) => post.slug === "backstage-business-spotlight-michael-njo");
 assert.ok(spotlightPost, "Backstage Business Spotlight news post must exist");
 assert.equal(spotlightPost?.publishedAt, "2026-09-21");
-const spotlightBody = spotlightPost?.body.join(" ") ?? "";
-assert.ok(
-  spotlightBody.includes("https://www.linkedin.com/in/michael-njo-dds/"),
-  "Spotlight post must use the locked LinkedIn keep-URL",
-);
-assert.equal(
-  (spotlightBody.match(/linkedin\.com\/in\/[^\s]+/g) ?? []).every(
-    (url) => url === "linkedin.com/in/michael-njo-dds/",
-  ),
-  true,
-  "Spotlight post must not use any other LinkedIn profile URL",
-);
 assert.equal(
   communityPosts.some((post) => post.slug === "backstage-business-spotlight-michael-njo" && /eventbrite|registration/i.test(post.body.join(" "))),
   false,
   "Backstage spotlight is news only and must not become an event listing",
 );
 const spotlightHtml = renderCommunityPost("backstage-business-spotlight-michael-njo");
+assert.ok(
+  spotlightHtml.includes('href="https://www.linkedin.com/in/michael-njo-dds/"'),
+  "Spotlight must link to Dr. Njo’s current LinkedIn profile",
+);
+assert.doesNotMatch(spotlightPost.body.join(" "), /linkedin\.com\/in\//, "Keep the profile link in the clickable link field");
 assert.ok(
   spotlightHtml.includes("max-w-[54ch]"),
   "Spotlight must use the shared 54ch body measure",
