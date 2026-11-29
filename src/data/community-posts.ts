@@ -166,7 +166,7 @@ export const communityPosts: CommunityPost[] = [
       "Michael also supports buyers searching for the right practice and helps structure doctor-to-doctor transitions that create sustainable, mutually beneficial outcomes.",
       "Known for his relationship-first approach, Michael has built much of his business through direct referrals and long-term professional trust. He works closely with dental CPAs, attorneys, lenders, consultants, and wealth advisors to help practice owners make informed decisions at every stage.",
       "We’re proud to spotlight Michael Njo and recognize the strategic guidance, clinical perspective, and commitment to thoughtful dental practice transitions that he brings to the Backstage community.",
-      "Learn more about Michael Njo and Dental Strategies: https://www.linkedin.com/in/michael-njo-b215a33a1/",
+      "Learn more about Michael Njo and Dental Strategies: https://www.linkedin.com/in/michael-njo-dds/",
       "Discover more members of the Backstage community at backstagedentistry.com.",
     ],
   },

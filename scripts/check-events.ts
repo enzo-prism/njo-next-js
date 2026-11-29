@@ -767,12 +767,12 @@ assert.ok(spotlightPost, "Backstage Business Spotlight news post must exist");
 assert.equal(spotlightPost?.publishedAt, "2026-09-21");
 const spotlightBody = spotlightPost?.body.join(" ") ?? "";
 assert.ok(
-  spotlightBody.includes("https://www.linkedin.com/in/michael-njo-b215a33a1/"),
+  spotlightBody.includes("https://www.linkedin.com/in/michael-njo-dds/"),
   "Spotlight post must use the locked LinkedIn keep-URL",
 );
 assert.equal(
   (spotlightBody.match(/linkedin\.com\/in\/[^\s]+/g) ?? []).every(
-    (url) => url === "linkedin.com/in/michael-njo-b215a33a1/",
+    (url) => url === "linkedin.com/in/michael-njo-dds/",
   ),
   true,
   "Spotlight post must not use any other LinkedIn profile URL",
