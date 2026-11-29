@@ -204,6 +204,23 @@ Check these hotspots first when your work touches:
   - `npm run check:parity`
 - Deployment-sensitive change:
   - use the preview workflow in `docs/deployment-runbook.md`
+- Seasonal layer change:
+  - `npm run check:seasonal`, then check `?season=christmas` and `?season=off` at 375/768/1440
+
+## Seasonal layer
+
+A small, date-gated decoration layer on top of the navy-and-gold brand (currently Christmas 2026: Nov 27 - Dec 31 2026, `America/Los_Angeles`). It is never a re-theme: no copy, titles, metadata, schema, URLs or offers change. `dental-strategies.com` redirects to `michaelnjodds.com`, so one layer covers both domains.
+
+- Files:
+  - `src/lib/seasonal.ts` - season config (`christmas2026`, `activeSeason`), the date gate, and `buildSeasonScript` (no imports, so the check script loads it directly)
+  - `src/components/seasonal/seasonal-chrome.tsx` - head script, footer greeting and garland, 404 ornament (no client JS)
+  - `src/components/seasonal/seasonal-home.tsx` + `season-client.tsx` - homepage pieces (greeting chip, hero wreath and foil frame, stats ornaments, closing-band lights and once-per-session gold flurry)
+  - the "Seasonal layer" block at the end of `src/app/globals.css`, and art in `public/seasonal/christmas-2026/`
+- Gate: an inline `<head>` script (`<SeasonScript />` in `src/app/layout.tsx`) sets `<html data-njo-season="christmas">` before first paint, reading the visitor's clock as Pacific calendar days. It fails closed on any error. It also sets `data-njo-season-calm` for reduced motion or Save-Data (finished art, no motion) and swaps the favicon to the seasonal icon.
+- Preview / QA: `?season=christmas` forces it on for the tab, `?season=off` turns it off in this browser (localStorage `njo-season`), `?season=auto` resets to the calendar.
+- Rules: every seasonal element is `aria-hidden`, `pointer-events: none`, and hidden by `.njo-season-only` until the attribute is set (no layout shift). Nothing may cover text, CTAs or slideshow controls at 375/768/1440. Animate only transform, opacity and clip-path; one-off motion ends within 5s; below-the-fold motion starts on first sight (`SeasonPlay`, IntersectionObserver). `.njo-season-only` sets `display` outside Tailwind layers, so put breakpoint visibility on an inner element or in the seasonal CSS.
+- Test: `npm run check:seasonal` (part of `check:parity`) covers the date boundaries, the head script in a fake browser (preview, opt-out, reset, calm flag, blocked storage, fail-closed), the motion and timing rules, and the art files.
+- Retire: after Dec 31 the gate turns everything off by itself. To remove it, set `activeSeason` to `null` (ships no script) or delete the files above, the wiring in `layout.tsx`, `site-header.tsx`, `site-footer.tsx`, `pages/home.tsx` and `pages/not-found.tsx`, and the `check:seasonal` script. For a new season, add a theme object and art folder and update the dates in `scripts/check-seasonal.ts`.
 
 ## Analytics Notes
 

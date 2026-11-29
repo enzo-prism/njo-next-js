@@ -3,6 +3,7 @@ import { Manrope, Merriweather } from "next/font/google";
 import { CalendlyLeadTracker } from "@/components/analytics/calendly-lead-tracker";
 import { AnalyticsConsentManager } from "@/components/analytics-consent";
 import SiteShell from "@/components/layout/site-shell";
+import { SeasonScript } from "@/components/seasonal/seasonal-chrome";
 import { SITE_URL } from "@/config/site";
 import { buildRouteMetadata } from "@/seo/metadata";
 import "./globals.css";
@@ -47,7 +48,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Sets <html data-njo-season> before first paint; see src/lib/seasonal.ts. */}
+        <SeasonScript />
+      </head>
       <body className={`${manrope.variable} ${merriweather.variable}`}>
         <SiteShell>{children}</SiteShell>
         <CalendlyLeadTracker />
