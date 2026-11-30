@@ -86,7 +86,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - mosaic media defaults to preserving the full image; use `objectFit: "cover"` only for a deliberate, reviewed crop
   - inventory `caption` fields stay hidden until a caption is saved through `GET/PATCH /api/photo-captions`. The Njo dashboard Photos tab is the editor. Saved captions render on the profile mosaic/lightbox via `qaCaptions`. Empty/whitespace save unpublishes. Do not render inventory captions, name bars, or `PhotoNameOverlay`. Hero slides stay caption-free. Keep accurate `alt` text. See `docs/photo-caption-qa.md`.
   - `sharedUpdateImages` is the September 2026 photo set from Dr. Njo plus the photos mirrored from the PTI site; both sites carry the same photos and testimonials, so mirror additions to `enzo-prism/pti`
-  - `secondEditionAnnouncementImage` is the handbook second-edition "Coming Soon" graphic used on `/resources` and the `/resources/second-book` hero
+  - `secondEditionAnnouncementImage` is the handbook second-edition launch graphic (`/media/handbook-second-edition-cover.webp`, the "Coming Soon" ribbon removed after the Nov 17, 2026 release; its id stays `handbook-second-edition-coming-soon` so saved captions keep working) used on `/books`, `/resources` and the `/resources/second-book` hero
 - `src/components/media/editorial-mosaic.tsx`
   - grid tiles derive their aspect ratio from each asset's display dimensions and preserve the full image by default; `layoutMode="columns"` uses intrinsic width/height
   - optional `qaCaptions` overlay shows only captions saved through `/api/photo-captions`

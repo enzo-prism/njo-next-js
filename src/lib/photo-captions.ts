@@ -40,7 +40,7 @@ const EMAIL_NOTES: Record<string, string> = {
   "dental-lifestyles-cover":
     "Shared by Dr. Njo with the Summer 2026 Dental Lifestyles cover.",
   "handbook-second-edition-coming-soon":
-    "Shared by Dr. Njo for the second-edition Coming Soon graphic.",
+    "Shared by Dr. Njo as the second-edition launch graphic.",
   "sf-seminar-presenting":
     "From the July 2026 San Francisco seminar photos Dr. Njo emailed to post.",
   "sf-seminar-attendees":
