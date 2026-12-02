@@ -27,8 +27,16 @@ export type CommunityPost = {
     href: string;
     label: string;
   };
+  links?: {
+    href: string;
+    label: string;
+  }[];
   body: string[];
 };
+
+export function getCommunityPostLinks(post: CommunityPost) {
+  return post.links ?? (post.link ? [post.link] : []);
+}
 
 const bestsellerCloseUp: CommunityPostImage = {
   src: "/media/handbook-bestseller-circled-close-up.jpg",
@@ -38,7 +46,38 @@ const bestsellerCloseUp: CommunityPostImage = {
   caption: "The Second Edition reached #1 Best Seller in Dentistry on Amazon.",
 };
 
+const nextLevelCeoEpisodeLink = {
+  href: "https://cast.insidesuccesstv.com/michael-njo",
+  label: "Episode page on Inside Success TV",
+};
+
+const nextLevelCeoPressReleaseLink = {
+  href: "https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/",
+  label: "Press release in the Courier-Journal",
+};
+
 export const communityPosts: CommunityPost[] = [
+  {
+    slug: "dr-michael-njo-featured-on-next-level-ceo-tv",
+    title: "Dr. Michael Njo Featured on Next Level CEO TV",
+    description:
+      "Dr. Michael Njo appears on Next Level CEO, the educational series hosted by Daymond John, discussing practice value, financial sustainability, and ownership transitions.",
+    publishedAt: "2026-12-01",
+    image: {
+      src: "/dr-njo-headshot.webp",
+      width: 383,
+      height: 460,
+      alt: "Dr. Michael Njo, DDS, professional headshot.",
+      caption: "Dr. Michael Njo, DDS.",
+    },
+    link: nextLevelCeoEpisodeLink,
+    links: [nextLevelCeoEpisodeLink, nextLevelCeoPressReleaseLink],
+    body: [
+      "Dr. Michael Njo, founder of Dental Strategies and the Practice Transitions Institute, is featured on Next Level CEO, an educational series hosted by Daymond John.",
+      "In the episode, Dr. Michael Njo discusses how dentists can evaluate practice value beyond collection-based estimates, assess financial sustainability, prepare for ownership transitions, and build teams capable of operating with greater independence.",
+      "“Start preparing for a transition while you still have choices,” said Dr. Michael Njo.",
+    ],
+  },
   // Publish by merging on November 18, 2026 (America/Los_Angeles), never earlier.
   // publishedAt is display/schema metadata; community posts have no date gate.
   {
