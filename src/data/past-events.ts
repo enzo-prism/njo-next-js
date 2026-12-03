@@ -1,8 +1,10 @@
 /**
  * Past events archive, mirrored from the PTI site's /events archive
  * (enzo-prism/pti `src/data/eventArchive.ts`). Dr. Njo asked in the
- * November 2, 2026 sync for "sold out" banners on past events and a 2025
+ * November 2, 2026 sync for sold-out banners on past events and a 2025
  * events section on both sites. Cities only, no venue or firm names.
+ * `soldOut` is true only when a source says the date sold out or
+ * registration closed as full; otherwise the card shows Completed.
  * When an event ends, add it here and on PTI with the same city and flag.
  */
 export type PastEvent = {
@@ -31,7 +33,7 @@ export const pastEvents: readonly PastEvent[] = [
     dateLabel: "October 2, 2026",
     lastDay: "2026-10-02",
     city: "Sacramento",
-    soldOut: true,
+    soldOut: false,
   },
   {
     id: "beyond-the-chair-anaheim-2026",
@@ -40,7 +42,7 @@ export const pastEvents: readonly PastEvent[] = [
     dateLabel: "September 25, 2026",
     lastDay: "2026-09-25",
     city: "Anaheim",
-    soldOut: true,
+    soldOut: false,
   },
   {
     id: "practice-blueprint-dinner-roseville-2026",
@@ -49,7 +51,7 @@ export const pastEvents: readonly PastEvent[] = [
     dateLabel: "August 27, 2026",
     lastDay: "2026-08-27",
     city: "Roseville",
-    soldOut: true,
+    soldOut: false,
   },
   {
     id: "san-francisco-seminar-jul-2026",
@@ -58,7 +60,7 @@ export const pastEvents: readonly PastEvent[] = [
     dateLabel: "July 17, 2026",
     lastDay: "2026-07-17",
     city: "San Francisco",
-    soldOut: true,
+    soldOut: false,
   },
   {
     id: "leadership-retreat-savannah-2026",
@@ -76,7 +78,7 @@ export const pastEvents: readonly PastEvent[] = [
     dateLabel: "April 10, 2026",
     lastDay: "2026-04-10",
     city: "Orange County",
-    soldOut: true,
+    soldOut: false,
   },
   {
     id: "financial-insights-webinar-aug-2025",
@@ -94,7 +96,7 @@ export const pastEvents: readonly PastEvent[] = [
     dateLabel: "July 11, 2025",
     lastDay: "2025-07-11",
     city: "San Francisco",
-    soldOut: true,
+    soldOut: false,
   },
   {
     id: "costa-mesa-seminar-mar-2025",
@@ -103,7 +105,7 @@ export const pastEvents: readonly PastEvent[] = [
     dateLabel: "March 28, 2025",
     lastDay: "2025-03-28",
     city: "Costa Mesa",
-    soldOut: true,
+    soldOut: false,
   },
 ];
 

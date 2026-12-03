@@ -901,9 +901,15 @@ for (const event of pastEvents) {
   );
 }
 assert.deepEqual(
-  pastEvents.filter((event) => !event.soldOut).map((event) => event.id),
-  ["leadership-retreat-savannah-2026", "financial-insights-webinar-aug-2025"],
-  "Only the partner retreat and the online webinar go without a sold out banner",
+  pastEvents.filter((event) => event.soldOut).map((event) => event.id),
+  [],
+  "Sold out requires a source that says the date sold out or registration closed as full",
+);
+const archiveDec3 = getPastEventYears(new Date("2026-12-03T12:00:00-08:00"));
+assert.deepEqual(
+  archiveDec3.flatMap((year) => year.events.map((event) => event.id)),
+  pastEvents.map((event) => event.id),
+  "Every listed past event is before Dec 3, 2026",
 );
 const archiveIds = (date: string) =>
   getPastEventYears(new Date(date)).flatMap((year) => year.events.map((event) => event.id));
