@@ -5,7 +5,7 @@
  */
 export const bookTrailer = {
   playbackPath: "/videos/njo-handbook-second-edition-720p.mp4",
-  posterPath: "/videos/njo-handbook-second-edition-poster.webp",
+  posterPath: "/videos/njo-handbook-second-edition-poster.webp?v=2",
   captionsPath: "/videos/njo-handbook-second-edition.vtt",
   name: "Dental Practice Transition Handbook Second Edition",
   heading: "A personal video from Dr. Njo",

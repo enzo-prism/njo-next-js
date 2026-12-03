@@ -286,7 +286,7 @@ assert.equal(
 );
 assert.equal(
   trailer.thumbnailUrl,
-  "https://michaelnjodds.com/videos/njo-handbook-second-edition-poster.webp",
+  "https://michaelnjodds.com/videos/njo-handbook-second-edition-poster.webp?v=2",
 );
 assert.ok(
   String(trailer.description).includes("Hy Smith") &&
