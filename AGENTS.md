@@ -107,7 +107,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
 - `src/data/interview-video.ts`
   - Cloudinary playback and poster URLs for `/dr-michael-njo-interview`
 - `src/data/book-trailer.ts`
-  - Local MP4 and poster paths for the Dental Practice Transitions Handbook trailer on `/books`
+  - Self-hosted 720p MP4, WebP poster, and English VTT captions for Dr. Njo's Second Edition intro on `/books` (`#book-trailer`)
 - `src/data/podcast-episode.ts`
   - Official Apple Podcasts embed and listings for `/navigating-dental-insurance-podcast`
 - `src/data/resource-articles.ts`
