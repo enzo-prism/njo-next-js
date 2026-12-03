@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 72">
+  <!-- Michael Njo, DDS · Dental Strategies · Christmas 2026: a gold-foil ornament with a navy band -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(0 .5 .5)">
+      <stop offset="0" stop-color="#FBEFC4"/><stop offset=".28" stop-color="#E2BD62"/><stop offset=".52" stop-color="#B8862F"/><stop offset=".74" stop-color="#F3D98B"/><stop offset="1" stop-color="#9A6B1F"/></linearGradient><radialGradient id="s" cx=".36" cy=".34" r=".72"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".35" stop-color="#E6C36C"/><stop offset=".75" stop-color="#B8862F"/><stop offset="1" stop-color="#7E5713"/></radialGradient></defs>
+  <path d="M20 0v26" stroke="#C9A24E" stroke-width="1" opacity=".9"/>
+  <rect x="15.2" y="25" width="9.6" height="7" rx="1.6" fill="url(#g)" stroke="#7E5713" stroke-width=".7"/>
+  <path d="M17 27.4h6M17 29.6h6" stroke="#7E5713" stroke-width=".5" opacity=".6"/>
+  <circle cx="20" cy="50" r="18" fill="url(#s)" stroke="#7E5713" stroke-width=".8"/>
+  <path d="M2.3 48.2Q20 54.4 37.7 48.2v4.4Q20 59 2.3 52.6Z" fill="#163D64"/>
+  <g fill="#F3D98B"><circle cx="8" cy="51.5" r=".9"/><circle cx="14" cy="53.1" r=".9"/><circle cx="20" cy="53.6" r=".9"/><circle cx="26" cy="53.1" r=".9"/><circle cx="32" cy="51.5" r=".9"/></g>
+  <ellipse cx="13.6" cy="42.4" rx="3.4" ry="5.6" transform="rotate(34 13.6 42.4)" fill="#FFFBEA" opacity=".55"/>
+</svg>

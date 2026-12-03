@@ -184,6 +184,18 @@ assert.ok(!JSON.stringify(augustEventNodes).includes("2026-04-10"), "Past April 
 assert.ok(!JSON.stringify(augustEventNodes).includes("2026-07-17"), "Past July event must not remain in schema");
 assert.ok(!JSON.stringify(augustEventNodes).includes("leadership-retreat"), "Past retreat must not remain in schema");
 
+const nextLevelCeoPath = buildCommunityPostPath("dr-michael-njo-featured-on-next-level-ceo-tv");
+const nextLevelCeoSchema = buildPageStructuredData(nextLevelCeoPath);
+assert.ok(nextLevelCeoSchema, "Expected structured data for the Next Level CEO TV community post");
+const nextLevelCeoGraph = nextLevelCeoSchema["@graph"] as Array<Record<string, unknown>>;
+const nextLevelCeoArticle = nextLevelCeoGraph.find((node) => node["@type"] === "BlogPosting");
+assert.equal(nextLevelCeoArticle?.headline, "Dr. Michael Njo Featured on Next Level CEO TV");
+assert.equal(nextLevelCeoArticle?.datePublished, "2026-12-01");
+assert.equal(nextLevelCeoArticle?.articleSection, "Community");
+assert.ok(!JSON.stringify(nextLevelCeoSchema).includes("sold-out"), "Do not claim sold-out for a media news post");
+assert.ok(!JSON.stringify(nextLevelCeoSchema).includes("Registration"), "Do not add registration claims for a media news post");
+assert.ok(!JSON.stringify(nextLevelCeoSchema).includes("Eventbrite"), "Do not invent Eventbrite language for a media news post");
+
 const fortyOverFortyPath = buildCommunityPostPath("dental-lifestyles-40-over-40-2026");
 const fortyOverFortySchema = buildPageStructuredData(fortyOverFortyPath);
 assert.ok(fortyOverFortySchema, "Expected structured data for the Dental Lifestyles 40 Over 40 community post");

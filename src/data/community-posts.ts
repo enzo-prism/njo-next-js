@@ -27,8 +27,16 @@ export type CommunityPost = {
     href: string;
     label: string;
   };
+  links?: {
+    href: string;
+    label: string;
+  }[];
   body: string[];
 };
+
+export function getCommunityPostLinks(post: CommunityPost) {
+  return post.links ?? (post.link ? [post.link] : []);
+}
 
 const bestsellerCloseUp: CommunityPostImage = {
   src: "/media/handbook-bestseller-circled-close-up.jpg",
@@ -38,7 +46,38 @@ const bestsellerCloseUp: CommunityPostImage = {
   caption: "The Second Edition reached #1 Best Seller in Dentistry on Amazon.",
 };
 
+const nextLevelCeoEpisodeLink = {
+  href: "https://cast.insidesuccesstv.com/michael-njo",
+  label: "Episode page on Inside Success TV",
+};
+
+const nextLevelCeoPressReleaseLink = {
+  href: "https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/",
+  label: "Press release in the Courier-Journal",
+};
+
 export const communityPosts: CommunityPost[] = [
+  {
+    slug: "dr-michael-njo-featured-on-next-level-ceo-tv",
+    title: "Dr. Michael Njo Featured on Next Level CEO TV",
+    description:
+      "Dr. Michael Njo appears on Next Level CEO, the educational series hosted by Daymond John, discussing practice value, financial sustainability, and ownership transitions.",
+    publishedAt: "2026-12-01",
+    image: {
+      src: "/dr-njo-headshot.webp",
+      width: 383,
+      height: 460,
+      alt: "Dr. Michael Njo, DDS, professional headshot.",
+      caption: "Dr. Michael Njo, DDS.",
+    },
+    link: nextLevelCeoEpisodeLink,
+    links: [nextLevelCeoEpisodeLink, nextLevelCeoPressReleaseLink],
+    body: [
+      "Dr. Michael Njo, founder of Dental Strategies and the Practice Transitions Institute, is featured on Next Level CEO, an educational series hosted by Daymond John.",
+      "In the episode, Dr. Michael Njo discusses how dentists can evaluate practice value beyond collection-based estimates, assess financial sustainability, prepare for ownership transitions, and build teams capable of operating with greater independence.",
+      "“Start preparing for a transition while you still have choices,” said Dr. Michael Njo.",
+    ],
+  },
   // Publish by merging on November 18, 2026 (America/Los_Angeles), never earlier.
   // publishedAt is display/schema metadata; community posts have no date gate.
   {
@@ -166,9 +205,12 @@ export const communityPosts: CommunityPost[] = [
       "Michael also supports buyers searching for the right practice and helps structure doctor-to-doctor transitions that create sustainable, mutually beneficial outcomes.",
       "Known for his relationship-first approach, Michael has built much of his business through direct referrals and long-term professional trust. He works closely with dental CPAs, attorneys, lenders, consultants, and wealth advisors to help practice owners make informed decisions at every stage.",
       "We’re proud to spotlight Michael Njo and recognize the strategic guidance, clinical perspective, and commitment to thoughtful dental practice transitions that he brings to the Backstage community.",
-      "Learn more about Michael Njo and Dental Strategies: https://www.linkedin.com/in/michael-njo-b215a33a1/",
       "Discover more members of the Backstage community at backstagedentistry.com.",
     ],
+    link: {
+      href: "https://www.linkedin.com/in/michael-njo-dds/",
+      label: "Connect with Michael Njo on LinkedIn",
+    },
   },
   {
     slug: "peninsula-dental-society-merger",

@@ -4,13 +4,15 @@ import { Button } from "@/components/ui/button";
 import { BookingButton } from "@/components/booking-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Container } from "@/components/layout/container";
+import { NotFoundOrnament } from "@/components/seasonal/seasonal-chrome";
 
 export default function NotFound() {
   return (
     <Container className="flex min-h-[55vh] items-center py-12">
       <Card className="mx-auto w-full max-w-xl border border-border/80">
         <CardHeader className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+          <NotFoundOrnament />
+          <div className="njo-season-hide mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
             <AlertTriangle className="h-6 w-6" />
           </div>
           <CardTitle className="text-2xl">Page not found</CardTitle>

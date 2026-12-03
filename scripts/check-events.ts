@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { withIrReplaceableTitle } from "@/components/irreplaceable-book-title";
 import { IrreplaceableNewsCard } from "@/components/irreplaceable-news-card";
 import CommunityPostDetailPage from "@/components/pages/community-post-detail";
-import { buildCommunityPostPath, communityPosts } from "@/data/community-posts";
+import { buildCommunityPostPath, communityPosts, getCommunityPostLinks } from "@/data/community-posts";
 import {
   eventPrograms,
   getOccurrenceRegistrationPrice,
@@ -188,6 +188,11 @@ assert.equal(
 assert.equal(JSON.stringify(eventPrograms), sourceSnapshot, "Date derivation must not mutate editorial event data");
 
 assert.equal(resolveProfileTab("?tab=news", ""), "news", "The news query should open the news tab");
+assert.equal(
+  resolveProfileTab("", "#dr-michael-njo-featured-on-next-level-ceo-tv"),
+  "news",
+  "A direct news-section hash should open the news tab without requiring a query parameter",
+);
 assert.equal(
   resolveProfileTab("", "#dental-lifestyles-40-over-40-2026"),
   "news",
@@ -488,7 +493,7 @@ assert.ok(
   "Community post body paragraphs must wrap long words on narrow viewports",
 );
 assert.ok(
-  communityPostDetailSource.includes("post.link") && communityPostDetailSource.includes('rel="noopener noreferrer"'),
+  communityPostDetailSource.includes("getCommunityPostLinks") && communityPostDetailSource.includes('rel="noopener noreferrer"'),
   "Community posts must be able to render a labeled external link",
 );
 assert.ok(
@@ -505,7 +510,7 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 17, "Community post inventory includes the approved November 18 bestseller news");
+assert.equal(communityPosts.length, 18, "Community post inventory includes the Next Level CEO TV news");
 assert.deepEqual(
   communityPosts.filter((post) => post.imageLayout === "stacked-hero").map((post) => post.slug),
   ["dental-practice-transitions-handbook-second-edition-bestseller", "dental-lifestyles-40-over-40-2026"],
@@ -518,6 +523,42 @@ assert.deepEqual(bestsellerPost?.images?.map((image) => image.src), [
 ], "Show the circled badge first and Nancy Coy’s call underneath");
 assert.equal(bestsellerPost?.image, bestsellerPost?.images?.[0]);
 assert.equal(bestsellerPost?.socialImage?.src, "/media/handbook-bestseller-social.jpg");
+
+const nextLevelCeoPost = communityPosts.find((post) => post.slug === "dr-michael-njo-featured-on-next-level-ceo-tv");
+assert.ok(nextLevelCeoPost, "Next Level CEO TV news post must exist");
+assert.equal(nextLevelCeoPost?.publishedAt, "2026-12-01");
+assert.equal(nextLevelCeoPost?.title, "Dr. Michael Njo Featured on Next Level CEO TV");
+assert.equal(nextLevelCeoPost?.image?.src, "/dr-njo-headshot.webp");
+assert.equal(nextLevelCeoPost?.image?.width, 383);
+assert.equal(nextLevelCeoPost?.image?.height, 460);
+assert.equal(
+  existsSync(path.join(process.cwd(), "public/dr-njo-headshot.webp")),
+  true,
+);
+assert.equal(nextLevelCeoPost?.link?.href, "https://cast.insidesuccesstv.com/michael-njo");
+assert.deepEqual(
+  getCommunityPostLinks(nextLevelCeoPost!).map((item) => item.href),
+  [
+    "https://cast.insidesuccesstv.com/michael-njo",
+    "https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/",
+  ],
+  "Next Level CEO post must link the episode page and the Courier-Journal press release",
+);
+assert.equal(
+  communityPosts.some((post) => post.slug === "dr-michael-njo-featured-on-next-level-ceo-tv" && /eventbrite|registration/i.test(post.body.join(" "))),
+  false,
+  "Next Level CEO TV feature is news only and must not become an event listing",
+);
+assert.equal(
+  /https?:\/\//.test(nextLevelCeoPost?.body.join(" ") ?? ""),
+  false,
+  "Next Level CEO body must use labeled links, not raw URLs",
+);
+assert.ok(
+  profileNewsSource.includes("nextLevelCeoCommunityPost") &&
+    profileNewsSource.includes("dr-michael-njo-featured-on-next-level-ceo-tv"),
+  "Profile News tab must render the Next Level CEO TV post from community-posts data",
+);
 for (const slug of [
   "another-perfect-match",
   "panel-of-experts-dinner-roseville",
@@ -544,7 +585,7 @@ function countBodyMeasure(html: string) {
 
 for (const post of communityPosts) {
   const html = renderCommunityPost(post.slug);
-  const expected = post.body.length + (post.link ? 1 : 0);
+  const expected = post.body.length + getCommunityPostLinks(post).length;
   assert.equal(
     countBodyMeasure(html),
     expected,
@@ -552,6 +593,20 @@ for (const post of communityPosts) {
   );
   assert.equal(html.includes("max-w-[68ch]"), false, `${post.slug} must not use the 68ch measure`);
 }
+
+const nextLevelCeoHtml = renderCommunityPost("dr-michael-njo-featured-on-next-level-ceo-tv");
+assert.ok(
+  nextLevelCeoHtml.includes('href="https://cast.insidesuccesstv.com/michael-njo"') &&
+    nextLevelCeoHtml.includes(
+      'href="https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/"',
+    ),
+  "Next Level CEO detail page must link the episode page and the Courier-Journal press release",
+);
+assert.equal(
+  countBodyMeasure(nextLevelCeoHtml),
+  5,
+  "Rendered Next Level CEO body must put 54ch on all three paragraphs and both labeled links",
+);
 
 const fortyOverFortyHtml = renderCommunityPost("dental-lifestyles-40-over-40-2026");
 assert.ok(
@@ -765,24 +820,17 @@ assert.ok(
 const spotlightPost = communityPosts.find((post) => post.slug === "backstage-business-spotlight-michael-njo");
 assert.ok(spotlightPost, "Backstage Business Spotlight news post must exist");
 assert.equal(spotlightPost?.publishedAt, "2026-09-21");
-const spotlightBody = spotlightPost?.body.join(" ") ?? "";
-assert.ok(
-  spotlightBody.includes("https://www.linkedin.com/in/michael-njo-b215a33a1/"),
-  "Spotlight post must use the locked LinkedIn keep-URL",
-);
-assert.equal(
-  (spotlightBody.match(/linkedin\.com\/in\/[^\s]+/g) ?? []).every(
-    (url) => url === "linkedin.com/in/michael-njo-b215a33a1/",
-  ),
-  true,
-  "Spotlight post must not use any other LinkedIn profile URL",
-);
 assert.equal(
   communityPosts.some((post) => post.slug === "backstage-business-spotlight-michael-njo" && /eventbrite|registration/i.test(post.body.join(" "))),
   false,
   "Backstage spotlight is news only and must not become an event listing",
 );
 const spotlightHtml = renderCommunityPost("backstage-business-spotlight-michael-njo");
+assert.ok(
+  spotlightHtml.includes('href="https://www.linkedin.com/in/michael-njo-dds/"'),
+  "Spotlight must link to Dr. Njo’s current LinkedIn profile",
+);
+assert.doesNotMatch(spotlightPost.body.join(" "), /linkedin\.com\/in\//, "Keep the profile link in the clickable link field");
 assert.ok(
   spotlightHtml.includes("max-w-[54ch]"),
   "Spotlight must use the shared 54ch body measure",
