@@ -163,10 +163,20 @@ export default function BooksPage() {
             </div>
           </div>
 
-          <div className="min-w-0 px-5 pb-5 sm:px-7 sm:pb-7 lg:px-9 lg:pb-9">
-            <div className="aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-black/30">
+          <figure
+            id="book-trailer"
+            className="scroll-mt-28 min-w-0 space-y-3 px-5 pb-5 sm:px-7 sm:pb-7 lg:px-9 lg:pb-9"
+          >
+            <figcaption className="space-y-2">
+              <h3 className="font-serif text-xl font-semibold text-white sm:text-2xl">
+                {bookTrailer.heading}
+              </h3>
+              <p className="max-w-3xl text-pretty text-sm leading-relaxed text-white/75">
+                {bookTrailer.caption}
+              </p>
+            </figcaption>
+            <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-black/30">
               <video
-                id="book-trailer"
                 controls
                 playsInline
                 preload="metadata"
@@ -176,10 +186,17 @@ export default function BooksPage() {
                 className="h-full w-full bg-black"
               >
                 <source src={bookTrailer.playbackPath} type="video/mp4" />
+                <track
+                  kind="captions"
+                  srcLang="en"
+                  label="English"
+                  src={bookTrailer.captionsPath}
+                  default
+                />
                 Your browser does not support embedded video.
               </video>
             </div>
-          </div>
+          </figure>
         </section>
       </Section>
 

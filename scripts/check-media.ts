@@ -352,6 +352,72 @@ async function main() {
     errors.push("Interview page must not show the quote-image caption.");
   }
 
+  const booksSource = await readFile(
+    path.join(sourceDirectory, "components/pages/books.tsx"),
+    "utf8",
+  );
+  const bookTrailerSource = await readFile(
+    path.join(sourceDirectory, "data/book-trailer.ts"),
+    "utf8",
+  );
+  const secondEditionVideoFiles = [
+    "videos/njo-handbook-second-edition-720p.mp4",
+    "videos/njo-handbook-second-edition.mp4",
+    "videos/njo-handbook-second-edition-poster.webp",
+    "videos/njo-handbook-second-edition-poster.jpg",
+    "videos/njo-handbook-second-edition.vtt",
+  ];
+  for (const relativePath of secondEditionVideoFiles) {
+    try {
+      await stat(path.join(publicDirectory, relativePath));
+    } catch {
+      errors.push(`Missing Second Edition video asset: public/${relativePath}`);
+    }
+  }
+  if (!booksSource.includes('id="book-trailer"') || !booksSource.includes("scroll-mt-28")) {
+    errors.push(
+      "The books hub must keep the #book-trailer anchor with scroll-mt-28 so it clears the sticky header.",
+    );
+  }
+  if (
+    !booksSource.includes("<video") ||
+    !booksSource.includes('kind="captions"') ||
+    !booksSource.includes('srcLang="en"') ||
+    !bookTrailerSource.includes("njo-handbook-second-edition-720p.mp4") ||
+    !bookTrailerSource.includes("njo-handbook-second-edition-poster.webp") ||
+    !bookTrailerSource.includes("njo-handbook-second-edition.vtt")
+  ) {
+    errors.push(
+      "The books hub must play the self-hosted 720p MP4 with a WebP poster and English VTT captions.",
+    );
+  }
+  if (
+    booksSource.includes("loom.com") ||
+    bookTrailerSource.includes("loom.com") ||
+    booksSource.includes("<iframe")
+  ) {
+    errors.push("The books hub must use a native self-hosted <video>, not a Loom iframe.");
+  }
+  if (
+    booksSource.includes("dental-practice-transitions-handbook-trailer") ||
+    bookTrailerSource.includes("dental-practice-transitions-handbook-trailer")
+  ) {
+    errors.push("Retired 31-second trailer paths must not remain on the books hub.");
+  }
+  for (const leftover of [
+    "videos/dental-practice-transitions-handbook-trailer.mp4",
+    "videos/dental-practice-transitions-handbook-trailer-poster.webp",
+  ]) {
+    try {
+      await stat(path.join(publicDirectory, leftover));
+      errors.push(`Unused trailer asset must be removed: public/${leftover}`);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+        throw error;
+      }
+    }
+  }
+
   if (!mediaSource.includes("Dr. Allen Budenz")) {
     errors.push("The tuxedo-and-medallion portrait must name Dr. Allen Budenz.");
   }

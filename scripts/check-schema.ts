@@ -276,17 +276,23 @@ assert.equal(secondEdition.bookFormat, "https://schema.org/EBook", "Only the Kin
 assert.deepEqual(secondEdition.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "B0HRL1C1LZ" });
 assert.ok(String(secondEdition.award).startsWith("#1 Best Seller in Dentistry"), "The verified bestseller milestone belongs on the Book");
 const trailer = booksGraph.find((node) => node["@type"] === "VideoObject");
-assert.ok(trailer, "The books hub must include the handbook trailer VideoObject");
-assert.equal(trailer.name, "Dental Practice Transitions Handbook book trailer");
-assert.equal(trailer.duration, "PT31S");
-assert.equal(trailer.uploadDate, "2026-11-20");
+assert.ok(trailer, "The books hub must include the Second Edition VideoObject");
+assert.equal(trailer.name, "Dental Practice Transition Handbook Second Edition");
+assert.equal(trailer.duration, "PT2M6S");
+assert.equal(trailer.uploadDate, "2026-12-03");
 assert.equal(
   trailer.contentUrl,
-  "https://michaelnjodds.com/videos/dental-practice-transitions-handbook-trailer.mp4",
+  "https://michaelnjodds.com/videos/njo-handbook-second-edition-720p.mp4",
 );
 assert.equal(
   trailer.thumbnailUrl,
-  "https://michaelnjodds.com/videos/dental-practice-transitions-handbook-trailer-poster.webp",
+  "https://michaelnjodds.com/videos/njo-handbook-second-edition-poster.webp?v=2",
+);
+assert.ok(
+  String(trailer.description).includes("Hy Smith") &&
+    String(trailer.description).includes("Glenn Vo") &&
+    String(trailer.description).includes("70% of collections"),
+  "VideoObject description must cover Hy Smith, Dr. Glenn Vo, and the 70% of collections myth",
 );
 const firstEdition = editions.find((node) => node.bookEdition === "First edition")!;
 const secondBookGraph = buildPageStructuredData("/resources/second-book")?.["@graph"] as Record<string, unknown>[];
