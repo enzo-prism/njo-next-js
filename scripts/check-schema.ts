@@ -3,7 +3,7 @@ import { buildResourceArticlePath, resourceArticles } from "@/data/resource-arti
 import { buildCommunityPostPath } from "@/data/community-posts";
 import { testimonialPages } from "@/data/testimonials";
 import { buildPageStructuredData } from "@/seo/route-structured-data";
-import { buildUpcomingEventNodes } from "@/seo/structured-data";
+import { buildEventPostalAddress, buildUpcomingEventNodes } from "@/seo/structured-data";
 
 const forbiddenTypes = new Set(["Review", "AggregateRating", "Rating"]);
 
@@ -111,11 +111,45 @@ for (const key of ["isbn", "publisher", "datePublished", "image", "aggregateRati
   assert.ok(!(key in (recommendedBook || {})), `Do not invent recommended-book ${key}`);
 }
 
+const expectedEventCities: Record<string, [string, string]> = {
+  "Sacramento, CA": ["Sacramento", "CA"],
+  "Orange County, CA": ["Orange County", "CA"],
+  "San Francisco, CA": ["San Francisco", "CA"],
+  "Anaheim, CA": ["Anaheim", "CA"],
+  "Los Angeles, CA": ["Los Angeles", "CA"],
+  "Thousand Oaks, CA": ["Thousand Oaks", "CA"],
+  "El Segundo, CA": ["El Segundo", "CA"],
+  "Savannah, GA": ["Savannah", "GA"],
+  "Bakersfield, CA": ["Bakersfield", "CA"],
+  "Frank Fat's Restaurant, Sacramento, CA": ["Sacramento", "CA"],
+  "The Phillips Group, 2300 E. Katella Ave, Suite 405, Anaheim, CA": ["Anaheim", "CA"],
+};
+// Start before the season so completed workshops/retreats are also covered.
+const allEventNodes = buildUpcomingEventNodes(new Date("2026-01-01T00:00:00-08:00"));
+assert.equal(allEventNodes.length, 13);
+for (const node of [...allEventNodes, ...buildUpcomingEventNodes()]) {
+  const place = node.location as Record<string, unknown>;
+  assert.equal(place["@type"], "Place");
+  const expectedCity = expectedEventCities[place.name as string];
+  assert.ok(expectedCity, `Add a verified city/state expectation for ${place.name}`);
+  assert.deepEqual(place.address, {
+    "@type": "PostalAddress",
+    addressLocality: expectedCity[0],
+    addressRegion: expectedCity[1],
+    addressCountry: "US",
+  }, `${place.name} must have only a city/state/country PostalAddress, without streetAddress`);
+  assert.equal(node["@type"], node.name === "Leadership Retreat" || node.name === "Panel of Experts Dinner"
+    ? "Event" : "EducationEvent");
+}
+for (const invalidLocation of ["Sacramento", "Sacramento, California", "1201 K St, CA", "Suite 405, CA"]) {
+  assert.throws(() => buildEventPostalAddress(invalidLocation), /Event location must end with a city and state/);
+}
+
 const augustEventNodes = buildUpcomingEventNodes(new Date("2026-08-17T12:00:00-07:00"));
 assert.equal(
   augustEventNodes.length,
-  6,
-  "October 2026, March 2027, July 2027, October 2027, September 25 Anaheim, and the October 14 dinner occurrences should be upcoming in August",
+  10,
+  "October 2026, March 2027, July 2027, October 2027, September 25 Anaheim, the four 2027 Panel of Experts dinners, and the October 14 dinner occurrences should be upcoming in August",
 );
 assert.equal(augustEventNodes[0].startDate, "2026-10-02T08:00:00-07:00");
 assert.equal(augustEventNodes[1].startDate, "2027-03-12T08:00:00-08:00");
@@ -123,15 +157,44 @@ assert.equal(augustEventNodes[2].startDate, "2027-07-30T08:00:00-07:00");
 assert.equal(augustEventNodes[3].startDate, "2027-10-15T08:00:00-07:00");
 assert.equal(augustEventNodes[4].startDate, "2026-09-25T08:30:00-07:00");
 assert.equal(augustEventNodes[4].name, "The Dental Practice Beyond the Chair");
-assert.equal(augustEventNodes[5].startDate, "2027-10-14");
-assert.equal(augustEventNodes[5]["@type"], "Event");
-assert.equal(augustEventNodes[5].endDate, undefined);
-assert.equal(augustEventNodes[5].performer, undefined, "No unconfirmed dinner speakers");
-assert.equal(augustEventNodes[5].organizer, undefined, "No unconfirmed dinner organizer");
-assert.equal((augustEventNodes[5].location as Record<string, unknown>).name, "Frank Fat's Restaurant, Sacramento, CA");
+assert.equal(augustEventNodes[4]["@type"], "EducationEvent", "Beyond the Chair workshop remains an EducationEvent");
+assert.deepEqual(
+  augustEventNodes.slice(5, 9).map((node) => [node.startDate, (node.location as Record<string, unknown>).name]),
+  [
+    ["2027-01-21", "Orange County, CA"],
+    ["2027-05-20", "Thousand Oaks, CA"],
+    ["2027-07-15", "El Segundo, CA"],
+    ["2027-10-21", "Bakersfield, CA"],
+  ],
+  "2027 Panel of Experts dinners list cities only with calendar dates",
+);
+for (const node of augustEventNodes.slice(5, 9)) {
+  assert.equal(node["@type"], "Event");
+  assert.equal(node.endDate, undefined);
+  assert.equal(node.performer, undefined, "No unconfirmed dinner speakers");
+  assert.equal(node.organizer, undefined, "No unconfirmed dinner organizer");
+}
+assert.equal(augustEventNodes[9].startDate, "2027-10-14");
+assert.equal(augustEventNodes[9]["@type"], "Event");
+assert.equal(augustEventNodes[9].endDate, undefined);
+assert.equal(augustEventNodes[9].performer, undefined, "No unconfirmed dinner speakers");
+assert.equal(augustEventNodes[9].organizer, undefined, "No unconfirmed dinner organizer");
+assert.equal((augustEventNodes[9].location as Record<string, unknown>).name, "Frank Fat's Restaurant, Sacramento, CA");
 assert.ok(!JSON.stringify(augustEventNodes).includes("2026-04-10"), "Past April event must not remain in schema");
 assert.ok(!JSON.stringify(augustEventNodes).includes("2026-07-17"), "Past July event must not remain in schema");
 assert.ok(!JSON.stringify(augustEventNodes).includes("leadership-retreat"), "Past retreat must not remain in schema");
+
+const nextLevelCeoPath = buildCommunityPostPath("dr-michael-njo-featured-on-next-level-ceo-tv");
+const nextLevelCeoSchema = buildPageStructuredData(nextLevelCeoPath);
+assert.ok(nextLevelCeoSchema, "Expected structured data for the Next Level CEO TV community post");
+const nextLevelCeoGraph = nextLevelCeoSchema["@graph"] as Array<Record<string, unknown>>;
+const nextLevelCeoArticle = nextLevelCeoGraph.find((node) => node["@type"] === "BlogPosting");
+assert.equal(nextLevelCeoArticle?.headline, "Dr. Michael Njo Featured on Next Level CEO TV");
+assert.equal(nextLevelCeoArticle?.datePublished, "2026-12-01");
+assert.equal(nextLevelCeoArticle?.articleSection, "Community");
+assert.ok(!JSON.stringify(nextLevelCeoSchema).includes("sold-out"), "Do not claim sold-out for a media news post");
+assert.ok(!JSON.stringify(nextLevelCeoSchema).includes("Registration"), "Do not add registration claims for a media news post");
+assert.ok(!JSON.stringify(nextLevelCeoSchema).includes("Eventbrite"), "Do not invent Eventbrite language for a media news post");
 
 const fortyOverFortyPath = buildCommunityPostPath("dental-lifestyles-40-over-40-2026");
 const fortyOverFortySchema = buildPageStructuredData(fortyOverFortyPath);
@@ -207,7 +270,16 @@ const booksGraph = buildPageStructuredData("/books")?.["@graph"] as Record<strin
 const editions = booksGraph.filter((node) => node["@type"] === "Book");
 assert.equal(editions.length, 2, "The books hub must distinguish the two verified editions");
 const secondEdition = editions.find((node) => node.bookEdition === "Second edition")!;
-assert.ok(!("isbn" in secondEdition) && !("offers" in secondEdition), "Do not invent a second-edition ISBN or purchase offer");
+assert.ok(!("isbn" in secondEdition) && !("offers" in secondEdition) && !("publisher" in secondEdition), "Do not invent a second-edition ISBN, publisher or purchase offer");
+assert.equal(secondEdition.datePublished, "2026-11-17", "Second Edition was published on Kindle on November 17, 2026");
+assert.equal(secondEdition.bookFormat, "https://schema.org/EBook", "Only the Kindle edition is verified");
+assert.deepEqual(secondEdition.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "B0HRL1C1LZ" });
+assert.ok(String(secondEdition.award).startsWith("#1 Best Seller in Dentistry"), "The verified bestseller milestone belongs on the Book");
+const firstEdition = editions.find((node) => node.bookEdition === "First edition")!;
+const secondBookGraph = buildPageStructuredData("/resources/second-book")?.["@graph"] as Record<string, unknown>[];
+const homeBookIds = (buildPageStructuredData("/")?.["@graph"] as Record<string, unknown>[]).filter((node) => node["@type"] === "Book").map((node) => node["@id"]);
+assert.ok(secondBookGraph.some((node) => node["@type"] === "Book" && node["@id"] === secondEdition["@id"]), "Second Edition must use one @id across pages");
+assert.deepEqual(homeBookIds.sort(), [firstEdition["@id"], secondEdition["@id"]].sort(), "Homepage must reuse the same edition @ids as the books hub");
 const homeGraph = buildPageStructuredData("/")?.["@graph"] as Record<string, unknown>[];
 const homepage = homeGraph.find((node) => String(node["@id"]).endsWith("#home"))!;
 assert.equal(homepage["@type"], "WebPage", "A multi-purpose marketing homepage is not a single-person ProfilePage");

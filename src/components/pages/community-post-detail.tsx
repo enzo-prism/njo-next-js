@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CONTACT_PATH } from "@/config/site";
-import type { CommunityPost } from "@/data/community-posts";
+import { getCommunityPostLinks, type CommunityPost } from "@/data/community-posts";
 import { eventPrograms } from "@/data/events";
 
 function formatDate(value: string) {
@@ -18,6 +18,7 @@ function formatDate(value: string) {
 
 export default function CommunityPostDetailPage({ post }: { post: CommunityPost }) {
   const matchingEvent = eventPrograms.find((program) => program.slug === post.slug);
+  const postLinks = getCommunityPostLinks(post);
 
   return (
     <Container className="py-10 sm:py-14">
@@ -113,18 +114,18 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
                 {withIrReplaceableTitle(paragraph)}
               </p>
             ))}
-            {post.link ? (
-              <p className="max-w-[54ch] break-words [overflow-wrap:anywhere]">
+            {postLinks.map((item) => (
+              <p key={item.href} className="max-w-[54ch] break-words [overflow-wrap:anywhere]">
                 <a
-                  href={post.link.href}
+                  href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-brand underline underline-offset-4"
                 >
-                  {post.link.label}
+                  {item.label}
                 </a>
               </p>
-            ) : null}
+            ))}
           </CardContent>
         </Card>
 

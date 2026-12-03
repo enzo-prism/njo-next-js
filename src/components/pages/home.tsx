@@ -53,6 +53,13 @@ import { PreviousEventsList } from "@/components/events/previous-events";
 import { getPreviousEventPrograms, getUpcomingEventPrograms } from "@/data/events";
 import { buildResourceArticlePath, resourceArticles } from "@/data/resource-articles";
 import { CONTACT_PATH } from "@/config/site";
+import {
+  AvatarLaurel,
+  ClosingBandLights,
+  HeroWreath,
+  SeasonGreeting,
+  StatsOrnaments,
+} from "@/components/seasonal/seasonal-home";
 
 const heroSlides: HeroSlide[] = [
   {
@@ -163,16 +170,21 @@ export default function Home({
       <Section spacing="none" className="pt-10 pb-14 sm:pt-14 sm:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="space-y-7">
+            <SeasonGreeting />
             <div className="flex items-center gap-3">
-              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border shadow-sm">
-                <Image
-                  src="/dr-njo-headshot.webp"
-                  alt="Michael Njo, DDS — professional headshot"
-                  fill
-                  sizes="48px"
-                  className="object-cover object-top"
-                  priority
-                />
+              <span className="relative h-12 w-12 shrink-0">
+                <span className="relative block h-12 w-12 overflow-hidden rounded-full border border-border shadow-sm">
+                  <Image
+                    src="/dr-njo-headshot.webp"
+                    alt="Michael Njo, DDS — professional headshot"
+                    fill
+                    sizes="48px"
+                    className="object-cover object-top"
+                    priority
+                  />
+                </span>
+                {/* December seasonal layer: laurel ring (hidden out of season). */}
+                <AvatarLaurel />
               </span>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
                 Michael Njo, DDS · Dental Strategies
@@ -211,14 +223,18 @@ export default function Home({
             ) : null}
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-border/70 shadow-2xl shadow-ink/10">
-            <HeroSlideshow slides={heroSlides} />
+          <div className="relative">
+            <div className="overflow-hidden rounded-3xl border border-border/70 shadow-2xl shadow-ink/10">
+              <HeroSlideshow slides={heroSlides} />
+            </div>
+            <HeroWreath />
           </div>
         </div>
       </Section>
 
       {/* Stats band */}
-      <Section tone="ink" spacing="compact" aria-label="Practice highlights">
+      <Section tone="ink" spacing="compact" aria-label="Practice highlights" className="relative">
+        <StatsOrnaments />
         <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="space-y-2">
@@ -592,8 +608,9 @@ export default function Home({
       </Section>
 
       {/* Final CTA */}
-      <Section tone="brand">
-        <div className="mx-auto max-w-2xl space-y-6 text-center">
+      <Section tone="brand" className="relative overflow-hidden">
+        <ClosingBandLights />
+        <div className="relative mx-auto max-w-2xl space-y-6 text-center">
           <h2 className="text-balance font-serif text-3xl font-semibold text-white sm:text-4xl">
             Ready to talk through your next move?
           </h2>

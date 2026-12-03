@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { withIrReplaceableTitle } from "@/components/irreplaceable-book-title";
 import { IrreplaceableNewsCard } from "@/components/irreplaceable-news-card";
 import CommunityPostDetailPage from "@/components/pages/community-post-detail";
-import { buildCommunityPostPath, communityPosts } from "@/data/community-posts";
+import { buildCommunityPostPath, communityPosts, getCommunityPostLinks } from "@/data/community-posts";
 import {
   eventPrograms,
   getOccurrenceRegistrationPrice,
@@ -40,19 +40,72 @@ function fileSha256(relativePath: string) {
 
 const sourceSnapshot = JSON.stringify(eventPrograms);
 
+function normalizeVenueText(value: string): string {
+  return value.normalize("NFKC")
+    .replace(/\p{Cf}/gu, "")
+    .replace(/\p{Zs}/gu, " ")
+    .replace(/\p{P}/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+// MYDT locations are cities only. Speaker names/titles and program/occurrence
+// highlights stay excluded: people names and alumni mentions are not venues.
+const seminar = eventPrograms.find((program) => program.slug === "mastering-your-dental-transition");
+assert.ok(seminar, "Mastering Your Dental Transition program must exist");
+const cityStateOnly = /^[A-Z][A-Za-z .'-]+, [A-Z]{2}$/;
+const venueOrStreet = /\b(?:tdic|kohan|phillips|quo|katella|dugoni)\b|\bthe dentists? insurance company\b|\b(?:post|k) (?:st|street)\b|\b(?:street|road|rd|avenue|ave|boulevard|blvd|lane|ln|court|suite|ste|floor)\b|\b\d+ (?:[a-z]+ ){0,8}(?:drive|dr|way)\b/;
+function assertCityOnlyProse(value: string, field: string) {
+  const normalized = normalizeVenueText(value);
+  const message = `MYDT ${field} must not name a venue, street, or host firm`;
+  assert.doesNotMatch(normalized, venueOrStreet, message);
+  const words = normalized.split(" ");
+  const isCityState = cityStateOnly.test(value);
+  // Only exempt a leading Saint abbreviation or a trailing Connecticut state
+  // code in city/state text. Other st/ct tokens (including numbered streets) fail.
+  assert.ok(words.every((word, index) => {
+    if (word === "st") return isCityState && index === 0;
+    if (word === "ct") return isCityState && index === words.length - 1;
+    return true;
+  }), message);
+}
+
+for (const city of ["St. Louis, MO", "St. Paul, MN", "Hartford, CT"]) {
+  assert.doesNotThrow(() => assertCityOnlyProse(city, "guard fixture"));
+  assert.match(city, cityStateOnly, "Valid cities must pass the location format guard");
+}
+for (const street of ["1 Post Street", "123 Main St", "Main St", "Katella Ave", "Katella Ave, CA", "123 Main Ct", "Main Ct, CT"]) {
+  assert.throws(() => assertCityOnlyProse(street, "guard fixture"),
+    /MYDT guard fixture must not name a venue, street, or host firm/);
+}
+
+// Scan public prose, including fallback date/time labels and flyer alt text.
+for (const field of ["title", "description", "locationLabel", "nextDateLabel", "timeLabel"] as const) {
+  assertCityOnlyProse(seminar[field], field);
+}
+for (const occurrence of seminar.upcomingDates ?? []) {
+  for (const field of ["location", "guestLabel", "headline", "flyerImageAlt", "dateLabel", "timeLabel"] as const) {
+    assertCityOnlyProse(occurrence[field] ?? "", field);
+  }
+  assertCityOnlyProse(occurrence.pricing?.earlyBirdDeadlineLabel ?? "", "pricing.earlyBirdDeadlineLabel");
+  assert.match(occurrence.location, cityStateOnly, "MYDT occurrence location must be city and state only");
+  assert.equal(occurrence.guestLabel, undefined, "MYDT occurrences must not have guestLabel");
+}
+
 const beforeSeason = getUpcomingEventPrograms(new Date("2026-01-01T00:00:00-08:00"));
-assert.equal(beforeSeason.length, 4, "All published programs should be upcoming at the start of the year");
+assert.equal(beforeSeason.length, 5, "All published programs should be upcoming at the start of the year");
 assert.equal(beforeSeason[0].upcomingDates.length, 6, "All seminar dates should initially be upcoming");
 assert.equal(beforeSeason[2].slug, "beyond-the-chair-anaheim");
 assert.equal(beforeSeason[2].upcomingDates.length, 1);
 
 const augustView = getUpcomingEventPrograms(new Date("2026-08-17T12:00:00-07:00"));
-assert.equal(augustView.length, 3, "Completed programs must not render as upcoming");
+assert.equal(augustView.length, 4, "Completed programs must not render as upcoming");
 assert.equal(augustView[0].slug, "mastering-your-dental-transition");
 assert.equal(augustView[0].nextDateLabel, "October 2, 2026");
 assert.equal(
   augustView[0].nextOccurrence.location,
-  "1201 K St, 14th Floor, Sacramento, CA",
+  "Sacramento, CA",
 );
 assert.equal(augustView[0].upcomingDates.length, 4);
 assert.equal(augustView[0].completedOccurrences.length, 2);
@@ -63,29 +116,57 @@ assert.equal(augustView[1].nextDateLabel, "September 25, 2026");
 assert.equal(augustView[1].locationLabel, "The Phillips Group, 2300 E. Katella Ave, Suite 405, Anaheim, CA");
 
 const afterSeason = getUpcomingEventPrograms(new Date("2026-10-03T00:00:00-07:00"));
-assert.equal(afterSeason.length, 2, "The 2027 Anaheim seminar should remain available after the 2026 dates");
+assert.equal(afterSeason.length, 3, "The 2027 Anaheim seminar should remain available after the 2026 dates");
 assert.equal(afterSeason[0].nextDateLabel, "March 12, 2027");
 assert.equal(afterSeason[0].upcomingDates.length, 3);
 
 const afterAnaheim = getUpcomingEventPrograms(new Date("2027-03-13T00:00:00-08:00"));
-assert.equal(afterAnaheim.length, 2, "2027 San Francisco and Sacramento seminar dates remain after Anaheim");
+assert.equal(afterAnaheim.length, 3, "2027 San Francisco and Sacramento seminar dates remain after Anaheim");
 assert.equal(afterAnaheim[0].nextDateLabel, "July 30, 2027");
 assert.equal(
   afterAnaheim[0].nextOccurrence.location,
-  "QUO, 1 Post Street, San Francisco, CA",
+  "San Francisco, CA",
 );
 assert.equal(afterAnaheim[0].upcomingDates.length, 2);
 
 const afterSanFrancisco = getUpcomingEventPrograms(new Date("2027-07-31T00:00:00-07:00"));
-assert.equal(afterSanFrancisco.length, 2, "Sacramento October 15, 2027 should remain after San Francisco");
+assert.equal(afterSanFrancisco.length, 3, "Sacramento October 15, 2027 should remain after San Francisco");
 assert.equal(afterSanFrancisco[0].nextDateLabel, "October 15, 2027");
 assert.equal(
   afterSanFrancisco[0].nextOccurrence.location,
-  "1201 K St, 14th Floor, Sacramento, CA",
+  "Sacramento, CA",
 );
 
 const afterFinal = getUpcomingEventPrograms(new Date("2027-10-16T00:00:00-07:00"));
-assert.deepEqual(afterFinal, [], "No seminar should remain open after the final occurrence");
+assert.deepEqual(
+  afterFinal.map((program) => program.slug),
+  ["panel-of-experts-2027"],
+  "No seminar should remain open after the final occurrence; only the October 21 Bakersfield dinner remains",
+);
+assert.deepEqual(afterFinal[0].upcomingDates.map((occurrence) => occurrence.dateLabel), ["October 21, 2027"]);
+assert.equal(getUpcomingEventPrograms(new Date("2027-10-22T00:00:00-07:00")).length, 0);
+
+// 2027 Panel of Experts dinners (Dr. Njo, Nov 12 2026): cities only, no invented times or registration.
+const panel2027 = getUpcomingEventPrograms(new Date("2026-11-13T12:00:00-08:00")).find(
+  (program) => program.slug === "panel-of-experts-2027",
+);
+assert.ok(panel2027, "2027 Panel of Experts dinners must be listed");
+assert.deepEqual(
+  panel2027.upcomingDates.map((occurrence) => [
+    occurrence.id,
+    occurrence.dateLabel,
+    occurrence.location,
+    occurrence.startDateTime,
+  ]),
+  [
+    ["orange-county-jan-2027", "January 21, 2027", "Orange County, CA", "2027-01-21"],
+    ["thousand-oaks-may-2027", "May 20, 2027", "Thousand Oaks, CA", "2027-05-20"],
+    ["el-segundo-jul-2027", "July 15, 2027", "El Segundo, CA", "2027-07-15"],
+    ["bakersfield-oct-2027", "October 21, 2027", "Bakersfield, CA", "2027-10-21"],
+  ],
+);
+assert.equal(panel2027.registrationUrl, undefined, "Do not invent a registration path");
+assert.equal(panel2027.registrationStatus, "Details to follow");
 
 const inProgressOccurrence: EventOccurrence = {
   dateLabel: "Test",
@@ -108,6 +189,11 @@ assert.equal(
 assert.equal(JSON.stringify(eventPrograms), sourceSnapshot, "Date derivation must not mutate editorial event data");
 
 assert.equal(resolveProfileTab("?tab=news", ""), "news", "The news query should open the news tab");
+assert.equal(
+  resolveProfileTab("", "#dr-michael-njo-featured-on-next-level-ceo-tv"),
+  "news",
+  "A direct news-section hash should open the news tab without requiring a query parameter",
+);
 assert.equal(
   resolveProfileTab("", "#dental-lifestyles-40-over-40-2026"),
   "news",
@@ -186,13 +272,12 @@ assert.equal(
 );
 
 const beyondTheChair = eventPrograms.find((program) => program.slug === "beyond-the-chair-anaheim");
+assert.equal(beyondTheChair?.category, "workshop", "Beyond the Chair keeps its venue as a workshop");
 assert.ok(
   beyondTheChair?.registrationUrl?.startsWith("https://practicetransitionsinstitute.com/"),
   "Beyond the Chair must hand current registration intent to PTI",
 );
 
-const seminar = eventPrograms.find((program) => program.slug === "mastering-your-dental-transition");
-assert.ok(seminar, "Mastering Your Dental Transition program must exist");
 assert.equal(
   seminar?.upcomingDates?.filter((occurrence) => occurrence.startDateTime.startsWith("2026-10-02")).length,
   1,
@@ -200,16 +285,12 @@ assert.equal(
 );
 const sacramento = seminar?.upcomingDates?.find((occurrence) => occurrence.id === "sacramento-seminar-oct-2026");
 assert.ok(sacramento, "Sacramento October 2 occurrence must keep a stable calendar id");
-assert.equal(sacramento?.location, "1201 K St, 14th Floor, Sacramento, CA");
+assert.equal(sacramento?.location, "Sacramento, CA");
 assert.equal(sacramento?.timeLabel, "8am - 3pm");
 assert.equal(sacramento?.startDateTime, "2026-10-02T08:00:00-07:00");
 assert.equal(sacramento?.endDateTime, "2026-10-02T15:00:00-07:00");
-assert.equal(sacramento?.flyerImage, "/media/sacramento-seminar-oct-2026.webp");
-assert.equal(
-  sacramento?.flyerImageAlt,
-  "Practice Transitions Institute Sacramento seminar flyer, October 2 2026 in Sacramento.",
-);
-assert.equal(sacramento?.guestLabel, undefined, "Do not name a specific firm as the Sacramento guest");
+assert.equal("flyerImage" in sacramento, false, "Sacramento must have no public flyer field");
+assert.equal("flyerImageAlt" in sacramento, false, "Sacramento must have no public flyer alt field");
 assert.deepEqual(
   sacramento?.speakers?.map((speaker) => speaker.name),
   ["Liz Armato", "Dr. Michael Njo"],
@@ -249,7 +330,7 @@ const sacramento2027 = seminar?.upcomingDates?.find((occurrence) =>
 assert.ok(sacramento2027, "Sacramento October 15, 2027 must be on the seminar calendar");
 assert.equal(sacramento2027?.dateLabel, "October 15, 2027");
 assert.equal(sacramento2027?.timeLabel, "8am - 3pm");
-assert.equal(sacramento2027?.location, "1201 K St, 14th Floor, Sacramento, CA");
+assert.equal(sacramento2027?.location, "Sacramento, CA");
 assert.equal(sacramento2027?.endDateTime, "2027-10-15T15:00:00-07:00");
 assert.equal(sacramento2027?.flyerImage, undefined, "Do not reuse the 2026 Sacramento flyer on the 2027 date");
 
@@ -261,7 +342,7 @@ assert.equal(sanFrancisco2027?.dateLabel, "July 30, 2027");
 assert.equal(sanFrancisco2027?.timeLabel, "8am - 3pm");
 assert.equal(
   sanFrancisco2027?.location,
-  "QUO, 1 Post Street, San Francisco, CA",
+  "San Francisco, CA",
 );
 assert.equal(sanFrancisco2027?.endDateTime, "2027-07-30T15:00:00-07:00");
 assert.equal(
@@ -413,7 +494,7 @@ assert.ok(
   "Community post body paragraphs must wrap long words on narrow viewports",
 );
 assert.ok(
-  communityPostDetailSource.includes("post.link") && communityPostDetailSource.includes('rel="noopener noreferrer"'),
+  communityPostDetailSource.includes("getCommunityPostLinks") && communityPostDetailSource.includes('rel="noopener noreferrer"'),
   "Community posts must be able to render a labeled external link",
 );
 assert.ok(
@@ -430,11 +511,54 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 16, "Community post inventory includes the approved merger message");
+assert.equal(communityPosts.length, 18, "Community post inventory includes the Next Level CEO TV news");
 assert.deepEqual(
   communityPosts.filter((post) => post.imageLayout === "stacked-hero").map((post) => post.slug),
-  ["dental-lifestyles-40-over-40-2026"],
-  "Only the 40 Over 40 post may opt into the stacked hero layout",
+  ["dental-practice-transitions-handbook-second-edition-bestseller", "dental-lifestyles-40-over-40-2026"],
+  "The bestseller and 40 Over 40 posts use the stacked hero layout",
+);
+const bestsellerPost = communityPosts.find((post) => post.slug === "dental-practice-transitions-handbook-second-edition-bestseller");
+assert.deepEqual(bestsellerPost?.images?.map((image) => image.src), [
+  "/media/handbook-bestseller-circled-close-up.jpg",
+  "/media/dental-practice-transitions-handbook-second-edition-bestseller.webp",
+], "Show the circled badge first and Nancy Coy’s call underneath");
+assert.equal(bestsellerPost?.image, bestsellerPost?.images?.[0]);
+assert.equal(bestsellerPost?.socialImage?.src, "/media/handbook-bestseller-social.jpg");
+
+const nextLevelCeoPost = communityPosts.find((post) => post.slug === "dr-michael-njo-featured-on-next-level-ceo-tv");
+assert.ok(nextLevelCeoPost, "Next Level CEO TV news post must exist");
+assert.equal(nextLevelCeoPost?.publishedAt, "2026-12-01");
+assert.equal(nextLevelCeoPost?.title, "Dr. Michael Njo Featured on Next Level CEO TV");
+assert.equal(nextLevelCeoPost?.image?.src, "/dr-njo-headshot.webp");
+assert.equal(nextLevelCeoPost?.image?.width, 383);
+assert.equal(nextLevelCeoPost?.image?.height, 460);
+assert.equal(
+  existsSync(path.join(process.cwd(), "public/dr-njo-headshot.webp")),
+  true,
+);
+assert.equal(nextLevelCeoPost?.link?.href, "https://cast.insidesuccesstv.com/michael-njo");
+assert.deepEqual(
+  getCommunityPostLinks(nextLevelCeoPost!).map((item) => item.href),
+  [
+    "https://cast.insidesuccesstv.com/michael-njo",
+    "https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/",
+  ],
+  "Next Level CEO post must link the episode page and the Courier-Journal press release",
+);
+assert.equal(
+  communityPosts.some((post) => post.slug === "dr-michael-njo-featured-on-next-level-ceo-tv" && /eventbrite|registration/i.test(post.body.join(" "))),
+  false,
+  "Next Level CEO TV feature is news only and must not become an event listing",
+);
+assert.equal(
+  /https?:\/\//.test(nextLevelCeoPost?.body.join(" ") ?? ""),
+  false,
+  "Next Level CEO body must use labeled links, not raw URLs",
+);
+assert.ok(
+  profileNewsSource.includes("nextLevelCeoCommunityPost") &&
+    profileNewsSource.includes("dr-michael-njo-featured-on-next-level-ceo-tv"),
+  "Profile News tab must render the Next Level CEO TV post from community-posts data",
 );
 for (const slug of [
   "another-perfect-match",
@@ -462,7 +586,7 @@ function countBodyMeasure(html: string) {
 
 for (const post of communityPosts) {
   const html = renderCommunityPost(post.slug);
-  const expected = post.body.length + (post.link ? 1 : 0);
+  const expected = post.body.length + getCommunityPostLinks(post).length;
   assert.equal(
     countBodyMeasure(html),
     expected,
@@ -470,6 +594,20 @@ for (const post of communityPosts) {
   );
   assert.equal(html.includes("max-w-[68ch]"), false, `${post.slug} must not use the 68ch measure`);
 }
+
+const nextLevelCeoHtml = renderCommunityPost("dr-michael-njo-featured-on-next-level-ceo-tv");
+assert.ok(
+  nextLevelCeoHtml.includes('href="https://cast.insidesuccesstv.com/michael-njo"') &&
+    nextLevelCeoHtml.includes(
+      'href="https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/"',
+    ),
+  "Next Level CEO detail page must link the episode page and the Courier-Journal press release",
+);
+assert.equal(
+  countBodyMeasure(nextLevelCeoHtml),
+  5,
+  "Rendered Next Level CEO body must put 54ch on all three paragraphs and both labeled links",
+);
 
 const fortyOverFortyHtml = renderCommunityPost("dental-lifestyles-40-over-40-2026");
 assert.ok(
@@ -683,24 +821,17 @@ assert.ok(
 const spotlightPost = communityPosts.find((post) => post.slug === "backstage-business-spotlight-michael-njo");
 assert.ok(spotlightPost, "Backstage Business Spotlight news post must exist");
 assert.equal(spotlightPost?.publishedAt, "2026-09-21");
-const spotlightBody = spotlightPost?.body.join(" ") ?? "";
-assert.ok(
-  spotlightBody.includes("https://www.linkedin.com/in/michael-njo-b215a33a1/"),
-  "Spotlight post must use the locked LinkedIn keep-URL",
-);
-assert.equal(
-  (spotlightBody.match(/linkedin\.com\/in\/[^\s]+/g) ?? []).every(
-    (url) => url === "linkedin.com/in/michael-njo-b215a33a1/",
-  ),
-  true,
-  "Spotlight post must not use any other LinkedIn profile URL",
-);
 assert.equal(
   communityPosts.some((post) => post.slug === "backstage-business-spotlight-michael-njo" && /eventbrite|registration/i.test(post.body.join(" "))),
   false,
   "Backstage spotlight is news only and must not become an event listing",
 );
 const spotlightHtml = renderCommunityPost("backstage-business-spotlight-michael-njo");
+assert.ok(
+  spotlightHtml.includes('href="https://www.linkedin.com/in/michael-njo-dds/"'),
+  "Spotlight must link to Dr. Njo’s current LinkedIn profile",
+);
+assert.doesNotMatch(spotlightPost.body.join(" "), /linkedin\.com\/in\//, "Keep the profile link in the clickable link field");
 assert.ok(
   spotlightHtml.includes("max-w-[54ch]"),
   "Spotlight must use the shared 54ch body measure",
