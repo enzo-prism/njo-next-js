@@ -51,6 +51,10 @@ import {
 const panel =
   "rounded-2xl border border-border/70 bg-card p-6 shadow-sm md:p-7";
 
+const nextLevelCeoCommunityPost = communityPosts.find(
+  (post) => post.slug === "dr-michael-njo-featured-on-next-level-ceo-tv",
+);
+
 const bestsellerCommunityPost = communityPosts.find(
   (post) => post.slug === "dental-practice-transitions-handbook-second-edition-bestseller",
 );
@@ -495,6 +499,47 @@ export default function MichaelNjoDDS({
           </TabsContent>
 
           <TabsContent value="news" className="space-y-6">
+            {nextLevelCeoCommunityPost ? (
+              <article
+                id={nextLevelCeoCommunityPost.slug}
+                className={`${panel} scroll-mt-28 space-y-4`}
+              >
+                <p className={newsCardDateClass}>
+                  {formatCommunityPostDate(nextLevelCeoCommunityPost.publishedAt)}
+                </p>
+                <h2 className="font-serif text-xl font-semibold">
+                  {nextLevelCeoCommunityPost.title}
+                </h2>
+                {nextLevelCeoCommunityPost.image ? (
+                  <Image
+                    src={nextLevelCeoCommunityPost.image.src}
+                    alt={nextLevelCeoCommunityPost.image.alt}
+                    width={nextLevelCeoCommunityPost.image.width}
+                    height={nextLevelCeoCommunityPost.image.height}
+                    className="h-auto w-full max-w-md rounded-xl bg-slate-50 object-contain"
+                    sizes="(min-width: 768px) 448px, 100vw"
+                  />
+                ) : null}
+                {nextLevelCeoCommunityPost.body.map((paragraph) => (
+                  <p key={paragraph} className="text-pretty text-sm leading-relaxed text-muted-foreground">
+                    {paragraph}
+                  </p>
+                ))}
+                <div className="flex flex-wrap gap-3">
+                  {nextLevelCeoCommunityPost.link ? (
+                    <Button asChild size="sm">
+                      <a href={nextLevelCeoCommunityPost.link.href} target="_blank" rel="noopener noreferrer">
+                        {nextLevelCeoCommunityPost.link.label}
+                      </a>
+                    </Button>
+                  ) : null}
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={`/blog/${nextLevelCeoCommunityPost.slug}`}>Read the full story</Link>
+                  </Button>
+                </div>
+              </article>
+            ) : null}
+
             {bestsellerCommunityPost ? (
               <article
                 id={bestsellerCommunityPost.slug}
