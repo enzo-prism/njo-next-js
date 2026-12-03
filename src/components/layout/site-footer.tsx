@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BookingButton } from "@/components/booking-button";
 import { Container } from "@/components/layout/container";
 import { PrivacyChoicesButton } from "@/components/privacy-choices-button";
+import { FooterGreeting } from "@/components/seasonal/seasonal-chrome";
 import { CONTACT_EMAIL, CONTACT_PATH, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "@/config/site";
 
 const footerLinks = [
@@ -12,6 +13,7 @@ const footerLinks = [
   { href: "/dr-michael-njo-interview", label: "Interview" },
   { href: "/navigating-dental-insurance-podcast", label: "Podcast" },
   { href: "/testimonials", label: "Testimonials" },
+  { href: "/books", label: "Books" },
   { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
 ];
@@ -25,7 +27,8 @@ export default function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto bg-ink text-slate-300">
+    <footer className="relative mt-auto bg-ink text-slate-300">
+      <FooterGreeting />
       <Container className="py-14">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-md space-y-4">

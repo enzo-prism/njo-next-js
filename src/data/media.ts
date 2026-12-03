@@ -330,13 +330,13 @@ const legacyGalleryImages: EditorialMediaAsset[] = [
 
 export const secondEditionAnnouncementImage = createRemoteAsset({
   id: "handbook-second-edition-coming-soon",
-  src: "/media/handbook-second-edition-coming-soon.webp",
+  src: "/media/handbook-second-edition-cover.webp",
   width: 1120,
   height: 1400,
   layoutVariant: "portrait",
   sizes: "(max-width: 768px) 100vw, 420px",
-  alt: "Coming soon announcement for the second edition of Dental Practice Transitions Handbook by Michael A. Njo, DDS, Founder of Practice Transitions Institute, with a foreword by Dr. Glenn Vo",
-  caption: "Coming soon: the expanded second edition of the Dental Practice Transitions Handbook, with a foreword by Dr. Glenn Vo.",
+  alt: "Launch artwork for the second edition of Dental Practice Transitions Handbook by Michael A. Njo, DDS, Founder of Practice Transitions Institute, with a foreword by Dr. Glenn Vo",
+  caption: "Launch artwork for the expanded second edition of the Dental Practice Transitions Handbook, with a foreword by Dr. Glenn Vo.",
   featuredRoutes: ["resources:book", "profile:gallery"],
   objectFit: "contain",
   names: ["Dr. Michael Njo"],

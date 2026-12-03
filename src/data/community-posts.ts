@@ -27,10 +27,92 @@ export type CommunityPost = {
     href: string;
     label: string;
   };
+  links?: {
+    href: string;
+    label: string;
+  }[];
   body: string[];
 };
 
+export function getCommunityPostLinks(post: CommunityPost) {
+  return post.links ?? (post.link ? [post.link] : []);
+}
+
+const bestsellerCloseUp: CommunityPostImage = {
+  src: "/media/handbook-bestseller-circled-close-up.jpg",
+  width: 420,
+  height: 80,
+  alt: "Amazon’s #1 Best Seller badge circled in red, followed by the category “in Dentistry.”",
+  caption: "The Second Edition reached #1 Best Seller in Dentistry on Amazon.",
+};
+
+const nextLevelCeoEpisodeLink = {
+  href: "https://cast.insidesuccesstv.com/michael-njo",
+  label: "Episode page on Inside Success TV",
+};
+
+const nextLevelCeoPressReleaseLink = {
+  href: "https://www.courier-journal.com/press-release/story/262437/dr-michael-njo-featured-on-next-level-ceo-tv/",
+  label: "Press release in the Courier-Journal",
+};
+
 export const communityPosts: CommunityPost[] = [
+  {
+    slug: "dr-michael-njo-featured-on-next-level-ceo-tv",
+    title: "Dr. Michael Njo Featured on Next Level CEO TV",
+    description:
+      "Dr. Michael Njo appears on Next Level CEO, the educational series hosted by Daymond John, discussing practice value, financial sustainability, and ownership transitions.",
+    publishedAt: "2026-12-01",
+    image: {
+      src: "/dr-njo-headshot.webp",
+      width: 383,
+      height: 460,
+      alt: "Dr. Michael Njo, DDS, professional headshot.",
+      caption: "Dr. Michael Njo, DDS.",
+    },
+    link: nextLevelCeoEpisodeLink,
+    links: [nextLevelCeoEpisodeLink, nextLevelCeoPressReleaseLink],
+    body: [
+      "Dr. Michael Njo, founder of Dental Strategies and the Practice Transitions Institute, is featured on Next Level CEO, an educational series hosted by Daymond John.",
+      "In the episode, Dr. Michael Njo discusses how dentists can evaluate practice value beyond collection-based estimates, assess financial sustainability, prepare for ownership transitions, and build teams capable of operating with greater independence.",
+      "“Start preparing for a transition while you still have choices,” said Dr. Michael Njo.",
+    ],
+  },
+  // Publish by merging on November 18, 2026 (America/Los_Angeles), never earlier.
+  // publishedAt is display/schema metadata; community posts have no date gate.
+  {
+    slug: "dental-practice-transitions-handbook-second-edition-bestseller",
+    title: "Dental Practice Transitions Handbook, Second Edition, Hits #1 Best Seller",
+    description:
+      "A thank-you from Dr. Njo as the Second Edition reaches Amazon’s #1 Best Seller spot in Dentistry.",
+    publishedAt: "2026-11-18",
+    socialImage: {
+      src: "/media/handbook-bestseller-social.jpg",
+      width: 1200,
+      height: 639,
+      alt: "Nancy Coy and Dr. Michael Njo on a video call with the handbook’s Amazon bestseller listing on screen.",
+    },
+    image: bestsellerCloseUp,
+    imageLayout: "stacked-hero",
+    images: [
+      bestsellerCloseUp,
+      {
+        src: "/media/dental-practice-transitions-handbook-second-edition-bestseller.webp",
+        width: 2000,
+        height: 1065,
+        alt: "Video call in which Nancy Coy shares the Amazon listing for Dr. Michael Njo’s Dental Practice Transitions Handbook, Second Edition, showing the #1 Best Seller badge in Dentistry, with Dr. Njo on the call.",
+        caption: "Nancy Coy shares the Second Edition’s #1 Best Seller listing in Dentistry with Dr. Njo.",
+      },
+    ],
+    link: {
+      href: "https://www.amazon.com/dp/B0HRL1C1LZ",
+      label: "Dental Practice Transitions Handbook, Second Edition, on Amazon",
+    },
+    body: [
+      "My dear friend and colleague, Nancy Coy, shared that my new book, Dental Practice Transitions Handbook: A Blueprint for Buying and Selling Healthcare Practices in Different Economic Climates, Second Edition, reached #1 Best Seller in Dentistry.",
+      "Thank you to my colleagues, friends, clients, and future clients for ordering my book. Happy reading and learning!",
+    ],
+  },
   {
     slug: "dental-lifestyles-40-over-40-2026",
     title: "Dr. Njo Named a Dental Lifestyles 40 Over 40 Awardee for 2026",
@@ -123,9 +205,12 @@ export const communityPosts: CommunityPost[] = [
       "Michael also supports buyers searching for the right practice and helps structure doctor-to-doctor transitions that create sustainable, mutually beneficial outcomes.",
       "Known for his relationship-first approach, Michael has built much of his business through direct referrals and long-term professional trust. He works closely with dental CPAs, attorneys, lenders, consultants, and wealth advisors to help practice owners make informed decisions at every stage.",
       "We’re proud to spotlight Michael Njo and recognize the strategic guidance, clinical perspective, and commitment to thoughtful dental practice transitions that he brings to the Backstage community.",
-      "Learn more about Michael Njo and Dental Strategies: https://www.linkedin.com/in/michael-njo-b215a33a1/",
       "Discover more members of the Backstage community at backstagedentistry.com.",
     ],
+    link: {
+      href: "https://www.linkedin.com/in/michael-njo-dds/",
+      label: "Connect with Michael Njo on LinkedIn",
+    },
   },
   {
     slug: "peninsula-dental-society-merger",

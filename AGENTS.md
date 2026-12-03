@@ -25,7 +25,9 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - there are no internal API routes for form submission
 - Preserve analytics behavior:
   - one consent manager is mounted in the root layout
-  - Google Analytics, Hotjar, and Vercel Analytics load only after consent on the canonical production host
+  - analytics run only on the canonical production host (plus `*.vercel.app` previews opened with `?analytics_test=1`, GA only, in debug mode)
+  - Google Analytics is opt-out: it loads unless the visitor declines, with Google Consent Mode v2 defaulting `analytics_storage` to denied for EEA/UK/CH and granted elsewhere; ad consent types are always denied
+  - Hotjar and Vercel Analytics load only after the visitor selects **Allow analytics**
   - conversion events must never include submitted form values or other personal data
 
 ## Runtime and Tooling
@@ -41,7 +43,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - Root layout
   - Mounts the single global analytics consent manager
 - `src/components/analytics-consent.tsx`
-  - Consent-gated, production-host-only Vercel Analytics, Google Analytics, and Hotjar loading
+  - Opt-out Google Analytics (Consent Mode v2) and opt-in Vercel Analytics and Hotjar, production host only
 - `src/lib/analytics-events.ts`
   - Shared non-sensitive conversion-event interface
 - `src/config/site.ts`
@@ -84,7 +86,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - mosaic media defaults to preserving the full image; use `objectFit: "cover"` only for a deliberate, reviewed crop
   - inventory `caption` fields stay hidden until a caption is saved through `GET/PATCH /api/photo-captions`. The Njo dashboard Photos tab is the editor. Saved captions render on the profile mosaic/lightbox via `qaCaptions`. Empty/whitespace save unpublishes. Do not render inventory captions, name bars, or `PhotoNameOverlay`. Hero slides stay caption-free. Keep accurate `alt` text. See `docs/photo-caption-qa.md`.
   - `sharedUpdateImages` is the September 2026 photo set from Dr. Njo plus the photos mirrored from the PTI site; both sites carry the same photos and testimonials, so mirror additions to `enzo-prism/pti`
-  - `secondEditionAnnouncementImage` is the handbook second-edition "Coming Soon" graphic used on `/resources` and the `/resources/second-book` hero
+  - `secondEditionAnnouncementImage` is the handbook second-edition launch graphic (`/media/handbook-second-edition-cover.webp`, the "Coming Soon" ribbon removed after the Nov 17, 2026 release; its id stays `handbook-second-edition-coming-soon` so saved captions keep working) used on `/books`, `/resources` and the `/resources/second-book` hero
 - `src/components/media/editorial-mosaic.tsx`
   - grid tiles derive their aspect ratio from each asset's display dimensions and preserve the full image by default; `layoutMode="columns"` uses intrinsic width/height
   - optional `qaCaptions` overlay shows only captions saved through `/api/photo-captions`
@@ -107,16 +109,18 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
 - `src/data/podcast-episode.ts`
   - Official Apple Podcasts embed and listings for `/navigating-dental-insurance-podcast`
 - `src/data/resource-articles.ts`
-  - includes `/resources/second-book`: the expanded second edition of *Dental Practice Transitions Handbook* (same title/subtitle, foreword by Dr. Glenn Vo, new advisor material and appendices). Optional `heroImage` renders on the article detail page. No release date is published; do not invent one.
+  - includes `/resources/second-book`: the expanded second edition of *Dental Practice Transitions Handbook* (same title/subtitle, foreword by Dr. Glenn Vo, new advisor material and appendices). Optional `heroImage` renders on the article detail page. The confirmed launch date is November 17, 2026. Keep prelaunch wording until release details are verified; the Second Edition Kindle purchase URL is not yet confirmed. Do not substitute the first-edition destination.
 - `src/components/pages/michael-njo-dds.tsx`
-  - News tab copy, the Dental Lifestyles 40 Over 40 honor (`public/media/dental-lifestyles-40-over-40-honoree-2026.webp`, `#dental-lifestyles-40-over-40-2026`), the IrReplaceable recommendation (`public/media/irreplaceable-leah-roling-dr-njo.webp`, `#irreplaceable-leah-roling`), the Backstage Business Spotlight (`public/media/backstage-business-spotlight-michael-njo.webp`, `#backstage-business-spotlight-michael-njo`), the Diana Fat Board of Regents congratulations (`public/media/diana-fat-board-of-regents.webp`), The Practice Blueprint dinner recap (`public/media/poe-roseville-aug-2026.webp`), Another perfect match photos (`public/media/bill-mikki-porch.webp`, `bill-mikki-trio.webp`), Beyond the Chair flyer (`public/media/promotional-flyer-dental-strategies.webp`), and dinner photos (`public/media/IMG_4918.webp`, `IMG_4923.webp`, `IMG_3346.webp`)
+  - News tab copy, the Next Level CEO TV feature (`/dr-njo-headshot.webp`, `#dr-michael-njo-featured-on-next-level-ceo-tv`), the Dental Lifestyles 40 Over 40 honor (`public/media/dental-lifestyles-40-over-40-honoree-2026.webp`, `#dental-lifestyles-40-over-40-2026`), the IrReplaceable recommendation (`public/media/irreplaceable-leah-roling-dr-njo.webp`, `#irreplaceable-leah-roling`), the Backstage Business Spotlight (`public/media/backstage-business-spotlight-michael-njo.webp`, `#backstage-business-spotlight-michael-njo`), the Diana Fat Board of Regents congratulations (`public/media/diana-fat-board-of-regents.webp`), The Practice Blueprint dinner recap (`public/media/poe-roseville-aug-2026.webp`), Another perfect match photos (`public/media/bill-mikki-porch.webp`, `bill-mikki-trio.webp`), Beyond the Chair flyer (`public/media/promotional-flyer-dental-strategies.webp`), and dinner photos (`public/media/IMG_4918.webp`, `IMG_4923.webp`, `IMG_3346.webp`)
   - loads reviewed `qaCaptions` from `/api/photo-captions` for mosaic and lightbox; do not use inventory `caption` fields
 - `src/data/events.ts`
   - Editorial event records plus date-aware upcoming/current derivation
   - Home/profile routes refresh event state hourly and completed events are excluded from current Event schema
   - Current programs that PTI hosts (including Beyond the Chair) set `registrationUrl` so home, news, and community posts hand off to PTI instead of a generic contact CTA
-  - The October 2, 2026 Sacramento date stays on Mastering Your Dental Transition (no duplicate date, no news post); occurrence-only flyer, TDIC venue, speakers, and date-gated early-bird pricing live on that date
-  - 2027 Mastering Your Dental Transition dates include San Francisco on July 30, 2027 (QUO, 1 Post Street) and Sacramento on October 15, 2027 (TDIC Headquarters); calendar only, no news posts
+  - The October 2, 2026 Sacramento date stays on Mastering Your Dental Transition (no duplicate date, no news post); speakers and date-gated early-bird pricing stay on that date, with no public flyer. MYDT locations are city/state only, program prose must not name venues/host firms, and occurrence guest labels are prohibited
+  - 2027 Mastering Your Dental Transition dates include San Francisco on July 30, 2027 and Sacramento on October 15, 2027; city/state only, calendar only, no news posts
+  - Beyond the Chair is a workshop and retains The Phillips Group venue/address; seminars and workshops both emit EducationEvent. Dinners and the Leadership Retreat are outside the MYDT city-only rule
+  - Every Event Place has a city-only PostalAddress parsed from the final city/state pair, never a street/suite; invalid locations throw rather than omitting the address
 - `src/lib/profile-tabs.ts`
   - Keeps profile tabs, `?tab=news`, news hashes, browser history, and campaign parameters synchronized
 - `src/components/book-launch-feature.tsx`
@@ -138,7 +142,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - Shared trimming, maximum lengths, HTTP(S) URL normalization, privacy acknowledgment, honeypot, and repeat-submit safeguards
 - `scripts/*`
   - parity and SEO validation scripts
-  - `check-events.ts` (`npm run check:events`, included in `check:parity`) is the fast event/news-polish source check. The mutant sandbox is opt-in via `npm run check:events-mutants` or `NEWS_POLISH_MUTANTS=1`, or the manual `workflow_dispatch` job, and is not part of `check:parity`. Sandboxes write `owner.pid` atomically; sweep removes dead owners immediately and treats empty/garbled/EPERM owners as live unless older than 30 minutes. Interrupt cleanup is best-effort; leftovers are swept on the next start. `NEWS_POLISH_MUTANT_PROOF` is unused.
+  - `check-events.ts` (`npm run check:events`, included in `check:parity`) is the fast event/news-polish source check, including the normalized MYDT city-only guard over program `title`, `description`, `locationLabel`, fallback `nextDateLabel`/`timeLabel`, and occurrence `location`, `guestLabel`, `headline`, `flyerImageAlt`, `dateLabel`, `timeLabel`, and `pricing.earlyBirdDeadlineLabel`. Speaker names/titles and program/occurrence highlights are excluded because people/alumni mentions are not venues. Leading Saint abbreviations and trailing Connecticut codes in city/state text pass without exempting street or firm matches. The news-polish and seminar mutant sandbox runs via `npm run check:events-mutants`, is included in `check:parity` (about 77 seconds locally), and is also available via `NEWS_POLISH_MUTANTS=1` or the manual `workflow_dispatch` job. It mutates sandbox copies, including `events.ts`, and verifies the repo originals stay unchanged. Sandboxes write `owner.pid` atomically; sweep removes dead owners immediately and treats empty/garbled/EPERM owners as live unless older than 30 minutes. Interrupt cleanup is best-effort; leftovers are swept on the next start. `NEWS_POLISH_MUTANT_PROOF` is unused.
   - `check-irreplaceable-ax.ts` (`npm run check:irreplaceable-ax`, after `build` in `check:parity`) waits for `document.readyState === "complete"` via `Runtime.evaluate`, then asks Chrome for the IrReplaceable `h1` accessible name and asserts every News card date is a visible 13px `<p>` at 1280, 768 and 390px, including opacity, color, scale and nested elements. `ubuntu-latest` ships Google Chrome. The Chrome user-data dir is removed after the run.
   - `check-media.ts` rejects EXIF-rotated editorial imports unless their displayed dimensions are declared explicitly, blocks unmanaged `object-cover`, checks that galleries and slides cannot re-crop during interaction, fails if inventory captions or name bars are reintroduced, and requires the QA overlay plus store `applyLiveCaptionEdit` / `replaceMemory`. IrReplaceable OG JPEG is regenerated by `scripts/generate-irreplaceable-og.ts` (`npm run generate:irreplaceable-og`)
   - `check-photo-captions.ts` (`npm run check:photo-captions`, included in `check:parity`) proves a caption edit survives save, a fresh load, a second edit, and unpublish without losing other saved captions
@@ -200,6 +204,26 @@ Check these hotspots first when your work touches:
   - `npm run check:parity`
 - Deployment-sensitive change:
   - use the preview workflow in `docs/deployment-runbook.md`
+- Seasonal layer change:
+  - `npm run check:seasonal`, then check `?season=christmas` and `?season=off` at 375/768/1440
+
+## Seasonal layer
+
+A small, date-gated decoration layer on top of the navy-and-gold brand (currently Christmas 2026: Nov 27 - Dec 31 2026, `America/Los_Angeles`). It is never a re-theme: no copy, titles, metadata, schema, URLs or offers change. `dental-strategies.com` redirects to `michaelnjodds.com`, so one layer covers both domains.
+
+- Files:
+  - `src/lib/seasonal.ts` - season config (`christmas2026`, `activeSeason`), the date gate, and `buildSeasonScript` (no imports, so the check script loads it directly)
+  - `src/components/seasonal/seasonal-chrome.tsx` - head script, footer greeting and garland, 404 ornament (no client JS)
+  - `src/components/seasonal/seasonal-home.tsx` + `season-client.tsx` - homepage pieces: the navy foil greeting chip with the pause control and (below 1024px) the compact star chart; the hero's gilt frame with its light sweep, warm light pool, wide gold star chart of the December sky (Orion, Sirius, Aldebaran, the Pleiades) and lit medallion; the headshot laurel; stats ornaments; closing-band lights and once-per-session gold flurry
+  - the "Seasonal layer" block at the end of `src/app/globals.css`, and art in `public/seasonal/christmas-2026/`
+- Gate: an inline `<head>` script (`<SeasonScript />` in `src/app/layout.tsx`) sets `<html data-njo-season="christmas">` before first paint, reading the visitor's clock as Pacific calendar days. It fails closed on any error. It also sets `data-njo-season-calm` for reduced motion or Save-Data (finished art, no motion) and swaps the favicon to the seasonal icon.
+- Preview / QA: `?season=christmas` forces it on for the tab, `?season=off` turns it off in this browser (localStorage `njo-season`), `?season=auto` resets to the calendar. Add `&phase=eve|newyear` and `&daypart=dusk|night` to review the time arc (ignored when the season is off).
+- Time arc: the head script also sets `data-njo-phase` (`advent` to Dec 23, `eve` Dec 24-25, `newyear` Dec 26-31) and `data-njo-daypart` (`dusk` within 30 minutes of the Bay Area sunset in `christmas2026.sunsets`, `night` until 06:45, else `day`), re-checked every 10 minutes. Dusk and night raise `--njo-lit` (glows, light pools, star halos). Eve lights Sirius as the Christmas star with a once-per-session ignite and meteor; New Year swaps the greeting chip and footer to "Happy New Year", adds champagne glints and a once-per-session foil confetti. Greeting copy only: never hours, offers or claims.
+- Consent: on a first visit with the analytics banner undecided, the head script sets `data-njo-reveal-hold`, which keeps the hero medallion's reveal waiting until the visitor chooses (`dental-strategies:analytics-consent-change`) or 8 seconds pass. The banner itself is never changed.
+- Looping ambience (star twinkle, gold dust, foil sheen, lights) runs only under `<html data-njo-ambient="on">`, which only the pause control (`AmbientToggle`, a real `aria-pressed` button beside the greeting) sets; the choice persists in localStorage `njo-season-ambient`. Calm visitors never see the control and get the finished, lit art with nothing moving. Tap reactions (stars flare, medallion turns, laurel glints) sit on decorative `aria-hidden` pieces that never overlap controls. Particle budget: 40 desktop, 20 phone (checked).
+- Rules: every seasonal element is `aria-hidden` and `pointer-events: none` (except the pause button and the three tap targets), and hidden by `.njo-season-only` until the attribute is set (no layout shift). Nothing may cover text, CTAs or slideshow controls at 375/768/1440. Animate only transform, opacity and clip-path; one-off motion ends within 5s; loops only behind `data-njo-ambient`; below-the-fold motion starts on first sight (`SeasonPlay`, IntersectionObserver). `.njo-season-only` sets `display` outside Tailwind layers, so put breakpoint visibility on an inner element or in the seasonal CSS.
+- Test: `npm run check:seasonal` (part of `check:parity`) covers the date boundaries, the head script in a fake browser (preview, opt-out, reset, calm flag, blocked storage, fail-closed), the phase and daypart boundaries (local midnight Dec 24, Dec 26, Jan 1; dusk edges), the consent hold, the motion, loop-gating and timing rules, the particle budget, and the art files.
+- Retire: after Dec 31 the gate turns everything off by itself. To remove it, set `activeSeason` to `null` (ships no script) or delete the files above, the wiring in `layout.tsx`, `site-header.tsx`, `site-footer.tsx`, `pages/home.tsx` and `pages/not-found.tsx`, and the `check:seasonal` script. For a new season, add a theme object and art folder and update the dates in `scripts/check-seasonal.ts`.
 
 ## Analytics Notes
 
@@ -244,3 +268,5 @@ Update these together when behavior changes:
 - the specific runbook in `docs/`
 
 October 14, 2027: Panel of Experts Dinner at Frank Fat's Restaurant, Sacramento. Only date and venue are confirmed; preserve the date-only schema and "Details to follow" status until more details are approved.
+
+SEO/AEO release details and verification: [`docs/seo-aeo-release-2026-11-06.md`](docs/seo-aeo-release-2026-11-06.md).

@@ -31,7 +31,7 @@ export type EventOccurrence = {
 
 export type EventProgram = {
   slug: string;
-  category: "seminar" | "conference" | "dinner";
+  category: "seminar" | "workshop" | "conference" | "dinner";
   registrationStatus: "Registration Open" | "Details to follow";
   scheduleLabel?: string;
   title: string;
@@ -145,12 +145,43 @@ export function getUpcomingEventPrograms(
   });
 }
 
+export type PreviousEventProgram = EventProgram & {
+  completedOccurrences: EventOccurrence[];
+};
+
+/**
+ * Builds the Previous Events grouping: every completed occurrence from the
+ * editorial programs, including programs with no upcoming dates left (which
+ * `getUpcomingEventPrograms` drops entirely). Occurrences sort newest first
+ * inside each program, and programs sort by their most recent completed date.
+ * Like `getUpcomingEventPrograms`, this never mutates the editorial source.
+ */
+export function getPreviousEventPrograms(
+  referenceDate: Date,
+  programs: readonly EventProgram[] = eventPrograms,
+): PreviousEventProgram[] {
+  return programs
+    .map((program) => {
+      const completedOccurrences = getProgramOccurrences(program)
+        .filter((occurrence) => !isEventOccurrenceUpcoming(occurrence, referenceDate))
+        .sort(
+          (left, right) => parseDateTime(right.startDateTime) - parseDateTime(left.startDateTime),
+        );
+      return { ...program, completedOccurrences };
+    })
+    .filter((program) => program.completedOccurrences.length > 0)
+    .sort(
+      (left, right) =>
+        parseDateTime(right.completedOccurrences[0].startDateTime) -
+        parseDateTime(left.completedOccurrences[0].startDateTime),
+    );
+}
+
 export const eventPrograms: EventProgram[] = [
   {
     slug: "mastering-your-dental-transition",
     category: "seminar",
     registrationStatus: "Registration Open",
-    scheduleLabel: "6 dates",
     title: "Mastering Your Dental Transition Into and Out of Practice",
     nextDateLabel: "April 10, 2026",
     nextDateTime: "2026-04-10T08:00:00-07:00",
@@ -177,7 +208,7 @@ export const eventPrograms: EventProgram[] = [
       {
         dateLabel: "July 17, 2026",
         timeLabel: "8am - 3pm",
-        location: "University of the Pacific (UOP) Arthur A. Dugoni School of Dentistry, San Francisco, CA",
+        location: "San Francisco, CA",
         startDateTime: "2026-07-17T08:00:00-07:00",
         endDateTime: "2026-07-17T15:00:00-07:00",
       },
@@ -185,14 +216,10 @@ export const eventPrograms: EventProgram[] = [
         id: "sacramento-seminar-oct-2026",
         dateLabel: "October 2, 2026",
         timeLabel: "8am - 3pm",
-        location: "TDIC Headquarters, 1201 K St, 14th Floor, Sacramento, CA",
+        location: "Sacramento, CA",
         startDateTime: "2026-10-02T08:00:00-07:00",
         endDateTime: "2026-10-02T15:00:00-07:00",
-        flyerImage: "/media/sacramento-seminar-oct-2026.webp",
-        flyerImageAlt:
-          "Practice Transitions Institute Sacramento seminar flyer, October 2 2026 at TDIC Headquarters.",
         headline: "Before you buy, expand, partner, or sell / Know your options",
-        guestLabel: "Special Sacramento guest: TDIC",
         speakers: [
           { name: "Liz Armato", title: "COO" },
           { name: "Dr. Michael Njo", title: "Founder & Lead Transition Consultant" },
@@ -217,26 +244,25 @@ export const eventPrograms: EventProgram[] = [
       {
         dateLabel: "March 12, 2027",
         timeLabel: "8am - 3pm",
-        location: "The Phillips Group, 2300 E Katella Ave #405, Anaheim, CA",
+        location: "Anaheim, CA",
         startDateTime: "2027-03-12T08:00:00-08:00",
         endDateTime: "2027-03-12T15:00:00-08:00",
       },
       {
         dateLabel: "July 30, 2027",
         timeLabel: "8am - 3pm",
-        location: "QUO, 1 Post Street, San Francisco, CA",
+        location: "San Francisco, CA",
         startDateTime: "2027-07-30T08:00:00-07:00",
         endDateTime: "2027-07-30T15:00:00-07:00",
       },
       {
         dateLabel: "October 15, 2027",
         timeLabel: "8am - 3pm",
-        location: "TDIC Headquarters, 1201 K St, 14th Floor, Sacramento, CA",
+        location: "Sacramento, CA",
         startDateTime: "2027-10-15T08:00:00-07:00",
         endDateTime: "2027-10-15T15:00:00-07:00",
       },
     ],
-    completedEventsLabel: "View 2 completed events",
     registrationUrl: "https://practicetransitionsinstitute.com/events/practice-transition-seminar",
   },
   {
@@ -263,7 +289,7 @@ export const eventPrograms: EventProgram[] = [
   },
   {
     slug: "beyond-the-chair-anaheim",
-    category: "seminar",
+    category: "workshop",
     registrationStatus: "Registration Open",
     title: "The Dental Practice Beyond the Chair",
     nextDateLabel: "September 25, 2026",
@@ -288,6 +314,48 @@ export const eventPrograms: EventProgram[] = [
       },
     ],
     registrationUrl: "https://practicetransitionsinstitute.com/events",
+  },
+  {
+    slug: "panel-of-experts-2027",
+    category: "dinner",
+    registrationStatus: "Details to follow",
+    title: "Panel of Experts Dinner",
+    nextDateLabel: "January 21, 2027",
+    nextDateTime: "2027-01-21",
+    timeLabel: "Time to be announced",
+    locationLabel: "Orange County, CA",
+    description:
+      "Panel of Experts dinners in Orange County, Thousand Oaks, El Segundo, and Bakersfield in 2027. Time and additional details will be announced.",
+    upcomingDates: [
+      {
+        id: "orange-county-jan-2027",
+        dateLabel: "January 21, 2027",
+        timeLabel: "Time to be announced",
+        location: "Orange County, CA",
+        startDateTime: "2027-01-21",
+      },
+      {
+        id: "thousand-oaks-may-2027",
+        dateLabel: "May 20, 2027",
+        timeLabel: "Time to be announced",
+        location: "Thousand Oaks, CA",
+        startDateTime: "2027-05-20",
+      },
+      {
+        id: "el-segundo-jul-2027",
+        dateLabel: "July 15, 2027",
+        timeLabel: "Time to be announced",
+        location: "El Segundo, CA",
+        startDateTime: "2027-07-15",
+      },
+      {
+        id: "bakersfield-oct-2027",
+        dateLabel: "October 21, 2027",
+        timeLabel: "Time to be announced",
+        location: "Bakersfield, CA",
+        startDateTime: "2027-10-21",
+      },
+    ],
   },
   {
     slug: "panel-of-experts-sacramento-2027",

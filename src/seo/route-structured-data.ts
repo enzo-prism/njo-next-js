@@ -1,4 +1,5 @@
 import { buildResourceArticlePath, getResourceArticleByPath, resourceArticles } from "@/data/resource-articles";
+import { buildSecondEditionBookNode } from "@/data/books";
 import { getCommunityPostByPath } from "@/data/community-posts";
 import { testimonialPages } from "@/data/testimonials";
 import { LEGACY_TESTIMONIAL_SLUGS } from "@/config/routes";
@@ -12,6 +13,7 @@ import {
   getContactStructuredData,
   getContactSuccessStructuredData,
   getHomeStructuredData,
+  getBooksStructuredData,
   getMichaelNjoInterviewStructuredData,
   getMichaelNjoStructuredData,
   getPodcastEpisodeStructuredData,
@@ -354,7 +356,9 @@ function buildResourceArticleStructuredData(pathname: string): SchemaNode | null
     articleNode.articleBody = networkResource.recommendation.paragraphs.join("\n\n");
   }
 
-  const bookNode: SchemaNode | null = launch
+  const bookNode: SchemaNode | null = article.slug === "second-book"
+    ? buildSecondEditionBookNode(PERSON_NODE_ID, { "@id": bookId, subjectOf: { "@id": articleId } })
+    : launch
     ? {
         "@type": "Book",
         "@id": bookId,
@@ -530,6 +534,8 @@ export function buildPageStructuredData(pathname: string): SchemaNode | null {
   if (normalizedPath === "/navigating-dental-insurance-podcast") {
     return getPodcastEpisodeStructuredData();
   }
+
+  if (normalizedPath === "/books") return getBooksStructuredData();
 
   if (normalizedPath === "/resources") {
     return buildResourcesCollectionStructuredData();

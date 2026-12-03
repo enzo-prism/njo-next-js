@@ -90,6 +90,26 @@ async function main() {
       }
     }
 
+    // The Second Edition is published: its page must lead to the Second Edition Kindle listing,
+    // and any first-edition purchase link must stay clearly labeled as the earlier edition.
+    const secondBookResponse = await fetch(`${baseUrl}/resources/second-book`);
+    assert.equal(secondBookResponse.status, 200, "Second Edition page must render");
+    const secondBookHtml = await secondBookResponse.text();
+    assert.ok(secondBookHtml.includes("November 17, 2026"), "Second Edition page must show the publication date");
+    assert.ok(resourcesHtml.includes("Out now · #1 Best Seller in Dentistry"), "Resources feature must show the launched status");
+    for (const stale of ["date has not been announced", "purchase link will be added", "Launching November 17", "pre-order", "Pre-order", "next book"]) {
+      assert.ok(!secondBookHtml.includes(stale), `Second Edition page must not retain prelaunch wording: ${stale}`);
+    }
+    const amazonLinks = [...secondBookHtml.matchAll(/<a\b[^>]*href="([^"]*amazon\.com[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
+    assert.ok(amazonLinks.some(([, href]) => href.includes("B0HRL1C1LZ")), "Second Edition page must link to the Second Edition Kindle listing");
+    for (const [, href, label] of amazonLinks) {
+      if (href.includes("1627878718")) {
+        assert.match(label, /first edition/i, "Earlier edition purchase link must remain clearly labeled");
+      } else {
+        assert.ok(href.includes("B0HRL1C1LZ"), `Unexpected Amazon destination on the Second Edition page: ${href}`);
+      }
+    }
+
     assert.match(
       robotsText,
       new RegExp(`Sitemap: ${buildCanonicalUrl("/sitemap.xml").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`),

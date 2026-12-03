@@ -22,6 +22,11 @@ const navItems: NavItem[] = [
   { href: "/michael-njo-dds", label: "About" },
   { href: "/testimonials", label: "Testimonials" },
   {
+    href: "/books",
+    label: "Books",
+    description: "The Dental Practice Transitions Handbook and more.",
+  },
+  {
     href: "/resources",
     label: "Resources",
     description: "Books, articles, and education for owners.",
@@ -48,14 +53,18 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
       <Container className="flex items-center justify-between gap-3 py-3">
         <Link href="/" className="group flex items-center gap-2.5">
-          <Image
-            src="/favicon-32x32.png"
-            alt=""
-            width={32}
-            height={32}
-            className="h-9 w-9 shrink-0 object-contain"
-            priority
-          />
+          <span className="relative shrink-0">
+            <Image
+              src="/favicon-32x32.png"
+              alt=""
+              width={32}
+              height={32}
+              className="h-9 w-9 shrink-0 object-contain"
+              priority
+            />
+            {/* December seasonal layer: a foil sparkle (CSS only, hidden out of season). */}
+            <span aria-hidden="true" className="njo-season-only njo-art njo-art-star njo-header-sparkle" />
+          </span>
           <span className="flex flex-col leading-tight">
             <span className="font-serif text-[15px] font-semibold tracking-tight text-foreground">
               Dr. Michael Njo

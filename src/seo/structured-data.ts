@@ -1,6 +1,7 @@
 import { getUpcomingEventPrograms } from "@/data/events";
 import { interviewVideo as interviewVideoAssets } from "@/data/interview-video";
 import { boomCloudPodcastEpisode, PODCAST_PATH } from "@/data/podcast-episode";
+import { buildFirstEditionBookNode, buildSecondEditionBookNode } from "@/data/books";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY, CONTACT_URL, SITE_URL, SOCIAL_SHARE_IMAGE } from "@/config/site";
 
 export type FAQItem = {
@@ -12,6 +13,8 @@ export type ServiceDetail = {
   name: string;
   description: string;
   audience: string;
+  href?: string;
+  linkLabel?: string;
 };
 
 export type ResourceHighlight = {
@@ -39,8 +42,7 @@ export const siteMetadata = {
   description:
     "Dr. Michael Njo mentors dentists, physicians, and entrepreneurs through Dental Strategies, HealthcareStrategiesMD, Business Strategies, and Practice Transitions Institute.",
   sameAs: [
-    "https://practicetransitionsinstitute.com/",
-    "https://www.amazon.com/Dental-Practice-Transitions-Handbook-Healthcare/dp/1627878718",
+    "https://practicetransitionsinstitute.com/drnjo",
   ],
   logo: SOCIAL_SHARE_IMAGE.url,
 };
@@ -58,7 +60,7 @@ export const personProfile = {
   alternateName: "Michael Njo DDS",
   jobTitle: "Founder & Strategy Consultant",
   description:
-    "Dr. Michael Njo leads Dental Strategies, HealthcareStrategiesMD, Business Strategies, and Practice Transitions Institute to mentor healthcare owners through practice launches, growth, transitions, and dental career development. He is also the author of Dental Practice Transitions Handbook and a guest lecturer for dental residency programs.",
+    "Dr. Michael Njo leads Dental Strategies, HealthcareStrategiesMD, Business Strategies, and Practice Transitions Institute to mentor healthcare owners through practice launches, growth, transitions, and dental career development. He is the author of Dental Practice Transitions Handbook, whose Second Edition (November 2026) reached #1 Best Seller in Dentistry on Amazon, and a guest lecturer for dental residency programs.",
 };
 
 export const organizationProfile = {
@@ -81,6 +83,11 @@ export const faqItems: FAQItem[] = [
       "Michael Njo, DDS delivers bespoke consulting across practice startups, acquisitions, valuations, transitions, leadership development, and team training. His playbooks combine clinical experience with business strategy to elevate growth while protecting patient care standards.",
   },
   {
+    question: "What is the Dental Practice Transitions Handbook?",
+    answer:
+      "Dental Practice Transitions Handbook: A Blueprint for Buying and Selling Healthcare Practices in Different Economic Climates is Dr. Njo's guide to buying, selling, and structuring dental practice transitions. The expanded Second Edition, with a foreword by Dr. Glenn Vo, was published on Kindle on November 17, 2026 and reached #1 Best Seller in Dentistry on Amazon. Compare the editions at https://michaelnjodds.com/books.",
+  },
+  {
     question: "How can I work with Dr. Michael Njo?",
     answer: `You can contact Dr. Michael Njo through the form at ${contactDetails.contactUrl}, email ${contactDetails.email}, or call ${contactDetails.phoneDisplay}. He begins with an assessment of your goals, timeline, and financial targets before crafting a road map tailored to your practice.`,
   },
@@ -89,6 +96,8 @@ export const faqItems: FAQItem[] = [
 export const services: ServiceDetail[] = [
   {
     name: "Practice launches and acquisitions",
+    href: "https://practicetransitionsinstitute.com/services/buying",
+    linkLabel: "Explore acquisition guidance at PTI",
     description:
       "Coaching for dentists planning a start-up or purchase, including diligence, deal structure, and operational onboarding.",
     audience: "Dentists planning a new practice or expanding to a second location",
@@ -101,6 +110,8 @@ export const services: ServiceDetail[] = [
   },
   {
     name: "Practice valuations and transitions",
+    href: "https://practicetransitionsinstitute.com/services/value",
+    linkLabel: "Explore practice valuation at PTI",
     description:
       "Comprehensive valuations, partnership design, retirement roadmaps, and seller/buyer alignment to protect legacy and staff.",
     audience: "Doctors preparing for retirement, partnership changes, or chart sales",
@@ -222,9 +233,23 @@ const getFAQEntity = (): SchemaNode => ({
   })),
 });
 
+export function buildEventPostalAddress(location: string) {
+  // Read only the final city/state pair, even when the Place names a venue and street.
+  const cityState = location.trim().match(/(?:^|,\s*)([A-Z][A-Za-z .'-]+),\s*([A-Z]{2})$/);
+  if (!cityState) {
+    throw new Error(`Event location must end with a city and state: ${location}`);
+  }
+  return {
+    "@type": "PostalAddress",
+    addressLocality: cityState[1].trim(),
+    addressRegion: cityState[2],
+    addressCountry: "US",
+  };
+}
+
 export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[] =>
   getUpcomingEventPrograms(referenceDate).flatMap((program) => {
-    const eventType = program.category === "seminar" ? "EducationEvent" : "Event";
+    const eventType = program.category === "seminar" || program.category === "workshop" ? "EducationEvent" : "Event";
     const pageUrl = `${siteMetadata.siteUrl}/michael-njo-dds?tab=news`;
     const occurrences = program.upcomingDates?.length
       ? program.upcomingDates
@@ -242,6 +267,7 @@ export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[
       location: {
         "@type": "Place",
         name: occurrence.location,
+        address: buildEventPostalAddress(occurrence.location),
       },
       organizer: program.category === "dinner" ? undefined : {
         "@id": `${siteMetadata.siteUrl}#pti`,
@@ -255,37 +281,26 @@ export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[
   });
 
 const getResourceNodes = (): SchemaNode[] =>
-  resources.map((resource) => {
+  resources.flatMap((resource): SchemaNode[] => {
     if (resource.type === "Book") {
-      const bookId = `${siteMetadata.siteUrl}#book`;
-
-      const bookNode: SchemaNode = {
-        "@type": "Book",
-        "@id": bookId,
-        name: resource.name,
-        description: resource.description,
-        isbn: "1627878718",
-        url: resource.url,
-        author: {
-          "@id": personProfile.id,
-        },
-        publisher: {
-          "@id": organizationProfile.id,
-        },
-      };
-      return bookNode;
+      return [
+        buildFirstEditionBookNode(personProfile.id, { description: resource.description }),
+        buildSecondEditionBookNode(personProfile.id),
+      ];
     }
 
-    return {
-      "@type": "EducationalOrganization",
-      "@id": `${siteMetadata.siteUrl}#pti`,
-      name: resource.name,
-      description: resource.description,
-      url: resource.url,
-      founder: {
-        "@id": personProfile.id,
+    return [
+      {
+        "@type": "EducationalOrganization",
+        "@id": `${siteMetadata.siteUrl}#pti`,
+        name: resource.name,
+        description: resource.description,
+        url: resource.url,
+        founder: {
+          "@id": personProfile.id,
+        },
       },
-    };
+    ];
   });
 
 const getCoreGraphNodes = (): SchemaNode[] => {
@@ -304,7 +319,6 @@ const getCoreGraphNodes = (): SchemaNode[] => {
     legalName: organizationProfile.legalName,
     url: organizationProfile.url,
     logo: organizationProfile.logo,
-    sameAs: siteMetadata.sameAs,
     contactPoint,
     founder: {
       "@id": personProfile.id,
@@ -321,6 +335,7 @@ const getCoreGraphNodes = (): SchemaNode[] => {
     url: siteMetadata.siteUrl,
     image: heroImage.url,
     sameAs: siteMetadata.sameAs,
+    affiliation: { "@type": "Organization", "@id": "https://practicetransitionsinstitute.com/#business", name: "Practice Transitions Institute", url: "https://practicetransitionsinstitute.com/" },
     worksFor: {
       "@id": organizationProfile.id,
     },
@@ -337,7 +352,7 @@ const getCoreGraphNodes = (): SchemaNode[] => {
 
   const webSite = {
     "@type": "WebSite",
-    "@id": `${siteMetadata.siteUrl}#website`,
+    "@id": `${siteMetadata.siteUrl}/#website`,
     url: siteMetadata.siteUrl,
     name: siteMetadata.name,
     alternateName: siteMetadata.alternateName,
@@ -390,7 +405,7 @@ const buildWebPage = ({
   description,
   inLanguage: "en",
   isPartOf: {
-    "@id": `${siteMetadata.siteUrl}#website`,
+    "@id": `${siteMetadata.siteUrl}/#website`,
   },
   breadcrumb: {
     "@id": breadcrumbId,
@@ -529,7 +544,7 @@ export const getHomeStructuredData = () => {
       url: siteMetadata.siteUrl,
       breadcrumbId: breadcrumb["@id"] as string,
     }),
-    "@type": ["WebPage", "ProfilePage"],
+    "@type": "WebPage",
     mainEntity: {
       "@id": personProfile.id,
     },
@@ -644,3 +659,10 @@ export const getContactSuccessStructuredData = () => {
     "@graph": graph,
   };
 };
+
+export function getBooksStructuredData() {
+  const url = `${siteMetadata.siteUrl}/books`;
+  const first = buildFirstEditionBookNode(personProfile.id);
+  const second = buildSecondEditionBookNode(personProfile.id);
+  return { "@context": "https://schema.org", "@graph": [...getCoreGraphNodes(), first, second, { "@type": "CollectionPage", "@id": `${url}#webpage`, url, name: "Books by Dr. Michael Njo", mainEntity: { "@type": "ItemList", itemListElement: [first, second].map((book, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": book["@id"] } })) } }] };
+}
