@@ -1,6 +1,7 @@
 export type ProfileTab = "overview" | "news";
 
 const newsSectionIds = new Set([
+  "dr-howard-farran-reviews-second-edition",
   "dr-michael-njo-featured-on-next-level-ceo-tv",
   "dental-practice-transitions-handbook-second-edition-bestseller",
   "dental-lifestyles-40-over-40-2026",
