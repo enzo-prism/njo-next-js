@@ -45,6 +45,25 @@ for (const path of paths) {
   });
 }
 
+/** Every VideoObject in a JSON-LD tree, whether "@type" is a string or an array. */
+function collectVideoObjects(node: unknown): Record<string, unknown>[] {
+  if (Array.isArray(node)) return node.flatMap(collectVideoObjects);
+  if (!node || typeof node !== "object") return [];
+  const record = node as Record<string, unknown>;
+  const own = [record["@type"]].flat().includes("VideoObject") ? [record] : [];
+  return [...own, ...Object.values(record).flatMap(collectVideoObjects)];
+}
+
+// Only the personal video on /books and the featured interview may emit a VideoObject.
+const expectedVideoObjects = new Map<string, number>([["/books", 1], ["/dr-michael-njo-interview", 1]]);
+for (const path of [...new Set([...paths, "/books", "/resources/second-book", "/phillips-event", "/dentalflix"])]) {
+  assert.equal(
+    collectVideoObjects(buildPageStructuredData(path)).length,
+    expectedVideoObjects.get(path) ?? 0,
+    `Unexpected VideoObject count for ${path}`,
+  );
+}
+
 const dentalExitBlueprintPath = buildResourceArticlePath("dental-exit-blueprint");
 const dentalExitBlueprintSchema = buildPageStructuredData(dentalExitBlueprintPath);
 assert.ok(dentalExitBlueprintSchema, "Expected structured data for the Dental Exit Blueprint launch");
@@ -275,11 +294,11 @@ assert.equal(secondEdition.datePublished, "2026-11-17", "Second Edition was publ
 assert.equal(secondEdition.bookFormat, "https://schema.org/EBook", "Only the Kindle edition is verified");
 assert.deepEqual(secondEdition.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "B0HRL1C1LZ" });
 assert.ok(String(secondEdition.award).startsWith("#1 Best Seller in Dentistry"), "The verified bestseller milestone belongs on the Book");
-const videoObjects = booksGraph.filter((node) => node["@type"] === "VideoObject");
+const videoObjects = collectVideoObjects(booksGraph);
 assert.equal(videoObjects.length, 1, "The books hub must carry exactly one VideoObject (the personal video, not the 31s trailer)");
 const trailer = videoObjects[0];
 assert.ok(trailer, "The books hub must include the Second Edition VideoObject");
-assert.equal(trailer.name, "Dental Practice Transition Handbook Second Edition");
+assert.equal(trailer.name, "Dental Practice Transitions Handbook Second Edition");
 assert.equal(trailer.duration, "PT2M6S");
 assert.equal(trailer.uploadDate, "2026-12-03");
 assert.equal(

@@ -96,7 +96,27 @@ async function main() {
     assert.equal(secondBookResponse.status, 200, "Second Edition page must render");
     const secondBookHtml = await secondBookResponse.text();
     assert.ok(secondBookHtml.includes("November 17, 2026"), "Second Edition page must show the publication date");
-    assert.ok(resourcesHtml.includes("Out now · #1 Best Seller in Dentistry"), "Resources feature must show the launched status");
+    assert.ok(resourcesHtml.includes("Out now · Reached #1 Best Seller in Dentistry"), "Resources feature must show the launched status");
+    // Present-tense rank claims go stale: only past-tense wording may appear on these pages.
+    assert.ok(!/(?<!Reached |reached |after reaching )#1 Best Seller/i.test(resourcesHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")), "Resources must not claim a present-tense #1 Best Seller");
+    // Schema guard on rendered HTML: @type may be an array, and a stray VideoObject must fail on any of these pages.
+    const countVideoObjects = (node: unknown): number =>
+      Array.isArray(node)
+        ? node.reduce((total: number, item) => total + countVideoObjects(item), 0)
+        : node && typeof node === "object"
+          ? ([(node as Record<string, unknown>)["@type"]].flat().includes("VideoObject") ? 1 : 0) +
+            Object.values(node).reduce((total: number, item) => total + countVideoObjects(item), 0)
+          : 0;
+    const videoObjectsInHtml = (html: string) =>
+      [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].reduce(
+        (total, match) => total + countVideoObjects(JSON.parse(match[1])),
+        0,
+      );
+    const booksHtml = await (await fetch(`${baseUrl}/books`)).text();
+    assert.equal(videoObjectsInHtml(homeHtml), 0, "Home must not emit a VideoObject");
+    assert.equal(videoObjectsInHtml(resourcesHtml), 0, "Resources must not emit a VideoObject");
+    assert.equal(videoObjectsInHtml(secondBookHtml), 0, "Second Edition page must not emit a VideoObject");
+    assert.equal(videoObjectsInHtml(booksHtml), 1, "Books must emit exactly one VideoObject (the personal video)");
     for (const stale of ["date has not been announced", "purchase link will be added", "Launching November 17", "pre-order", "Pre-order", "next book"]) {
       assert.ok(!secondBookHtml.includes(stale), `Second Edition page must not retain prelaunch wording: ${stale}`);
     }

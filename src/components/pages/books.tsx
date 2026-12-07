@@ -88,7 +88,7 @@ export default function BooksPage() {
             <div className="min-w-0 space-y-5 px-6 pb-8 sm:px-10 sm:pb-10 lg:px-8 lg:py-12 lg:pr-12">
               <div className="inline-flex max-w-full items-center gap-2 whitespace-normal rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1.5 text-xs font-semibold uppercase leading-snug tracking-[0.16em] text-amber-200">
                 <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Second Edition · {SECOND_EDITION.bestsellerMilestone}
+                Second Edition · {SECOND_EDITION.bestsellerPill}
               </div>
 
               <div className="space-y-3">

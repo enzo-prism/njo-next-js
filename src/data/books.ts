@@ -35,6 +35,8 @@ export const SECOND_EDITION = {
   forewordByName: "Glenn Vo",
   /** Reached on Nov 18, 2026 (Nancy Coy's screenshot). Rankings move: never say it "is" #1. */
   bestsellerMilestone: "#1 Best Seller in Dentistry on Amazon",
+  /** Standalone claim (no "reached" in front of it), so it carries its own past tense. */
+  bestsellerPill: "Reached #1 Best Seller in Dentistry on Amazon",
   bestsellerAward: "#1 Best Seller in Dentistry on Amazon (November 2026)",
   bestsellerPostPath: "/blog/dental-practice-transitions-handbook-second-edition-bestseller",
 } as const;
