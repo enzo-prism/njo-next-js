@@ -52,6 +52,10 @@ import {
 const panel =
   "rounded-2xl border border-border/70 bg-card p-6 shadow-sm md:p-7";
 
+const farranReviewCommunityPost = communityPosts.find(
+  (post) => post.slug === "dr-howard-farran-reviews-second-edition",
+);
+
 const nextLevelCeoCommunityPost = communityPosts.find(
   (post) => post.slug === "dr-michael-njo-featured-on-next-level-ceo-tv",
 );
@@ -501,6 +505,47 @@ export default function MichaelNjoDDS({
           </TabsContent>
 
           <TabsContent value="news" className="space-y-6">
+            {farranReviewCommunityPost ? (
+              <article
+                id={farranReviewCommunityPost.slug}
+                className={`${panel} scroll-mt-28 space-y-4`}
+              >
+                <p className={newsCardDateClass}>
+                  {formatCommunityPostDate(farranReviewCommunityPost.publishedAt)}
+                </p>
+                <h2 className="font-serif text-xl font-semibold">
+                  {farranReviewCommunityPost.title}
+                </h2>
+                {farranReviewCommunityPost.image ? (
+                  <Image
+                    src={farranReviewCommunityPost.image.src}
+                    alt={farranReviewCommunityPost.image.alt}
+                    width={farranReviewCommunityPost.image.width}
+                    height={farranReviewCommunityPost.image.height}
+                    className="h-auto w-full max-w-md rounded-xl bg-slate-50 object-contain"
+                    sizes="(min-width: 768px) 448px, 100vw"
+                  />
+                ) : null}
+                {farranReviewCommunityPost.body.map((paragraph) => (
+                  <p key={paragraph} className="text-pretty text-sm leading-relaxed text-muted-foreground">
+                    {paragraph}
+                  </p>
+                ))}
+                <div className="flex flex-wrap gap-3">
+                  {farranReviewCommunityPost.link ? (
+                    <Button asChild size="sm">
+                      <a href={farranReviewCommunityPost.link.href} target="_blank" rel="noopener noreferrer">
+                        {farranReviewCommunityPost.link.label}
+                      </a>
+                    </Button>
+                  ) : null}
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={`/blog/${farranReviewCommunityPost.slug}`}>Read the full story</Link>
+                  </Button>
+                </div>
+              </article>
+            ) : null}
+
             {nextLevelCeoCommunityPost ? (
               <article
                 id={nextLevelCeoCommunityPost.slug}
