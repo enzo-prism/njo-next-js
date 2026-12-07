@@ -9,7 +9,8 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CONTACT_PATH } from "@/config/site";
-import { bookTrailer } from "@/data/book-trailer";
+import { BestSellerBadge } from "@/components/best-seller-badge";
+import { bookTrailer, shortBookTrailer } from "@/data/book-trailer";
 import { FIRST_EDITION, SECOND_EDITION } from "@/data/books";
 import { secondEditionAnnouncementImage } from "@/data/media";
 import { buildResourceArticlePath } from "@/data/resource-articles";
@@ -70,7 +71,8 @@ export default function BooksPage() {
           />
           <div className="grid min-w-0 items-center gap-0 lg:grid-cols-[0.95fr_1.05fr]">
             <div className="min-w-0 p-5 sm:p-7 lg:p-9">
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-black/30 shadow-2xl shadow-black/30">
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black/30 shadow-2xl shadow-black/30">
+                <BestSellerBadge />
                 <Image
                   src={secondEditionAnnouncementImage.src}
                   alt={secondEditionAnnouncementImage.alt}
@@ -193,6 +195,31 @@ export default function BooksPage() {
                   src={bookTrailer.captionsPath}
                   default
                 />
+                Your browser does not support embedded video.
+              </video>
+            </div>
+          </figure>
+
+          <figure
+            id="book-trailer-short"
+            className="scroll-mt-28 min-w-0 space-y-3 px-5 pb-5 sm:px-7 sm:pb-7 lg:px-9 lg:pb-9"
+          >
+            <figcaption>
+              <h3 className="font-serif text-lg font-semibold text-white sm:text-xl">
+                {shortBookTrailer.heading}
+              </h3>
+            </figcaption>
+            <div className="aspect-video w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-black/30">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={shortBookTrailer.posterPath}
+                title={shortBookTrailer.name}
+                aria-label={shortBookTrailer.name}
+                className="h-full w-full bg-black"
+              >
+                <source src={shortBookTrailer.playbackPath} type="video/mp4" />
                 Your browser does not support embedded video.
               </video>
             </div>

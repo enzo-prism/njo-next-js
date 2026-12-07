@@ -398,24 +398,38 @@ async function main() {
   ) {
     errors.push("The books hub must use a native self-hosted <video>, not a Loom iframe.");
   }
+  const shortTrailerFile = "videos/dental-practice-transitions-handbook-trailer.mp4";
+  const shortTrailerBytes = await readFile(path.join(publicDirectory, shortTrailerFile));
   if (
-    booksSource.includes("dental-practice-transitions-handbook-trailer") ||
-    bookTrailerSource.includes("dental-practice-transitions-handbook-trailer")
+    createHash("sha256").update(shortTrailerBytes).digest("hex") !==
+    "c9614074bb13d66d13666c26a8100600ab7e82c7acabaa3ced026d0a04fec42e"
   ) {
-    errors.push("Retired 31-second trailer paths must not remain on the books hub.");
+    errors.push(`The 31s trailer must stay byte-identical to the supplied file: public/${shortTrailerFile}`);
   }
-  for (const leftover of [
-    "videos/dental-practice-transitions-handbook-trailer.mp4",
-    "videos/dental-practice-transitions-handbook-trailer-poster.webp",
-  ]) {
+  try {
+    await stat(path.join(publicDirectory, "videos/dental-practice-transitions-handbook-trailer-cover-poster.webp"));
+  } catch {
+    errors.push("Missing book-cover poster for the 31s trailer.");
+  }
+  if (
+    !bookTrailerSource.includes("dental-practice-transitions-handbook-trailer-cover-poster.webp") ||
+    !booksSource.includes("shortBookTrailer") ||
+    booksSource.indexOf("bookTrailer.playbackPath") > booksSource.indexOf("shortBookTrailer.playbackPath")
+  ) {
+    errors.push("The books hub must show Dr. Njo's personal video first, then the 31s trailer with the cover poster.");
+  }
+  for (const leftover of ["videos/dental-practice-transitions-handbook-trailer-poster.webp"]) {
     try {
       await stat(path.join(publicDirectory, leftover));
-      errors.push(`Unused trailer asset must be removed: public/${leftover}`);
+      errors.push(`Retired "right time to buy" trailer poster must stay removed: public/${leftover}`);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
         throw error;
       }
     }
+  }
+  if (!booksSource.includes("<BestSellerBadge") || !(await readFile(path.join(sourceDirectory, "components/pages/resources.tsx"), "utf8")).includes("<BestSellerBadge")) {
+    errors.push("Second Edition cover art on /books and /resources must carry the #1 Best Seller badge.");
   }
 
   if (!mediaSource.includes("Dr. Allen Budenz")) {

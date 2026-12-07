@@ -1,3 +1,4 @@
+import { BestSellerBadge } from "@/components/best-seller-badge";
 import {
   ArrowRight,
   Building2,
@@ -82,7 +83,8 @@ export default function ResourcesPage() {
         <Card className="overflow-hidden">
           <div className="grid gap-0 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="bg-slate-100/70 p-4">
-              <figure className="overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-sm">
+              <figure className="relative overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-sm">
+                <BestSellerBadge />
                 <Image
                   src={secondEditionAnnouncementImage.src}
                   alt={secondEditionAnnouncementImage.alt}
