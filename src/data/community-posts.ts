@@ -58,6 +58,30 @@ const nextLevelCeoPressReleaseLink = {
 
 export const communityPosts: CommunityPost[] = [
   {
+    slug: "dr-howard-farran-reviews-second-edition",
+    title: "Dr. Howard Farran Reviews the Second Edition of My Handbook",
+    description:
+      "Dr. Njo thanks Dr. Howard Farran for his review of the Second Edition and for urging dentists to ask transition questions early.",
+    publishedAt: "2026-12-07",
+    image: {
+      src: "/media/handbook-second-edition-cover.webp",
+      width: 1120,
+      height: 1400,
+      alt: "Cover artwork for Dental Practice Transitions Handbook, Second Edition, by Michael A. Njo, DDS, with a foreword by Dr. Glenn Vo.",
+      caption: "Dental Practice Transitions Handbook, Second Edition.",
+    },
+    link: {
+      href: "https://www.amazon.com/dp/B0HRL1C1LZ",
+      label: "Dental Practice Transitions Handbook, Second Edition, on Amazon",
+    },
+    body: [
+      "I was genuinely moved to read Dr. Howard Farran’s review of the second edition of my Dental Practice Transitions Handbook on Dentaltown. Seeing the book reach #1 in Dentistry on Amazon was a thrill. Reading Howard’s take on it was especially meaningful to me.",
+      "Howard opened with an observation that stayed with me: “Most dentists will sell a practice once. The buyer across the table may do it for a living.” He went on to explain why two practices with the same annual collections can be worth very different amounts, what sellers should look for beyond the headline price in a DSO offer, and what associates should ask before buying into a practice.",
+      "As I told Howard in my reply, I’m especially grateful he encouraged dentists to ask these questions early. Whether you’re an associate hoping to become a partner or an owner thinking about retirement, you give yourself more time to decide what matters to you and your family when you start that conversation early. That’s why I wrote the book.",
+      "Thank you, Howard. I’ve admired you for a long time. Through Dentaltown, you’ve given dentists a place to ask questions they might hesitate to ask anywhere else and get honest answers from colleagues who’ve been there. It means a great deal to me that you shared my work with the community you’ve built.",
+    ],
+  },
+  {
     slug: "dr-michael-njo-featured-on-next-level-ceo-tv",
     title: "Dr. Michael Njo Featured on Next Level CEO TV",
     description:

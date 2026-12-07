@@ -511,7 +511,18 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 18, "Community post inventory includes the Next Level CEO TV news");
+assert.equal(communityPosts.length, 19, "Community post inventory includes the Next Level CEO TV news and the Farran review thank-you");
+const farranReviewPost = communityPosts.find((post) => post.slug === "dr-howard-farran-reviews-second-edition");
+assert.ok(farranReviewPost, "Dr. Howard Farran review thank-you post must exist");
+assert.equal(farranReviewPost?.image?.src, "/media/handbook-second-edition-cover.webp", "Farran post uses Dr. Njo's own cover art, not a third-party portrait");
+assert.ok(existsSync(path.join(process.cwd(), "public/media/handbook-second-edition-cover.webp")));
+assert.equal(/dentaltown\.com/i.test(JSON.stringify(farranReviewPost)), false, "Farran post must not link or embed Dentaltown");
+assert.ok(farranReviewPost?.body.join(" ").includes("Most dentists will sell a practice once."));
+assert.ok(
+  profileNewsSource.includes("farranReviewCommunityPost") &&
+    profileNewsSource.includes("dr-howard-farran-reviews-second-edition"),
+  "Profile News tab must render the Farran review post from community-posts data",
+);
 assert.deepEqual(
   communityPosts.filter((post) => post.imageLayout === "stacked-hero").map((post) => post.slug),
   ["dental-practice-transitions-handbook-second-edition-bestseller", "dental-lifestyles-40-over-40-2026"],
