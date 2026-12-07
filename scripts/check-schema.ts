@@ -275,7 +275,9 @@ assert.equal(secondEdition.datePublished, "2026-11-17", "Second Edition was publ
 assert.equal(secondEdition.bookFormat, "https://schema.org/EBook", "Only the Kindle edition is verified");
 assert.deepEqual(secondEdition.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "B0HRL1C1LZ" });
 assert.ok(String(secondEdition.award).startsWith("#1 Best Seller in Dentistry"), "The verified bestseller milestone belongs on the Book");
-const trailer = booksGraph.find((node) => node["@type"] === "VideoObject");
+const videoObjects = booksGraph.filter((node) => node["@type"] === "VideoObject");
+assert.equal(videoObjects.length, 1, "The books hub must carry exactly one VideoObject (the personal video, not the 31s trailer)");
+const trailer = videoObjects[0];
 assert.ok(trailer, "The books hub must include the Second Edition VideoObject");
 assert.equal(trailer.name, "Dental Practice Transition Handbook Second Edition");
 assert.equal(trailer.duration, "PT2M6S");

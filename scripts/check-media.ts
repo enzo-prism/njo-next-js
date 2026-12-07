@@ -362,7 +362,6 @@ async function main() {
   );
   const secondEditionVideoFiles = [
     "videos/njo-handbook-second-edition-720p.mp4",
-    "videos/njo-handbook-second-edition.mp4",
     "videos/njo-handbook-second-edition-poster.webp",
     "videos/njo-handbook-second-edition-poster.jpg",
     "videos/njo-handbook-second-edition.vtt",
@@ -428,8 +427,23 @@ async function main() {
       }
     }
   }
-  if (!booksSource.includes("<BestSellerBadge") || !(await readFile(path.join(sourceDirectory, "components/pages/resources.tsx"), "utf8")).includes("<BestSellerBadge")) {
-    errors.push("Second Edition cover art on /books and /resources must carry the #1 Best Seller badge.");
+  const resourcesPageSource = await readFile(path.join(sourceDirectory, "components/pages/resources.tsx"), "utf8");
+  const badgeOnAnnouncementArt = /<BestSellerBadge \/>\s*<Image\s+src=\{secondEditionAnnouncementImage\.src\}/g;
+  for (const [name, source] of [["books.tsx", booksSource], ["resources.tsx", resourcesPageSource]] as const) {
+    if ((source.match(/<BestSellerBadge/g) ?? []).length !== 1 || (source.match(badgeOnAnnouncementArt) ?? []).length !== 1) {
+      errors.push(`${name} must render exactly one #1 Best Seller badge, directly on the Second Edition announcement art.`);
+    }
+  }
+  const badgeSource = await readFile(path.join(sourceDirectory, "components/best-seller-badge.tsx"), "utf8");
+  const badgeLabel = badgeSource.match(/BEST_SELLER_BADGE_LABEL = "([^"]+)"/)?.[1] ?? "";
+  if (!badgeLabel.startsWith("Reached #1") || badgeLabel.length > 26 || !badgeSource.includes("whitespace-nowrap")) {
+    errors.push("The Best Seller badge must be past tense (Amazon rank moves), short, and whitespace-nowrap.");
+  }
+  for (const file of ["components/pages/home.tsx", "components/pages/michael-njo-dds.tsx"]) {
+    const source = await readFile(path.join(sourceDirectory, file), "utf8").catch(() => "");
+    if (source.includes("<BestSellerBadge")) {
+      errors.push(`${file} must not carry the Best Seller badge (First Edition art lives there).`);
+    }
   }
 
   if (!mediaSource.includes("Dr. Allen Budenz")) {
