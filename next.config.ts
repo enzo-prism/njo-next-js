@@ -41,6 +41,28 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/videos/:file.mp4",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "video/mp4",
+          },
+          {
+            key: "Accept-Ranges",
+            value: "bytes",
+          },
+        ],
+      },
+      {
+        source: "/videos/:path*",
+        headers: [
+          {
+            key: "Accept-Ranges",
+            value: "bytes",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           {

@@ -9,7 +9,8 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CONTACT_PATH } from "@/config/site";
-import { bookTrailer } from "@/data/book-trailer";
+import { BestSellerBadge } from "@/components/best-seller-badge";
+import { bookTrailer, shortBookTrailer } from "@/data/book-trailer";
 import { FIRST_EDITION, SECOND_EDITION } from "@/data/books";
 import { secondEditionAnnouncementImage } from "@/data/media";
 import { buildResourceArticlePath } from "@/data/resource-articles";
@@ -70,7 +71,8 @@ export default function BooksPage() {
           />
           <div className="grid min-w-0 items-center gap-0 lg:grid-cols-[0.95fr_1.05fr]">
             <div className="min-w-0 p-5 sm:p-7 lg:p-9">
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-black/30 shadow-2xl shadow-black/30">
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black/30 shadow-2xl shadow-black/30">
+                <BestSellerBadge />
                 <Image
                   src={secondEditionAnnouncementImage.src}
                   alt={secondEditionAnnouncementImage.alt}
@@ -86,7 +88,7 @@ export default function BooksPage() {
             <div className="min-w-0 space-y-5 px-6 pb-8 sm:px-10 sm:pb-10 lg:px-8 lg:py-12 lg:pr-12">
               <div className="inline-flex max-w-full items-center gap-2 whitespace-normal rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1.5 text-xs font-semibold uppercase leading-snug tracking-[0.16em] text-amber-200">
                 <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Second Edition · {SECOND_EDITION.bestsellerMilestone}
+                Second Edition · {SECOND_EDITION.bestsellerPill}
               </div>
 
               <div className="space-y-3">
@@ -163,10 +165,20 @@ export default function BooksPage() {
             </div>
           </div>
 
-          <div className="min-w-0 px-5 pb-5 sm:px-7 sm:pb-7 lg:px-9 lg:pb-9">
-            <div className="aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-black/30">
+          <figure
+            id="book-trailer"
+            className="scroll-mt-28 min-w-0 space-y-3 px-5 pb-5 sm:px-7 sm:pb-7 lg:px-9 lg:pb-9"
+          >
+            <figcaption className="space-y-2">
+              <h3 className="font-serif text-xl font-semibold text-white sm:text-2xl">
+                {bookTrailer.heading}
+              </h3>
+              <p className="max-w-3xl text-pretty text-sm leading-relaxed text-white/75">
+                {bookTrailer.caption}
+              </p>
+            </figcaption>
+            <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-black/30">
               <video
-                id="book-trailer"
                 controls
                 playsInline
                 preload="metadata"
@@ -176,10 +188,42 @@ export default function BooksPage() {
                 className="h-full w-full bg-black"
               >
                 <source src={bookTrailer.playbackPath} type="video/mp4" />
+                <track
+                  kind="captions"
+                  srcLang="en"
+                  label="English"
+                  src={bookTrailer.captionsPath}
+                  default
+                />
                 Your browser does not support embedded video.
               </video>
             </div>
-          </div>
+          </figure>
+
+          <figure
+            id="book-trailer-short"
+            className="scroll-mt-28 min-w-0 space-y-3 px-5 pb-5 sm:px-7 sm:pb-7 lg:px-9 lg:pb-9"
+          >
+            <figcaption>
+              <h3 className="font-serif text-lg font-semibold text-white sm:text-xl">
+                {shortBookTrailer.heading}
+              </h3>
+            </figcaption>
+            <div className="aspect-video w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-black/30">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={shortBookTrailer.posterPath}
+                title={shortBookTrailer.name}
+                aria-label={shortBookTrailer.name}
+                className="h-full w-full bg-black"
+              >
+                <source src={shortBookTrailer.playbackPath} type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            </div>
+          </figure>
         </section>
       </Section>
 
@@ -299,6 +343,28 @@ export default function BooksPage() {
               </Button>
             </div>
           </div>
+        </div>
+        <div className="mt-8 space-y-3">
+          <h3 className="text-xl font-semibold">An endorsement for Dr. Len Tau</h3>
+          <blockquote className="max-w-3xl border-l-2 border-current pl-4">
+            “Dr. Len Tau provides a practical roadmap for turning satisfied patients into raving
+            advocates, creating sustainable growth and a stronger, more valuable practice.”
+            <footer className="mt-2 text-sm">Michael A. Njo, DDS</footer>
+          </blockquote>
+        </div>
+        <div className="mt-8 space-y-3">
+          <h3 className="text-xl font-semibold">Selected writing by Dr. Njo</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/creating-culture-todays-dental-offices">Creating Culture in Today’s Dental Offices</a> — written for <i>The Mouthpiece</i> of the San Mateo County Dental Society.</li>
+            <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/so-much-to-be-thankful-for">So Much to Be Thankful For</a> — on giving back to the dental profession.</li>
+            <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/why-every-dentist-is-an-ip-company">Why Every Dentist Is an IP Company</a> — on passing practice knowledge to the next owner.</li>
+          </ul>
+          <h3 className="pt-4 text-xl font-semibold">Reviews, features and interviews</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Howard Farran’s Dentaltown review</Link> — Dr. Njo shares what the review meant to him.</li>
+            <li><Link href="/blog/dental-lifestyles-magazine-beyond-brokerage" className="underline underline-offset-4">Beyond Brokerage</Link> — Dr. Glenn Vo’s profile of Dr. Njo in <i>Dental Lifestyles</i>.</li>
+            <li><a href="https://www.youtube.com/watch?v=35AYmBafq7A" className="underline underline-offset-4">Could your dental practice run without you?</a> — watch Dr. Njo’s full <i>Inside the Business</i> interview with Nancy Coy.</li>
+          </ul>
         </div>
       </Section>
 

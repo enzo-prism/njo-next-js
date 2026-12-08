@@ -352,6 +352,100 @@ async function main() {
     errors.push("Interview page must not show the quote-image caption.");
   }
 
+  const booksSource = await readFile(
+    path.join(sourceDirectory, "components/pages/books.tsx"),
+    "utf8",
+  );
+  const bookTrailerSource = await readFile(
+    path.join(sourceDirectory, "data/book-trailer.ts"),
+    "utf8",
+  );
+  const secondEditionVideoFiles = [
+    "videos/njo-handbook-second-edition-720p.mp4",
+    "videos/njo-handbook-second-edition-poster.webp",
+    "videos/njo-handbook-second-edition-poster.jpg",
+    "videos/njo-handbook-second-edition.vtt",
+  ];
+  for (const relativePath of secondEditionVideoFiles) {
+    try {
+      await stat(path.join(publicDirectory, relativePath));
+    } catch {
+      errors.push(`Missing Second Edition video asset: public/${relativePath}`);
+    }
+  }
+  if (!booksSource.includes('id="book-trailer"') || !booksSource.includes("scroll-mt-28")) {
+    errors.push(
+      "The books hub must keep the #book-trailer anchor with scroll-mt-28 so it clears the sticky header.",
+    );
+  }
+  if (
+    !booksSource.includes("<video") ||
+    !booksSource.includes('kind="captions"') ||
+    !booksSource.includes('srcLang="en"') ||
+    !bookTrailerSource.includes("njo-handbook-second-edition-720p.mp4") ||
+    !bookTrailerSource.includes("njo-handbook-second-edition-poster.webp") ||
+    !bookTrailerSource.includes("njo-handbook-second-edition.vtt")
+  ) {
+    errors.push(
+      "The books hub must play the self-hosted 720p MP4 with a WebP poster and English VTT captions.",
+    );
+  }
+  if (
+    booksSource.includes("loom.com") ||
+    bookTrailerSource.includes("loom.com") ||
+    booksSource.includes("<iframe")
+  ) {
+    errors.push("The books hub must use a native self-hosted <video>, not a Loom iframe.");
+  }
+  const shortTrailerFile = "videos/dental-practice-transitions-handbook-trailer.mp4";
+  const shortTrailerBytes = await readFile(path.join(publicDirectory, shortTrailerFile));
+  if (
+    createHash("sha256").update(shortTrailerBytes).digest("hex") !==
+    "c9614074bb13d66d13666c26a8100600ab7e82c7acabaa3ced026d0a04fec42e"
+  ) {
+    errors.push(`The 31s trailer must stay byte-identical to the supplied file: public/${shortTrailerFile}`);
+  }
+  try {
+    await stat(path.join(publicDirectory, "videos/dental-practice-transitions-handbook-trailer-cover-poster.webp"));
+  } catch {
+    errors.push("Missing book-cover poster for the 31s trailer.");
+  }
+  if (
+    !bookTrailerSource.includes("dental-practice-transitions-handbook-trailer-cover-poster.webp") ||
+    !booksSource.includes("shortBookTrailer") ||
+    booksSource.indexOf("bookTrailer.playbackPath") > booksSource.indexOf("shortBookTrailer.playbackPath")
+  ) {
+    errors.push("The books hub must show Dr. Njo's personal video first, then the 31s trailer with the cover poster.");
+  }
+  for (const leftover of ["videos/dental-practice-transitions-handbook-trailer-poster.webp"]) {
+    try {
+      await stat(path.join(publicDirectory, leftover));
+      errors.push(`Retired "right time to buy" trailer poster must stay removed: public/${leftover}`);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+        throw error;
+      }
+    }
+  }
+  const resourcesPageSource = await readFile(path.join(sourceDirectory, "components/pages/resources.tsx"), "utf8");
+  const badgeOnAnnouncementArt = /<BestSellerBadge \/>\s*<Image\s+src=\{secondEditionAnnouncementImage\.src\}/g;
+  for (const [name, source] of [["books.tsx", booksSource], ["resources.tsx", resourcesPageSource]] as const) {
+    if ((source.match(/<BestSellerBadge/g) ?? []).length !== 1 || (source.match(badgeOnAnnouncementArt) ?? []).length !== 1) {
+      errors.push(`${name} must render exactly one #1 Best Seller badge, directly on the Second Edition announcement art.`);
+    }
+  }
+  const badgeSource = await readFile(path.join(sourceDirectory, "components/best-seller-badge.tsx"), "utf8");
+  const badgeLabel = badgeSource.match(/BEST_SELLER_BADGE_LABEL = "([^"]+)"/)?.[1] ?? "";
+  if (!badgeLabel.startsWith("Reached #1") || badgeLabel.length > 26 || !badgeSource.includes("whitespace-nowrap")) {
+    errors.push("The Best Seller badge must be past tense (Amazon rank moves), short, and whitespace-nowrap.");
+  }
+  for (const file of ["components/pages/home.tsx", "components/pages/michael-njo-dds.tsx"]) {
+    const source = await readFile(path.join(sourceDirectory, file), "utf8").catch(() => "");
+    if (source.includes("<BestSellerBadge")) {
+      errors.push(`${file} must not carry the Best Seller badge (First Edition art lives there).`);
+    }
+  }
+
   if (!mediaSource.includes("Dr. Allen Budenz")) {
     errors.push("The tuxedo-and-medallion portrait must name Dr. Allen Budenz.");
   }

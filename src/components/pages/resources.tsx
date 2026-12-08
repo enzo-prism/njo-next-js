@@ -1,3 +1,4 @@
+import { BestSellerBadge } from "@/components/best-seller-badge";
 import {
   ArrowRight,
   Building2,
@@ -82,7 +83,8 @@ export default function ResourcesPage() {
         <Card className="overflow-hidden">
           <div className="grid gap-0 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="bg-slate-100/70 p-4">
-              <figure className="overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-sm">
+              <figure className="relative overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-sm">
+                <BestSellerBadge />
                 <Image
                   src={secondEditionAnnouncementImage.src}
                   alt={secondEditionAnnouncementImage.alt}
@@ -97,7 +99,7 @@ export default function ResourcesPage() {
             <div className="space-y-5 p-6">
               <CardHeader className="space-y-3 px-0 pt-0">
                 <Badge variant="secondary" className="w-fit uppercase tracking-wide">
-                  Out now · #1 Best Seller in Dentistry
+                  Out now · Reached #1 Best Seller in Dentistry
                 </Badge>
                 <CardTitle className="text-2xl">{secondBookArticle.title}</CardTitle>
                 <CardDescription className="max-w-2xl text-sm leading-relaxed">
