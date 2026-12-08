@@ -1,7 +1,7 @@
 /**
  * Self-hosted Second Edition intro on `/books`. The player uses the 720p MP4,
- * WebP poster, and English VTT captions in `public/videos/`. The 1080p file
- * is kept alongside for archival/download quality but is not a player source.
+ * WebP poster, and English VTT captions in `public/videos/`. Both edition covers
+ * appear during Dr. Njo’s introduction.
  */
 export const bookTrailer = {
   playbackPath: "/videos/njo-handbook-second-edition-720p.mp4",
