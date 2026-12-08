@@ -359,10 +359,11 @@ export default function BooksPage() {
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/so-much-to-be-thankful-for">So Much to Be Thankful For</a> — on giving back to the dental profession.</li>
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/why-every-dentist-is-an-ip-company">Why Every Dentist Is an IP Company</a> — on passing practice knowledge to the next owner.</li>
           </ul>
-          <h3 className="pt-4 text-xl font-semibold">Reviews and features</h3>
+          <h3 className="pt-4 text-xl font-semibold">Reviews, features and interviews</h3>
           <ul className="list-disc space-y-2 pl-5">
             <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Howard Farran’s Dentaltown review</Link> — Dr. Njo shares what the review meant to him.</li>
             <li><Link href="/blog/dental-lifestyles-magazine-beyond-brokerage" className="underline underline-offset-4">Beyond Brokerage</Link> — Dr. Glenn Vo’s profile of Dr. Njo in <i>Dental Lifestyles</i>.</li>
+            <li><a href="https://www.youtube.com/watch?v=35AYmBafq7A" className="underline underline-offset-4">Could your dental practice run without you?</a> — watch Dr. Njo’s full <i>Inside the Business</i> interview with Nancy Coy.</li>
           </ul>
         </div>
       </Section>
