@@ -145,9 +145,16 @@ const expectedEventCities: Record<string, [string, string]> = {
 };
 // Start before the season so completed workshops/retreats are also covered.
 const allEventNodes = buildUpcomingEventNodes(new Date("2026-01-01T00:00:00-08:00"));
-assert.equal(allEventNodes.length, 13);
+assert.equal(allEventNodes.length, 14);
 for (const node of [...allEventNodes, ...buildUpcomingEventNodes()]) {
   const place = node.location as Record<string, unknown>;
+  if (node.name === "The 2027 Insurance Playbook") {
+    assert.equal(place["@type"], "VirtualLocation");
+    assert.equal(node.eventAttendanceMode, "https://schema.org/OnlineEventAttendanceMode");
+    assert.equal(node.endDate, "2026-12-09T11:00:00-08:00");
+    assert.equal((node.organizer as Record<string, unknown>).name, "Insurance Untangled");
+    continue;
+  }
   assert.equal(place["@type"], "Place");
   const expectedCity = expectedEventCities[place.name as string];
   assert.ok(expectedCity, `Add a verified city/state expectation for ${place.name}`);
@@ -167,8 +174,8 @@ for (const invalidLocation of ["Sacramento", "Sacramento, California", "1201 K S
 const augustEventNodes = buildUpcomingEventNodes(new Date("2026-08-17T12:00:00-07:00"));
 assert.equal(
   augustEventNodes.length,
-  10,
-  "October 2026, March 2027, July 2027, October 2027, September 25 Anaheim, the four 2027 Panel of Experts dinners, and the October 14 dinner occurrences should be upcoming in August",
+  11,
+  "The December webinar, October 2026, March 2027, July 2027, October 2027, September 25 Anaheim, the four 2027 Panel of Experts dinners, and the October 14 dinner occurrences should be upcoming in August",
 );
 assert.equal(augustEventNodes[0].startDate, "2026-10-02T08:00:00-07:00");
 assert.equal(augustEventNodes[1].startDate, "2027-03-12T08:00:00-08:00");

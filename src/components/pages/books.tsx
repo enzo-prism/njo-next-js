@@ -351,18 +351,42 @@ export default function BooksPage() {
             advocates, creating sustainable growth and a stronger, more valuable practice.”
             <footer className="mt-2 text-sm">Michael A. Njo, DDS</footer>
           </blockquote>
+          <details className="max-w-3xl">
+            <summary className="cursor-pointer font-semibold underline underline-offset-4">
+              Build a Sale-Ready Practice Decades Before You Sell
+            </summary>
+            <div className="mt-4 space-y-4">
+              <p className="text-sm">By Michael A. Njo, DDS. Prepared for Dr. Len Tau’s book project.</p>
+              <p>Every practice owner should build a sale-ready practice, even when a sale is decades away. Not because you are planning to leave, but because the qualities that make a practice sellable are the same ones that make it good to own right now: documented systems, healthy margins, a team that performs without the owner in the room, and a reputation strong enough that patients keep arriving on their own. The dentist who waits until the year they want out discovers that value cannot be manufactured in twelve months. It has to be built into the practice all along.</p>
+              <p>Dental school prepared me exceptionally well to care for patients and taught me almost nothing about leading a team, managing a business, understanding value, or planning a transition. I learned those the hard way, through ownership. A cervical disc injury eventually forced me out of clinical practice, and what felt like an ending turned into the work I do now. I have taught at UCSF and the University of the Pacific, Arthur A. Dugoni School of Dentistry, and I wrote The Dental Practice Transitions Handbook for the dentists nobody hands a blueprint to.</p>
+              <p>At Dental Strategies I work with owners who want a more profitable practice and a better quality of life without compromising patient care. The work spans acquisitions and sales, valuation, associateships, partnerships and buy-ins, succession planning, startups and expansions, and leadership development. I also coach dentists growing their comprehensive, implant, and full-arch cases by strengthening the patient experience, sharpening case presentation, and building systems that make growth repeatable rather than lucky. Through the Practice Transitions Institute, I teach every stage of the journey, from first associateship to the day the practice changes hands.</p>
+              <p>Reputation is part of what a buyer is paying for. Reviews, visibility, and a patient base that arrives without the owner’s name attached to every relationship all show up in valuation, whether or not anyone names them in the offer. Whether you are building, buying, expanding, or preparing to sell, the decisions you make today set what your practice is worth tomorrow. Start the conversation at MichaelNjoDDS.com.</p>
+            </div>
+          </details>
         </div>
         <div className="mt-8 space-y-3">
           <h3 className="text-xl font-semibold">Selected writing by Dr. Njo</h3>
           <ul className="list-disc space-y-2 pl-5">
+            <li>
+              <a className="underline underline-offset-4" href="https://pub.marq.com/45c508b4-9a64-4c06-bf91-e566626a23df/document.pdf#page=28">Goals</a>
+              {" "}— Dr. Njo on setting personal and professional goals in the Winter 2025 issue of <i>The Mouthpiece</i>, pages 28–29 (PDF).
+            </li>
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/creating-culture-todays-dental-offices">Creating Culture in Today’s Dental Offices</a> — written for <i>The Mouthpiece</i> of the San Mateo County Dental Society.</li>
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/so-much-to-be-thankful-for">So Much to Be Thankful For</a> — on giving back to the dental profession.</li>
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/why-every-dentist-is-an-ip-company">Why Every Dentist Is an IP Company</a> — on passing practice knowledge to the next owner.</li>
           </ul>
-          <h3 className="pt-4 text-xl font-semibold">Reviews, features and interviews</h3>
+          <h3 className="pt-4 text-xl font-semibold">Book coverage and features</h3>
           <ul className="list-disc space-y-2 pl-5">
-            <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Howard Farran’s Dentaltown review</Link> — Dr. Njo shares what the review meant to him.</li>
+            <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Njo’s response to Howard Farran’s Dentaltown review</Link>
+              <p className="mt-1">In his November 23 review, Farran asks what a buyer actually acquires when the selling dentist leaves. He considers how much patient loyalty stays with the team, which portions of a DSO offer depend on future performance, and who controls decisions after an associate buys in.</p></li>
             <li><Link href="/blog/dental-lifestyles-magazine-beyond-brokerage" className="underline underline-offset-4">Beyond Brokerage</Link> — Dr. Glenn Vo’s profile of Dr. Njo in <i>Dental Lifestyles</i>.</li>
+            <li><a href="https://read.amazon.com/sample/B0HRL1C1LZ" className="underline underline-offset-4">Open the second-edition Kindle sample</a> — Dr. Glenn Vo wrote the foreword to this edition.</li>
+          </ul>
+          <h3 className="pt-4 text-xl font-semibold">Podcast and video interviews</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><a href="https://www.youtube.com/watch?v=Jes6h2F3yhc" className="underline underline-offset-4">Prism Podcast, episode 5</a> — Dr. Njo in conversation with Enzo Sison.</li>
+            <li><Link href="/navigating-dental-insurance-podcast" className="underline underline-offset-4">The Right Way to Go Out of Network</Link> — with Ben Tuinei and BoomCloud’s Jordon Comstock.</li>
+            <li><Link href="/dr-michael-njo-interview" className="underline underline-offset-4">Dr. Farokh Jiveh interviews Dr. Njo</Link> — on moving from clinical dentistry into consulting.</li>
             <li><a href="https://www.youtube.com/watch?v=35AYmBafq7A" className="underline underline-offset-4">Could your dental practice run without you?</a> — watch Dr. Njo’s full <i>Inside the Business</i> interview with Nancy Coy.</li>
           </ul>
         </div>
