@@ -31,12 +31,14 @@ export type EventOccurrence = {
 
 export type EventProgram = {
   slug: string;
-  category: "seminar" | "workshop" | "conference" | "dinner";
+  category: "seminar" | "workshop" | "conference" | "dinner" | "webinar";
+  onlineHost?: { name: string; url: string };
   registrationStatus: "Registration Open" | "Details to follow";
   scheduleLabel?: string;
   title: string;
   nextDateLabel: string;
   nextDateTime: string;
+  endDateTime?: string;
   timeLabel: string;
   locationLabel: string;
   description: string;
@@ -69,6 +71,7 @@ function getProgramOccurrences(program: EventProgram): EventOccurrence[] {
       timeLabel: program.timeLabel,
       location: program.locationLabel,
       startDateTime: program.nextDateTime,
+      endDateTime: program.endDateTime,
     },
   ];
 }
@@ -375,5 +378,18 @@ export const eventPrograms: EventProgram[] = [
         startDateTime: "2027-10-14",
       },
     ],
+  },
+  {
+    slug: "insurance-untangled-2027-playbook",
+    category: "webinar",
+    onlineHost: { name: "Insurance Untangled", url: "https://www.insuranceuntangled.com/events/" },
+    title: "The 2027 Insurance Playbook",
+    registrationStatus: "Registration Open",
+    nextDateLabel: "December 9, 2026",
+    nextDateTime: "2026-12-09T09:00:00-08:00",
+    endDateTime: "2026-12-09T11:00:00-08:00",
+    timeLabel: "9:00–11:00 AM Pacific / Noon–2:00 PM Eastern",
+    locationLabel: "Online",
+    description: "Dr. Michael Njo joins Laura Johnston, Sharyn Weiss, Tessina Bullock, and Courtney Staiger for an Insurance Untangled panel on PPO fees, claims, and network changes. The panel covers how to explain a change to patients and what to track in the first 90 days. Two CE credits. Contact Dr. Njo for registration details.",
   },
 ];

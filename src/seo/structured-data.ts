@@ -250,7 +250,7 @@ export function buildEventPostalAddress(location: string) {
 
 export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[] =>
   getUpcomingEventPrograms(referenceDate).flatMap((program) => {
-    const eventType = program.category === "seminar" || program.category === "workshop" ? "EducationEvent" : "Event";
+    const eventType = program.category === "seminar" || program.category === "workshop" || program.category === "webinar" ? "EducationEvent" : "Event";
     const pageUrl = `${siteMetadata.siteUrl}/michael-njo-dds?tab=news`;
     const occurrences = program.upcomingDates?.length
       ? program.upcomingDates
@@ -262,15 +262,15 @@ export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[
       name: program.title,
       description: program.description,
       eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventAttendanceMode: program.onlineHost ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
       startDate: occurrence.startDateTime,
       endDate: occurrence.endDateTime || undefined,
-      location: {
+      location: program.onlineHost ? { "@type": "VirtualLocation", url: program.onlineHost.url } : {
         "@type": "Place",
         name: occurrence.location,
         address: buildEventPostalAddress(occurrence.location),
       },
-      organizer: program.category === "dinner" ? undefined : {
+      organizer: program.onlineHost ? { "@type": "Organization", ...program.onlineHost } : program.category === "dinner" ? undefined : {
         "@id": `${siteMetadata.siteUrl}#pti`,
       },
       performer: program.category === "dinner" ? undefined : {

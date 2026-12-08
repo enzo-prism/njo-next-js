@@ -94,13 +94,13 @@ for (const occurrence of seminar.upcomingDates ?? []) {
 }
 
 const beforeSeason = getUpcomingEventPrograms(new Date("2026-01-01T00:00:00-08:00"));
-assert.equal(beforeSeason.length, 5, "All published programs should be upcoming at the start of the year");
+assert.equal(beforeSeason.length, 6, "All published programs should be upcoming at the start of the year");
 assert.equal(beforeSeason[0].upcomingDates.length, 6, "All seminar dates should initially be upcoming");
 assert.equal(beforeSeason[2].slug, "beyond-the-chair-anaheim");
 assert.equal(beforeSeason[2].upcomingDates.length, 1);
 
 const augustView = getUpcomingEventPrograms(new Date("2026-08-17T12:00:00-07:00"));
-assert.equal(augustView.length, 4, "Completed programs must not render as upcoming");
+assert.equal(augustView.length, 5, "Completed programs must not render as upcoming");
 assert.equal(augustView[0].slug, "mastering-your-dental-transition");
 assert.equal(augustView[0].nextDateLabel, "October 2, 2026");
 assert.equal(
@@ -116,7 +116,7 @@ assert.equal(augustView[1].nextDateLabel, "September 25, 2026");
 assert.equal(augustView[1].locationLabel, "The Phillips Group, 2300 E. Katella Ave, Suite 405, Anaheim, CA");
 
 const afterSeason = getUpcomingEventPrograms(new Date("2026-10-03T00:00:00-07:00"));
-assert.equal(afterSeason.length, 3, "The 2027 Anaheim seminar should remain available after the 2026 dates");
+assert.equal(afterSeason.length, 4, "The 2027 Anaheim seminar should remain available after the 2026 dates");
 assert.equal(afterSeason[0].nextDateLabel, "March 12, 2027");
 assert.equal(afterSeason[0].upcomingDates.length, 3);
 
