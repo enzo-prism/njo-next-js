@@ -9,8 +9,8 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CONTACT_PATH } from "@/config/site";
-import { BestSellerBadge } from "@/components/best-seller-badge";
-import { bookTrailer, shortBookTrailer } from "@/data/book-trailer";
+import { BestSellerBadge, BestSellerHeroBadge } from "@/components/best-seller-badge";
+import { bookTrailer } from "@/data/book-trailer";
 import { FIRST_EDITION, SECOND_EDITION } from "@/data/books";
 import { secondEditionAnnouncementImage } from "@/data/media";
 import { buildResourceArticlePath } from "@/data/resource-articles";
@@ -19,14 +19,21 @@ const FIRST_EDITION_AMAZON_URL = FIRST_EDITION.amazonUrl;
 const EXIT_BLUEPRINT_AMAZON_URL = "https://www.amazon.com/dp/B0H8WL3F6H";
 const UNLOCKED_PRACTICE_AMAZON_URL = "https://www.amazon.com/dp/B0HMM29ZMX";
 
-// Second Edition Kindle listing (live since the Nov 17, 2026 launch).
+// Second Edition listings (live since the Nov 2026 launch).
 // Do not substitute the first-edition Amazon URL above.
 const SECOND_EDITION_KINDLE_URL = SECOND_EDITION.kindleUrl;
+const SECOND_EDITION_PAPERBACK_URL = SECOND_EDITION.paperbackUrl;
 
 const secondEditionFacts = [
-  { label: "Format", value: "Kindle eBook" },
-  { label: "Published", value: SECOND_EDITION.datePublishedDisplay },
-  { label: "Length", value: `${SECOND_EDITION.pages} pages` },
+  { label: "Format", value: "Paperback and Kindle" },
+  {
+    label: "Published",
+    value: `Paperback ${SECOND_EDITION.paperbackDatePublishedDisplay} · Kindle ${SECOND_EDITION.datePublishedDisplay}`,
+  },
+  {
+    label: "Length",
+    value: `${SECOND_EDITION.paperbackPages} pages paperback · ${SECOND_EDITION.pages} pages Kindle`,
+  },
   { label: "Foreword", value: SECOND_EDITION.forewordBy },
   { label: "Editor", value: SECOND_EDITION.editor },
 ];
@@ -48,6 +55,7 @@ export default function BooksPage() {
           eyebrow="Books"
           title="Dental Practice Transitions Handbook & Books by Dr. Njo"
           description="Dr. Michael A. Njo, DDS is the author of the Dental Practice Transitions Handbook, the guide dentists use to plan, buy, sell, and structure practice transitions, now in an expanded Second Edition that reached #1 Best Seller in Dentistry on Amazon. He is also a contributing author to The Dental Exit Blueprint. His writing turns more than two decades of advising practice owners into clear, practical guidance for every stage of practice ownership."
+          action={<BestSellerHeroBadge />}
         />
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild variant="outline">
@@ -153,6 +161,15 @@ export default function BooksPage() {
                   </Button>
                 <Button
                   asChild
+                  className="h-auto w-full whitespace-normal bg-amber-300 py-2.5 text-center leading-snug text-ink hover:bg-amber-200 sm:w-auto"
+                >
+                  <a href={SECOND_EDITION_PAPERBACK_URL} target="_blank" rel="noopener noreferrer">
+                    Get the Second Edition paperback
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </Button>
+                <Button
+                  asChild
                   variant="outline"
                   className="h-auto w-full whitespace-normal border-white/25 bg-white/5 py-2.5 text-center leading-snug text-white hover:bg-white/10 hover:text-white sm:w-auto"
                 >
@@ -195,31 +212,6 @@ export default function BooksPage() {
                   src={bookTrailer.captionsPath}
                   default
                 />
-                Your browser does not support embedded video.
-              </video>
-            </div>
-          </figure>
-
-          <figure
-            id="book-trailer-short"
-            className="scroll-mt-28 min-w-0 space-y-3 px-5 pb-5 sm:px-7 sm:pb-7 lg:px-9 lg:pb-9"
-          >
-            <figcaption>
-              <h3 className="font-serif text-lg font-semibold text-white sm:text-xl">
-                {shortBookTrailer.heading}
-              </h3>
-            </figcaption>
-            <div className="aspect-video w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl shadow-black/30">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster={shortBookTrailer.posterPath}
-                title={shortBookTrailer.name}
-                aria-label={shortBookTrailer.name}
-                className="h-full w-full bg-black"
-              >
-                <source src={shortBookTrailer.playbackPath} type="video/mp4" />
                 Your browser does not support embedded video.
               </video>
             </div>
@@ -375,12 +367,13 @@ export default function BooksPage() {
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/so-much-to-be-thankful-for">So Much to Be Thankful For</a> — on giving back to the dental profession.</li>
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/why-every-dentist-is-an-ip-company">Why Every Dentist Is an IP Company</a> — on passing practice knowledge to the next owner.</li>
           </ul>
+          <h3 className="pt-4 text-xl font-semibold">Press & Reviews</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><Link href="/blog/howard-farran-dentaltown-review" className="underline underline-offset-4">Howard Farran Dentaltown Review</Link> — Dr. Howard Farran’s Dentaltown review of the Second Edition.</li>
+          </ul>
           <h3 className="pt-4 text-xl font-semibold">Book coverage and features</h3>
           <ul className="list-disc space-y-2 pl-5">
             <li><Link href="/blog/handbook-70-percent-of-collections" className="underline underline-offset-4">Why Dr. Njo challenges the 70% of collections rule</Link> — coverage of the second edition and the November 23 press release.</li>
-            <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Njo’s response to Howard Farran’s Dentaltown review</Link>
-              <p className="mt-1">In his November 23 review, Farran asks what a buyer actually acquires when the selling dentist leaves. He considers how much patient loyalty stays with the team, which portions of a DSO offer depend on future performance, and who controls decisions after an associate buys in.</p>
-              <div className="mt-1 flex flex-wrap gap-x-4"><a className="underline underline-offset-4" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal&id=61585387898445" target="_blank" rel="noopener noreferrer">Facebook</a><a className="underline underline-offset-4" href="https://www.instagram.com/p/DgxYtv0pbXc/" target="_blank" rel="noopener noreferrer">Instagram</a><a className="underline underline-offset-4" href="https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></li>
             <li><Link href="/blog/dental-lifestyles-magazine-beyond-brokerage" className="underline underline-offset-4">Beyond Brokerage</Link> — Dr. Glenn Vo’s profile of Dr. Njo in <i>Dental Lifestyles</i>.</li>
             <li><a href="https://read.amazon.com/sample/B0HRL1C1LZ" className="underline underline-offset-4">Open the second-edition Kindle sample</a> — Dr. Glenn Vo wrote the foreword to this edition.</li>
           </ul>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { isPreviewSite, SOCIAL_SHARE_IMAGE } from "@/config/site";
 import { getResourceArticleByPath } from "@/data/resource-articles";
-import { getCommunityPostByPath } from "@/data/community-posts";
+import { getCommunityPostByPath, getCommunityPostCategory } from "@/data/community-posts";
 import { testimonialPages } from "@/data/testimonials";
 import { LEGACY_TESTIMONIAL_SLUGS, NOINDEX_STATIC_SITE_PATHS } from "@/config/routes";
 import { buildCanonicalUrl, normalizePathname } from "@/seo/canonical";
@@ -285,7 +285,11 @@ export function buildRouteMetadata(
         ? [resourceArticle.bookLaunch?.leadAuthor || "Michael Njo, DDS"]
         : undefined,
       publishedTime: resourceArticle?.publishedAt || communityPost?.publishedAt,
-      section: resourceArticle ? "Resources" : communityPost ? "Community" : undefined,
+      section: resourceArticle
+        ? "Resources"
+        : communityPost
+          ? getCommunityPostCategory(communityPost)
+          : undefined,
       tags: resourceArticle ? [resourceArticle.primaryKeyword, ...resourceArticle.secondaryKeywords] : undefined,
     },
     twitter: {

@@ -7,6 +7,7 @@ const newsSectionIds = new Set([
   "dugoni-school-lunch-and-learn",
   "smcds-associate-workshop",
   "teaching-dental-practice-transitions",
+  "howard-farran-dentaltown-review",
   "dr-howard-farran-reviews-second-edition",
   "dr-michael-njo-featured-on-next-level-ceo-tv",
   "dental-practice-transitions-handbook-second-edition-bestseller",
