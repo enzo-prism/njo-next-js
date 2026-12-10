@@ -512,15 +512,21 @@ assert.equal(
   "Community posts must not carry a bodyMeasure opt-in",
 );
 assert.equal(communityPosts.length, 25, "Community post inventory includes the six December 9 additions");
-const farranReviewPost = communityPosts.find((post) => post.slug === "dr-howard-farran-reviews-second-edition");
-assert.ok(farranReviewPost, "Dr. Howard Farran review thank-you post must exist");
+const farranReviewPost = communityPosts.find((post) => post.slug === "howard-farran-dentaltown-review");
+assert.ok(farranReviewPost, "Howard Farran Dentaltown Review post must exist");
+assert.equal(farranReviewPost?.title, "Howard Farran Dentaltown Review");
+assert.equal(farranReviewPost?.publishedAt, "2026-12-10");
+assert.equal(farranReviewPost?.category, "Press & Reviews");
 assert.equal(farranReviewPost?.image?.src, "/media/howard-farran-dentaltown-review.webp", "Farran post uses the Dentaltown graphic Dr. Njo supplied on December 10");
+assert.equal(farranReviewPost?.image?.fallbackSrc, "/media/howard-farran-dentaltown-review.png");
 assert.deepEqual(farranReviewPost?.image && [farranReviewPost.image.width, farranReviewPost.image.height], [1080, 1350], "Farran graphic keeps its 1080x1350 portrait size");
 assert.ok(existsSync(path.join(process.cwd(), "public/media/howard-farran-dentaltown-review.webp")));
+assert.ok(existsSync(path.join(process.cwd(), "public/media/howard-farran-dentaltown-review.png")));
 assert.equal(/dentaltown\.com/i.test(JSON.stringify(farranReviewPost)), false, "Farran post must not link or embed Dentaltown");
 assert.ok(farranReviewPost?.body.join(" ").includes("Most dentists will sell a practice once."));
 assert.ok(farranReviewPost?.body.join(" ").includes("starting that conversation early gives you more time to decide what matters to you and your family."));
 for (const href of [
+  "https://www.amazon.com/dp/B0HRL1C1LZ",
   "https://www.facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal&id=61585387898445",
   "https://www.instagram.com/p/DgxYtv0pbXc/",
   "https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/",
@@ -529,8 +535,57 @@ for (const href of [
 }
 assert.ok(
   profileNewsSource.includes("farranReviewCommunityPost") &&
-    profileNewsSource.includes("dr-howard-farran-reviews-second-edition"),
+    profileNewsSource.includes("howard-farran-dentaltown-review"),
   "Profile News tab must render the Farran review post from community-posts data",
+);
+assert.equal(
+  resolveProfileTab("", "#howard-farran-dentaltown-review"),
+  "news",
+  "The Farran review hash should open the news tab",
+);
+assert.equal(
+  resolveProfileTab("", "#dr-howard-farran-reviews-second-edition"),
+  "news",
+  "The previous Farran review hash should still open the news tab",
+);
+assert.ok(
+  profileNewsSource.includes('id="dr-howard-farran-reviews-second-edition"') &&
+    profileNewsSource.includes("id={farranReviewCommunityPost.slug}") &&
+    !profileNewsSource.includes(
+      '<div id="dr-howard-farran-reviews-second-edition"',
+    ),
+  "Profile News tab must keep the previous Farran hash on the date line, not a wrapper card",
+);
+const booksSource = readFileSync(path.join(process.cwd(), "src/components/pages/books.tsx"), "utf8");
+assert.ok(
+  booksSource.includes("Press & Reviews") &&
+    booksSource.includes('href="/blog/howard-farran-dentaltown-review"') &&
+    booksSource.includes("Howard Farran Dentaltown Review"),
+  "Books page must include a Press & Reviews mention that links to the Farran post",
+);
+assert.equal(
+  booksSource.includes("/blog/dr-howard-farran-reviews-second-edition"),
+  false,
+  "Books page must use the current Farran post slug",
+);
+const farranHtml = renderCommunityPost("howard-farran-dentaltown-review");
+assert.ok(
+  farranHtml.includes('type="image/webp"') &&
+    farranHtml.includes("/media/howard-farran-dentaltown-review.webp") &&
+    farranHtml.includes("/media/howard-farran-dentaltown-review.png"),
+  "Farran detail page must serve the WebP graphic with a PNG fallback",
+);
+assert.ok(
+  farranHtml.includes('href="https://www.amazon.com/dp/B0HRL1C1LZ"') &&
+    farranHtml.includes("facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal") &&
+    farranHtml.includes('href="https://www.instagram.com/p/DgxYtv0pbXc/"') &&
+    farranHtml.includes('href="https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/"'),
+  "Farran detail page must link Amazon and the December 10 Facebook, Instagram, and LinkedIn posts",
+);
+assert.equal(
+  countBodyMeasure(farranHtml),
+  8,
+  "Rendered Farran body must put 54ch on all four paragraphs and four labeled links",
 );
 assert.deepEqual(
   communityPosts.filter((post) => post.imageLayout === "stacked-hero").map((post) => post.slug),

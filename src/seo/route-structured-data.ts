@@ -1,6 +1,6 @@
 import { buildResourceArticlePath, getResourceArticleByPath, resourceArticles } from "@/data/resource-articles";
 import { buildSecondEditionBookNode } from "@/data/books";
-import { getCommunityPostByPath } from "@/data/community-posts";
+import { getCommunityPostByPath, getCommunityPostCategory } from "@/data/community-posts";
 import { testimonialPages } from "@/data/testimonials";
 import { LEGACY_TESTIMONIAL_SLUGS } from "@/config/routes";
 import { CANONICAL_ORIGIN, SOCIAL_SHARE_IMAGE } from "@/config/site";
@@ -486,7 +486,7 @@ function buildCommunityPostStructuredData(pathname: string): SchemaNode | null {
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     inLanguage: "en",
-    articleSection: "Community",
+    articleSection: getCommunityPostCategory(post),
     image: imageId ? { "@id": imageId } : undefined,
     author: { "@type": "Person", "@id": PERSON_NODE_ID, name: "Michael Njo, DDS" },
     publisher: {

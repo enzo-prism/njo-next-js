@@ -212,6 +212,18 @@ assert.ok(!JSON.stringify(augustEventNodes).includes("2026-04-10"), "Past April 
 assert.ok(!JSON.stringify(augustEventNodes).includes("2026-07-17"), "Past July event must not remain in schema");
 assert.ok(!JSON.stringify(augustEventNodes).includes("leadership-retreat"), "Past retreat must not remain in schema");
 
+const farranReviewPath = buildCommunityPostPath("howard-farran-dentaltown-review");
+const farranReviewSchema = buildPageStructuredData(farranReviewPath);
+assert.ok(farranReviewSchema, "Expected structured data for the Howard Farran Dentaltown Review community post");
+const farranReviewGraph = farranReviewSchema["@graph"] as Array<Record<string, unknown>>;
+const farranReviewArticle = farranReviewGraph.find((node) => node["@type"] === "BlogPosting");
+assert.equal(farranReviewArticle?.headline, "Howard Farran Dentaltown Review");
+assert.equal(farranReviewArticle?.datePublished, "2026-12-10");
+assert.equal(farranReviewArticle?.articleSection, "Press & Reviews");
+assert.ok(!JSON.stringify(farranReviewSchema).includes("sold-out"), "Do not claim sold-out for a press review news post");
+assert.ok(!JSON.stringify(farranReviewSchema).includes("Registration"), "Do not add registration claims for a press review news post");
+assert.ok(!JSON.stringify(farranReviewSchema).includes("Eventbrite"), "Do not invent Eventbrite language for a press review news post");
+
 const nextLevelCeoPath = buildCommunityPostPath("dr-michael-njo-featured-on-next-level-ceo-tv");
 const nextLevelCeoSchema = buildPageStructuredData(nextLevelCeoPath);
 assert.ok(nextLevelCeoSchema, "Expected structured data for the Next Level CEO TV community post");

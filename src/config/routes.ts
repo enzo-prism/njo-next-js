@@ -5,6 +5,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/testimonials/dr-fat": "/testimonials/diana-fat-dds",
   "/testimonials/richard-and-kimberly-crum": "/testimonials/kimberly-crum",
   "/dr-michael-neal-interview": "/dr-michael-njo-interview",
+  "/blog/dr-howard-farran-reviews-second-edition": "/blog/howard-farran-dentaltown-review",
 };
 
 export const LEGACY_TESTIMONIAL_SLUGS: Record<string, string> = {

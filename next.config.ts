@@ -136,6 +136,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/blog/dr-howard-farran-reviews-second-edition",
+        destination: "/blog/howard-farran-dentaltown-review",
+        permanent: true,
+      },
+      {
         source: "/testimonials/dr-fat",
         destination: "/testimonials/diana-fat-dds",
         permanent: true,
