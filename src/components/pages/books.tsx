@@ -19,12 +19,13 @@ const FIRST_EDITION_AMAZON_URL = FIRST_EDITION.amazonUrl;
 const EXIT_BLUEPRINT_AMAZON_URL = "https://www.amazon.com/dp/B0H8WL3F6H";
 const UNLOCKED_PRACTICE_AMAZON_URL = "https://www.amazon.com/dp/B0HMM29ZMX";
 
-// Second Edition Kindle listing (live since the Nov 17, 2026 launch).
+// Second Edition listings (live since the Nov 2026 launch).
 // Do not substitute the first-edition Amazon URL above.
 const SECOND_EDITION_KINDLE_URL = SECOND_EDITION.kindleUrl;
+const SECOND_EDITION_PAPERBACK_URL = SECOND_EDITION.paperbackUrl;
 
 const secondEditionFacts = [
-  { label: "Format", value: "Kindle eBook" },
+  { label: "Format", value: "Paperback and Kindle" },
   { label: "Published", value: SECOND_EDITION.datePublishedDisplay },
   { label: "Length", value: `${SECOND_EDITION.pages} pages` },
   { label: "Foreword", value: SECOND_EDITION.forewordBy },
@@ -152,6 +153,15 @@ export default function BooksPage() {
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </Button>
+                <Button
+                  asChild
+                  className="h-auto w-full whitespace-normal bg-amber-300 py-2.5 text-center leading-snug text-ink hover:bg-amber-200 sm:w-auto"
+                >
+                  <a href={SECOND_EDITION_PAPERBACK_URL} target="_blank" rel="noopener noreferrer">
+                    Get the Second Edition paperback
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </Button>
                 <Button
                   asChild
                   variant="outline"

@@ -298,10 +298,25 @@ const booksGraph = buildPageStructuredData("/books")?.["@graph"] as Record<strin
 const editions = booksGraph.filter((node) => node["@type"] === "Book");
 assert.equal(editions.length, 2, "The books hub must distinguish the two verified editions");
 const secondEdition = editions.find((node) => node.bookEdition === "Second edition")!;
-assert.ok(!("isbn" in secondEdition) && !("offers" in secondEdition) && !("publisher" in secondEdition), "Do not invent a second-edition ISBN, publisher or purchase offer");
+assert.ok(!("isbn" in secondEdition) && !("offers" in secondEdition) && !("publisher" in secondEdition), "ISBN, publisher and purchase offer belong on the paperback workExample, not the parent Book");
 assert.equal(secondEdition.datePublished, "2026-11-17", "Second Edition was published on Kindle on November 17, 2026");
-assert.equal(secondEdition.bookFormat, "https://schema.org/EBook", "Only the Kindle edition is verified");
-assert.deepEqual(secondEdition.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "B0HRL1C1LZ" });
+assert.ok(!("bookFormat" in secondEdition), "Formats live on workExample, not the parent Book");
+assert.deepEqual(secondEdition.sameAs, [
+  "https://www.amazon.com/dp/B0HRL1C1LZ",
+  "https://www.amazon.com/dp/0998174432",
+]);
+const workExamples = secondEdition.workExample as Record<string, unknown>[];
+assert.equal(workExamples.length, 2, "Second Edition must advertise both paperback and Kindle");
+const paperbackExample = workExamples.find((node) => node.bookFormat === "https://schema.org/Paperback");
+const kindleExample = workExamples.find((node) => node.bookFormat === "https://schema.org/EBook");
+assert.ok(paperbackExample, "workExample must include Paperback");
+assert.ok(kindleExample, "workExample must include EBook");
+assert.equal(paperbackExample!.isbn, "9780998174433");
+assert.deepEqual(paperbackExample!.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "0998174432" });
+assert.equal(paperbackExample!.url, "https://www.amazon.com/dp/0998174432");
+assert.deepEqual(kindleExample!.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "B0HRL1C1LZ" });
+assert.equal(kindleExample!.url, "https://www.amazon.com/dp/B0HRL1C1LZ");
+assert.ok(!("isbn" in kindleExample!), "Kindle workExample has an ASIN, not an ISBN");
 assert.ok(String(secondEdition.award).startsWith("#1 Best Seller in Dentistry"), "The verified bestseller milestone belongs on the Book");
 const videoObjects = collectVideoObjects(booksGraph);
 assert.equal(videoObjects.length, 1, "The books hub must carry exactly one VideoObject (the personal video, not the 31s trailer)");

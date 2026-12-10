@@ -113,6 +113,9 @@ async function main() {
         0,
       );
     const booksHtml = await (await fetch(`${baseUrl}/books`)).text();
+    assert.ok(booksHtml.includes("Paperback and Kindle"), "Books facts card must list Paperback and Kindle");
+    assert.ok(booksHtml.includes("https://www.amazon.com/dp/B0HRL1C1LZ"), "Books must keep the Kindle CTA");
+    assert.ok(booksHtml.includes("https://www.amazon.com/dp/0998174432"), "Books must link the Second Edition paperback");
     assert.equal(videoObjectsInHtml(homeHtml), 0, "Home must not emit a VideoObject");
     assert.equal(videoObjectsInHtml(resourcesHtml), 0, "Resources must not emit a VideoObject");
     assert.equal(videoObjectsInHtml(secondBookHtml), 0, "Second Edition page must not emit a VideoObject");
