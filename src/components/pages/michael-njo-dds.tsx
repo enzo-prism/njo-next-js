@@ -1,5 +1,6 @@
 "use client";
 
+import { EventRelatedLinks } from "@/components/events/event-related-links";
 import { AuthorityResources } from "@/components/authority-resources";
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -505,6 +506,16 @@ export default function MichaelNjoDDS({
           </TabsContent>
 
           <TabsContent value="news" className="space-y-6">
+            {communityPosts.filter((post) => post.showNewsSummary).map((post) => (
+              <article key={post.slug} id={post.slug} className={`${panel} scroll-mt-28 space-y-3`}>
+                <p className={newsCardDateClass}>{formatCommunityPostDate(post.publishedAt)}</p>
+                <h2 className="font-serif text-xl font-semibold">
+                  <Link href={`/blog/${post.slug}`} className="underline underline-offset-4">{post.title}</Link>
+                </h2>
+                <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{post.description}</p>
+              </article>
+            ))}
+
             {farranReviewCommunityPost ? (
               <article
                 id={farranReviewCommunityPost.slug}
@@ -1176,6 +1187,7 @@ export default function MichaelNjoDDS({
                   </div>
                 ) : null}
 
+                <EventRelatedLinks links={program.relatedLinks} />
                 {program.registrationUrl ? (
                   <Button asChild size="sm">
                     <a
@@ -1183,7 +1195,7 @@ export default function MichaelNjoDDS({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      View current event details at PTI
+                      {program.registrationLabel ?? "View current event details at PTI"}
                     </a>
                   </Button>
                 ) : (

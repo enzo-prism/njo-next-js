@@ -268,12 +268,12 @@ export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[
       location: program.onlineHost ? { "@type": "VirtualLocation", url: program.onlineHost.url } : {
         "@type": "Place",
         name: occurrence.location,
-        address: buildEventPostalAddress(occurrence.location),
+        address: program.venueAddress ? { "@type": "PostalAddress", ...program.venueAddress } : buildEventPostalAddress(occurrence.location),
       },
-      organizer: program.onlineHost ? { "@type": "Organization", ...program.onlineHost } : program.category === "dinner" ? undefined : {
+      organizer: program.conferenceHost ? { "@type": "Organization", ...program.conferenceHost } : program.onlineHost ? { "@type": "Organization", ...program.onlineHost } : program.category === "dinner" ? undefined : {
         "@id": `${siteMetadata.siteUrl}#pti`,
       },
-      performer: program.category === "dinner" ? undefined : {
+      performer: program.category === "dinner" || (program.conferenceHost && !program.confirmedPanelist) ? undefined : {
         "@id": personProfile.id,
       },
       inLanguage: "en",
