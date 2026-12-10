@@ -233,7 +233,13 @@ See `docs/deployment-runbook.md` for full deployment/cutover workflow.
 
 ## Dev / client preview workflow
 
-Feature PRs merge to `dev`. Clients review the long-lived preview at [https://dev.michaelnjodds.com](https://dev.michaelnjodds.com).
+Work is merged to the `dev` branch, which auto-deploys to [https://dev.michaelnjodds.com](https://dev.michaelnjodds.com).
+
+1. Merge the feature PR into `dev`. Vercel builds it and publishes it to the dev site.
+2. Liz and Dr. Njo review it on the dev site. From now on, send them dev links (https://dev.michaelnjodds.com/...), not Vercel preview links.
+3. Once approved, promote the work from `dev` to `main` (production) with a PR from `dev` to `main`.
+
+The dev site is public: no login and no Vercel account needed. It is `noindex`, loads no analytics, sends no live forms or leads, and shows a "Preview site, not live" banner.
 
 That host is a **separate Vercel project** whose production branch is `dev` and whose Production env includes `NEXT_PUBLIC_SITE_ENV=dev`. Do not set that variable on the live `michaelnjodds.com` project. Canonical, Open Graph, and `metadataBase` URLs stay on `https://michaelnjodds.com` even if `NEXT_PUBLIC_SITE_URL` is pointed at the preview host.
 
