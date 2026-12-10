@@ -548,6 +548,11 @@ assert.equal(
   "news",
   "The previous Farran review hash should still open the news tab",
 );
+assert.ok(
+  profileNewsSource.includes('id="dr-howard-farran-reviews-second-edition"') &&
+    profileNewsSource.includes("id={farranReviewCommunityPost.slug}"),
+  "Profile News tab must keep a scroll target for both the current and previous Farran hashes",
+);
 const booksSource = readFileSync(path.join(process.cwd(), "src/components/pages/books.tsx"), "utf8");
 assert.ok(
   booksSource.includes("Press & Reviews") &&

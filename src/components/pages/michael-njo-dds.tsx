@@ -508,41 +508,43 @@ export default function MichaelNjoDDS({
 
           <TabsContent value="news" className="space-y-6">
             {farranReviewCommunityPost ? (
-              <article
-                id={farranReviewCommunityPost.slug}
-                className={`${panel} scroll-mt-28 space-y-4`}
-              >
-                <p className={newsCardDateClass}>
-                  {formatCommunityPostDate(farranReviewCommunityPost.publishedAt)}
-                </p>
-                <h2 className="font-serif text-xl font-semibold">
-                  {farranReviewCommunityPost.title}
-                </h2>
-                {farranReviewCommunityPost.image ? (
-                  <CommunityPostGraphic
-                    image={farranReviewCommunityPost.image}
-                    sizes="(min-width: 768px) 448px, 100vw"
-                    className="h-auto w-full max-w-md rounded-xl bg-slate-50 object-contain"
-                  />
-                ) : null}
-                {farranReviewCommunityPost.body.map((paragraph) => (
-                  <p key={paragraph} className="text-pretty text-sm leading-relaxed text-muted-foreground">
-                    {paragraph}
+              <div id="dr-howard-farran-reviews-second-edition" className="scroll-mt-28">
+                <article
+                  id={farranReviewCommunityPost.slug}
+                  className={`${panel} scroll-mt-28 space-y-4`}
+                >
+                  <p className={newsCardDateClass}>
+                    {formatCommunityPostDate(farranReviewCommunityPost.publishedAt)}
                   </p>
-                ))}
-                <div className="flex flex-wrap gap-3">
-                  {farranReviewCommunityPost.link ? (
-                    <Button asChild size="sm" className="h-auto max-w-full whitespace-normal py-2 text-center">
-                      <a href={farranReviewCommunityPost.link.href} target="_blank" rel="noopener noreferrer">
-                        {farranReviewCommunityPost.link.label}
-                      </a>
-                    </Button>
+                  <h2 className="font-serif text-xl font-semibold">
+                    {farranReviewCommunityPost.title}
+                  </h2>
+                  {farranReviewCommunityPost.image ? (
+                    <CommunityPostGraphic
+                      image={farranReviewCommunityPost.image}
+                      sizes="(min-width: 768px) 448px, 100vw"
+                      className="h-auto w-full max-w-md rounded-xl bg-slate-50 object-contain"
+                    />
                   ) : null}
-                  <Button asChild variant="outline" size="sm">
-                    <Link href={`/blog/${farranReviewCommunityPost.slug}`}>Read the full story</Link>
-                  </Button>
-                </div>
-              </article>
+                  {farranReviewCommunityPost.body.map((paragraph) => (
+                    <p key={paragraph} className="text-pretty text-sm leading-relaxed text-muted-foreground">
+                      {paragraph}
+                    </p>
+                  ))}
+                  <div className="flex flex-wrap gap-3">
+                    {farranReviewCommunityPost.link ? (
+                      <Button asChild size="sm" className="h-auto max-w-full whitespace-normal py-2 text-center">
+                        <a href={farranReviewCommunityPost.link.href} target="_blank" rel="noopener noreferrer">
+                          {farranReviewCommunityPost.link.label}
+                        </a>
+                      </Button>
+                    ) : null}
+                    <Button asChild variant="outline" size="sm">
+                      <Link href={`/blog/${farranReviewCommunityPost.slug}`}>Read the full story</Link>
+                    </Button>
+                  </div>
+                </article>
+              </div>
             ) : null}
 
             {communityPosts.filter((post) => post.showNewsSummary).map((post) => (
