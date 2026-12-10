@@ -102,8 +102,8 @@ export default function PhillipsEvent() {
         trackAnalyticsEvent("form_submit", { form: "phillips_event", path: window.location.pathname });
       }
       const result = await postFormspreeEndpoint(FORMSPREE_ENDPOINTS.phillipsEvent, payload);
-      markLeadFormSubmitted("phillips_event");
       if (result === "sent") {
+        markLeadFormSubmitted("phillips_event");
         trackAnalyticsEvent("form_success", { form: "phillips_event", path: window.location.pathname });
       }
       setSubmitted(true);

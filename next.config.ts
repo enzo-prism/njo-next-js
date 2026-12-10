@@ -100,10 +100,6 @@ const nextConfig: NextConfig = {
                   key: "X-Robots-Tag",
                   value: "noindex, nofollow",
                 },
-                {
-                  key: "x-vercel-skip-toolbar",
-                  value: "1",
-                },
               ]
             : []),
         ],

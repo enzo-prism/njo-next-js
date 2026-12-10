@@ -62,7 +62,11 @@ const nextConfigSource = readFileSync(path.join(rootDir, "next.config.ts"), "utf
 assert.match(nextConfigSource, /isPreviewSite/);
 assert.match(nextConfigSource, /X-Robots-Tag/);
 assert.match(nextConfigSource, /noindex, nofollow/);
-assert.match(nextConfigSource, /x-vercel-skip-toolbar/);
+assert.doesNotMatch(
+  nextConfigSource,
+  /x-vercel-skip-toolbar/,
+  "Vercel honors skip-toolbar on the incoming request, not a response header. Disable the toolbar with VERCEL_PREVIEW_FEEDBACK_ENABLED=0 on the preview project.",
+);
 
 const analyticsSource = readFileSync(path.join(rootDir, "src/components/analytics-consent.tsx"), "utf8");
 assert.match(analyticsSource, /if \(isPreviewSite\) return false;/);
@@ -97,6 +101,23 @@ const readme = readFileSync(path.join(rootDir, "README.md"), "utf8");
 assert.match(readme, /## Dev \/ client preview workflow/);
 assert.match(readme, /https:\/\/dev\.michaelnjodds\.com/);
 assert.match(readme, /NEXT_PUBLIC_SITE_ENV/);
+assert.match(readme, /VERCEL_PREVIEW_FEEDBACK_ENABLED=0/);
+
+const contactFormSource = readFileSync(path.join(rootDir, "src/components/pages/contact.tsx"), "utf8");
+const phillipsFormSource = readFileSync(
+  path.join(rootDir, "src/components/pages/phillips-event.tsx"),
+  "utf8",
+);
+for (const [label, source] of [
+  ["contact", contactFormSource],
+  ["phillips", phillipsFormSource],
+] as const) {
+  assert.match(
+    source,
+    /if \(result === "sent"\) \{[\s\S]*?markLeadFormSubmitted/,
+    `${label} must not mark the lead-form cooldown on preview submits.`,
+  );
+}
 
 const emailLike = /nodemailer|from "resend"|@sendgrid\/mail|mailgun|postmark|formspree\.io/i;
 const apiDir = path.join(rootDir, "src/app/api");

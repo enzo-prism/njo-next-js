@@ -74,7 +74,7 @@ async function main() {
   assert.equal(
     headerMap.has("x-vercel-skip-toolbar"),
     false,
-    "Production must not send x-vercel-skip-toolbar; that header is preview-site only.",
+    "Production must not send x-vercel-skip-toolbar.",
   );
   assert.ok(
     headerMap.get("content-security-policy")?.includes("frame-ancestors 'none'"),

@@ -243,7 +243,7 @@ When `NEXT_PUBLIC_SITE_ENV=dev`:
 - Google Analytics, Hotjar, Vercel Analytics, and the consent banner do not load
 - Contact and Phillips forms validate as usual, then show success with “Preview site: this form isn't sent.” They do not POST to Formspree. Calendly booking clicks are intercepted. `assertOutboundLeadsAllowed()` refuses any future server-side send
 - A fixed “Preview site, not live” pill links to the live site
-- Responses include `x-vercel-skip-toolbar: 1`. Also set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` on the preview Vercel project so the toolbar stays off
+- The preview Vercel project sets `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` so the toolbar stays off. Do not rely on a response `x-vercel-skip-toolbar` header; Vercel only honors that on the incoming request.
 
 When `NEXT_PUBLIC_SITE_ENV` is unset or `production`, behavior matches today’s live site.
 

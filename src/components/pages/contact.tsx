@@ -98,8 +98,8 @@ export default function Contact() {
         trackAnalyticsEvent("form_submit", { form: "contact", path: window.location.pathname });
       }
       const result = await postFormspreeEndpoint(FORMSPREE_ENDPOINTS.contact, payload);
-      markLeadFormSubmitted("contact");
       if (result === "sent") {
+        markLeadFormSubmitted("contact");
         trackAnalyticsEvent("form_success", { form: "contact", path: window.location.pathname });
         markContactSubmissionSuccess();
         recordFormLead(CONTACT_FORM_LEAD_PARAMS);

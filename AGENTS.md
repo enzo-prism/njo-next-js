@@ -77,7 +77,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - canonical redirects
   - legacy redirects
   - global security headers, including a Content Security Policy that allows official Calendly popup widget assets via the `src/config/site.ts` constants
-  - preview-site `X-Robots-Tag: noindex, nofollow` and `x-vercel-skip-toolbar: 1` when `NEXT_PUBLIC_SITE_ENV=dev`
+  - preview-site `X-Robots-Tag: noindex, nofollow` when `NEXT_PUBLIC_SITE_ENV=dev`; disable the Vercel toolbar with `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` on the preview project (a response `x-vercel-skip-toolbar` header is not honored)
 - `src/config/routes.ts`
   - static route inventory and redirect metadata used by checks
 - `src/seo/*`
