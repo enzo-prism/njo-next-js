@@ -550,8 +550,11 @@ assert.equal(
 );
 assert.ok(
   profileNewsSource.includes('id="dr-howard-farran-reviews-second-edition"') &&
-    profileNewsSource.includes("id={farranReviewCommunityPost.slug}"),
-  "Profile News tab must keep a scroll target for both the current and previous Farran hashes",
+    profileNewsSource.includes("id={farranReviewCommunityPost.slug}") &&
+    !profileNewsSource.includes(
+      '<div id="dr-howard-farran-reviews-second-edition"',
+    ),
+  "Profile News tab must keep the previous Farran hash on the date line, not a wrapper card",
 );
 const booksSource = readFileSync(path.join(process.cwd(), "src/components/pages/books.tsx"), "utf8");
 assert.ok(
