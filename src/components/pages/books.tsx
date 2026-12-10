@@ -32,7 +32,7 @@ const secondEditionFacts = [
   },
   {
     label: "Length",
-    value: `${SECOND_EDITION.paperbackPages} pages paperback · ${SECOND_EDITION.pages} Kindle`,
+    value: `${SECOND_EDITION.paperbackPages} pages paperback · ${SECOND_EDITION.pages} pages Kindle`,
   },
   { label: "Foreword", value: SECOND_EDITION.forewordBy },
   { label: "Editor", value: SECOND_EDITION.editor },
