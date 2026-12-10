@@ -1,5 +1,6 @@
 export type CommunityPostImage = {
   src: string;
+  fallbackSrc?: string;
   width: number;
   height: number;
   alt: string;
@@ -11,6 +12,7 @@ export type CommunityPost = {
   slug: string;
   title: string;
   description: string;
+  category?: string;
   publishedAt: string;
   image?: CommunityPostImage;
   images?: CommunityPostImage[];
@@ -39,6 +41,10 @@ export function getCommunityPostLinks(post: CommunityPost) {
   return post.links ?? (post.link ? [post.link] : []);
 }
 
+export function getCommunityPostCategory(post: CommunityPost) {
+  return post.category ?? "Community";
+}
+
 const bestsellerCloseUp: CommunityPostImage = {
   src: "/media/handbook-bestseller-circled-close-up.jpg",
   width: 420,
@@ -58,6 +64,50 @@ const nextLevelCeoPressReleaseLink = {
 };
 
 export const communityPosts: CommunityPost[] = [
+  {
+    slug: "howard-farran-dentaltown-review",
+    title: "Howard Farran Dentaltown Review",
+    description:
+      "Dr. Njo thanks Dr. Howard Farran for his Dentaltown review of the Second Edition and for urging dentists to ask transition questions early.",
+    category: "Press & Reviews",
+    publishedAt: "2026-12-10",
+    image: {
+      src: "/media/howard-farran-dentaltown-review.webp",
+      fallbackSrc: "/media/howard-farran-dentaltown-review.png",
+      width: 1080,
+      height: 1350,
+      alt: "Dentaltown graphic with Dr. Howard Farran and the quote “If the selling dentist leaves on Friday, how much of the business will still be there on Monday?” beside the Dental Practice Transitions Handbook, Second Edition.",
+      caption: "Dr. Howard Farran’s Dentaltown review of Dental Practice Transitions Handbook, Second Edition.",
+    },
+    link: {
+      href: "https://www.amazon.com/dp/B0HRL1C1LZ",
+      label: "Dental Practice Transitions Handbook, Second Edition, on Amazon",
+    },
+    links: [
+      {
+        href: "https://www.amazon.com/dp/B0HRL1C1LZ",
+        label: "Dental Practice Transitions Handbook, Second Edition, on Amazon",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/DgxYtv0pbXc/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "I was genuinely moved to read Dr. Howard Farran’s review of the second edition of my Dental Practice Transitions Handbook on Dentaltown. Seeing the book reach #1 in Dentistry on Amazon was a thrill. Reading Howard’s take on it was especially meaningful to me.",
+      "Howard opened with an observation that stayed with me: “Most dentists will sell a practice once. The buyer across the table may do it for a living.” He went on to explain why two practices with the same annual collections can be worth very different amounts, what sellers should look for beyond the headline price in a DSO offer, and what associates should ask before buying into a practice.",
+      "As I told Howard in my reply, I’m especially grateful he encouraged dentists to ask these questions early. Whether you’re an associate hoping to become a partner or an owner thinking about retirement, starting that conversation early gives you more time to decide what matters to you and your family. That’s why I wrote the book.",
+      "Thank you, Howard. I’ve admired you for a long time. Through Dentaltown, you’ve given dentists a place to ask questions they might hesitate to ask anywhere else and get honest answers from colleagues who’ve been there. It means a great deal to me that you shared my work with the community you’ve built.",
+    ],
+  },
   {
     slug: "insurance-playbook-webinar-reminder",
     showNewsSummary: true,
@@ -223,48 +273,6 @@ export const communityPosts: CommunityPost[] = [
         href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0umjQnTsYuPuzKnqRjH8jP8o4mEE2BeVazsxDT6FRZHJ4KTEgyLbmqQTbpyZjWyz5l&id=61585387898445",
         label: "The Phillips Group presentation on Facebook",
       },
-    ],
-  },
-  {
-    slug: "dr-howard-farran-reviews-second-edition",
-    title: "Dr. Howard Farran Reviews the Second Edition of My Handbook",
-    description:
-      "Dr. Njo thanks Dr. Howard Farran for his review of the Second Edition and for urging dentists to ask transition questions early.",
-    publishedAt: "2026-12-07",
-    image: {
-      src: "/media/howard-farran-dentaltown-review.webp",
-      width: 1080,
-      height: 1350,
-      alt: "Dentaltown graphic with Dr. Howard Farran and the quote “If the selling dentist leaves on Friday, how much of the business will still be there on Monday?” beside the Dental Practice Transitions Handbook, Second Edition.",
-      caption: "Dr. Howard Farran’s Dentaltown review of Dental Practice Transitions Handbook, Second Edition.",
-    },
-    link: {
-      href: "https://www.amazon.com/dp/B0HRL1C1LZ",
-      label: "Dental Practice Transitions Handbook, Second Edition, on Amazon",
-    },
-    links: [
-      {
-        href: "https://www.amazon.com/dp/B0HRL1C1LZ",
-        label: "Dental Practice Transitions Handbook, Second Edition, on Amazon",
-      },
-      {
-        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal&id=61585387898445",
-        label: "Facebook",
-      },
-      {
-        href: "https://www.instagram.com/p/DgxYtv0pbXc/",
-        label: "Instagram",
-      },
-      {
-        href: "https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/",
-        label: "LinkedIn",
-      },
-    ],
-    body: [
-      "I was genuinely moved to read Dr. Howard Farran’s review of the second edition of my Dental Practice Transitions Handbook on Dentaltown. Seeing the book reach #1 in Dentistry on Amazon was a thrill. Reading Howard’s take on it was especially meaningful to me.",
-      "Howard opened with an observation that stayed with me: “Most dentists will sell a practice once. The buyer across the table may do it for a living.” He went on to explain why two practices with the same annual collections can be worth very different amounts, what sellers should look for beyond the headline price in a DSO offer, and what associates should ask before buying into a practice.",
-      "As I told Howard in my reply, I’m especially grateful he encouraged dentists to ask these questions early. Whether you’re an associate hoping to become a partner or an owner thinking about retirement, starting that conversation early gives you more time to decide what matters to you and your family. That’s why I wrote the book.",
-      "Thank you, Howard. I’ve admired you for a long time. Through Dentaltown, you’ve given dentists a place to ask questions they might hesitate to ask anywhere else and get honest answers from colleagues who’ve been there. It means a great deal to me that you shared my work with the community you’ve built.",
     ],
   },
   {

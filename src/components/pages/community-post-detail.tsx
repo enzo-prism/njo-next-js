@@ -1,13 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays } from "lucide-react";
+import { CommunityPostGraphic } from "@/components/community-post-graphic";
 import { withIrReplaceableTitle } from "@/components/irreplaceable-book-title";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CONTACT_PATH } from "@/config/site";
-import { getCommunityPostLinks, type CommunityPost } from "@/data/community-posts";
+import { getCommunityPostCategory, getCommunityPostLinks, type CommunityPost } from "@/data/community-posts";
 import { eventPrograms } from "@/data/events";
 
 function formatDate(value: string) {
@@ -24,7 +24,9 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
     <Container className="py-10 sm:py-14">
       <article className="mx-auto max-w-4xl space-y-8">
         <header className="space-y-5">
-          <Badge variant="secondary" className="text-[13px] uppercase tracking-wide">Community</Badge>
+          <Badge variant="secondary" className="text-[13px] uppercase tracking-wide">
+            {getCommunityPostCategory(post)}
+          </Badge>
           <h1 className="text-balance font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             {withIrReplaceableTitle(post.title)}
           </h1>
@@ -45,18 +47,14 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
                   index === 0 ? "" : "mx-auto w-[80%] sm:w-[60%] max-w-[538px]"
                 }`}
               >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
+                <CommunityPostGraphic
+                  image={image}
                   priority={index === 0}
                   sizes={
                     index === 0
                       ? "(max-width: 768px) 100vw, 896px"
                       : "(max-width: 639px) 80vw, (max-width: 768px) 60vw, 538px"
                   }
-                  className="h-auto w-full object-contain"
                 />
               </figure>
             ))}
@@ -67,28 +65,20 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
           >
             {post.images.map((image, index) => (
               <figure key={image.src} className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
+                <CommunityPostGraphic
+                  image={image}
                   priority={index === 0}
                   sizes="(max-width: 640px) 100vw, 30vw"
-                  className="h-auto w-full object-contain"
                 />
               </figure>
             ))}
           </div>
         ) : post.image ? (
           <figure className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
-            <Image
-              src={post.image.src}
-              alt={post.image.alt}
-              width={post.image.width}
-              height={post.image.height}
+            <CommunityPostGraphic
+              image={post.image}
               priority
               sizes="(max-width: 768px) 100vw, 896px"
-              className="h-auto w-full object-contain"
             />
           </figure>
         ) : null}

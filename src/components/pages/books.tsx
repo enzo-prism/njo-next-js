@@ -375,12 +375,13 @@ export default function BooksPage() {
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/so-much-to-be-thankful-for">So Much to Be Thankful For</a> — on giving back to the dental profession.</li>
             <li><a className="underline underline-offset-4" href="https://practicetransitionsinstitute.com/blog/why-every-dentist-is-an-ip-company">Why Every Dentist Is an IP Company</a> — on passing practice knowledge to the next owner.</li>
           </ul>
+          <h3 className="pt-4 text-xl font-semibold">Press & Reviews</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><Link href="/blog/howard-farran-dentaltown-review" className="underline underline-offset-4">Howard Farran Dentaltown Review</Link> — Dr. Howard Farran’s Dentaltown review of the Second Edition.</li>
+          </ul>
           <h3 className="pt-4 text-xl font-semibold">Book coverage and features</h3>
           <ul className="list-disc space-y-2 pl-5">
             <li><Link href="/blog/handbook-70-percent-of-collections" className="underline underline-offset-4">Why Dr. Njo challenges the 70% of collections rule</Link> — coverage of the second edition and the November 23 press release.</li>
-            <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Njo’s response to Howard Farran’s Dentaltown review</Link>
-              <p className="mt-1">In his November 23 review, Farran asks what a buyer actually acquires when the selling dentist leaves. He considers how much patient loyalty stays with the team, which portions of a DSO offer depend on future performance, and who controls decisions after an associate buys in.</p>
-              <div className="mt-1 flex flex-wrap gap-x-4"><a className="underline underline-offset-4" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal&id=61585387898445" target="_blank" rel="noopener noreferrer">Facebook</a><a className="underline underline-offset-4" href="https://www.instagram.com/p/DgxYtv0pbXc/" target="_blank" rel="noopener noreferrer">Instagram</a><a className="underline underline-offset-4" href="https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></li>
             <li><Link href="/blog/dental-lifestyles-magazine-beyond-brokerage" className="underline underline-offset-4">Beyond Brokerage</Link> — Dr. Glenn Vo’s profile of Dr. Njo in <i>Dental Lifestyles</i>.</li>
             <li><a href="https://read.amazon.com/sample/B0HRL1C1LZ" className="underline underline-offset-4">Open the second-edition Kindle sample</a> — Dr. Glenn Vo wrote the foreword to this edition.</li>
           </ul>

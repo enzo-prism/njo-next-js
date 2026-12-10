@@ -47,6 +47,12 @@ const cases = [
     ogType: "website",
   },
   {
+    path: "/blog/howard-farran-dentaltown-review",
+    title: "Howard Farran Dentaltown Review | Michael Njo, DDS",
+    descriptionIncludes: "Howard Farran",
+    ogType: "article",
+  },
+  {
     path: "/contact",
     title: "Contact Michael Njo, DDS | Dental Strategies",
     descriptionIncludes: "Contact Michael Njo",

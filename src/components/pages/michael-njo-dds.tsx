@@ -31,6 +31,7 @@ import {
   type EditorialMediaAsset,
 } from "@/data/media";
 import { EventOccurrenceDetails } from "@/components/events/event-occurrence-details";
+import { CommunityPostGraphic } from "@/components/community-post-graphic";
 import { IrreplaceableNewsCard, newsCardDateClass } from "@/components/irreplaceable-news-card";
 import { communityPosts } from "@/data/community-posts";
 import { getUpcomingEventPrograms } from "@/data/events";
@@ -54,7 +55,7 @@ const panel =
   "rounded-2xl border border-border/70 bg-card p-6 shadow-sm md:p-7";
 
 const farranReviewCommunityPost = communityPosts.find(
-  (post) => post.slug === "dr-howard-farran-reviews-second-edition",
+  (post) => post.slug === "howard-farran-dentaltown-review",
 );
 
 const nextLevelCeoCommunityPost = communityPosts.find(
@@ -506,16 +507,6 @@ export default function MichaelNjoDDS({
           </TabsContent>
 
           <TabsContent value="news" className="space-y-6">
-            {communityPosts.filter((post) => post.showNewsSummary).map((post) => (
-              <article key={post.slug} id={post.slug} className={`${panel} scroll-mt-28 space-y-3`}>
-                <p className={newsCardDateClass}>{formatCommunityPostDate(post.publishedAt)}</p>
-                <h2 className="font-serif text-xl font-semibold">
-                  <Link href={`/blog/${post.slug}`} className="underline underline-offset-4">{post.title}</Link>
-                </h2>
-                <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{post.description}</p>
-              </article>
-            ))}
-
             {farranReviewCommunityPost ? (
               <article
                 id={farranReviewCommunityPost.slug}
@@ -528,13 +519,10 @@ export default function MichaelNjoDDS({
                   {farranReviewCommunityPost.title}
                 </h2>
                 {farranReviewCommunityPost.image ? (
-                  <Image
-                    src={farranReviewCommunityPost.image.src}
-                    alt={farranReviewCommunityPost.image.alt}
-                    width={farranReviewCommunityPost.image.width}
-                    height={farranReviewCommunityPost.image.height}
-                    className="h-auto w-full max-w-md rounded-xl bg-slate-50 object-contain"
+                  <CommunityPostGraphic
+                    image={farranReviewCommunityPost.image}
                     sizes="(min-width: 768px) 448px, 100vw"
+                    className="h-auto w-full max-w-md rounded-xl bg-slate-50 object-contain"
                   />
                 ) : null}
                 {farranReviewCommunityPost.body.map((paragraph) => (
@@ -556,6 +544,16 @@ export default function MichaelNjoDDS({
                 </div>
               </article>
             ) : null}
+
+            {communityPosts.filter((post) => post.showNewsSummary).map((post) => (
+              <article key={post.slug} id={post.slug} className={`${panel} scroll-mt-28 space-y-3`}>
+                <p className={newsCardDateClass}>{formatCommunityPostDate(post.publishedAt)}</p>
+                <h2 className="font-serif text-xl font-semibold">
+                  <Link href={`/blog/${post.slug}`} className="underline underline-offset-4">{post.title}</Link>
+                </h2>
+                <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{post.description}</p>
+              </article>
+            ))}
 
             {nextLevelCeoCommunityPost ? (
               <article
