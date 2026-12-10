@@ -26,8 +26,14 @@ const SECOND_EDITION_PAPERBACK_URL = SECOND_EDITION.paperbackUrl;
 
 const secondEditionFacts = [
   { label: "Format", value: "Paperback and Kindle" },
-  { label: "Published", value: SECOND_EDITION.datePublishedDisplay },
-  { label: "Length", value: `${SECOND_EDITION.pages} pages` },
+  {
+    label: "Published",
+    value: `Paperback ${SECOND_EDITION.paperbackDatePublishedDisplay} · Kindle ${SECOND_EDITION.datePublishedDisplay}`,
+  },
+  {
+    label: "Length",
+    value: `${SECOND_EDITION.paperbackPages} pages paperback · ${SECOND_EDITION.pages} Kindle`,
+  },
   { label: "Foreword", value: SECOND_EDITION.forewordBy },
   { label: "Editor", value: SECOND_EDITION.editor },
 ];

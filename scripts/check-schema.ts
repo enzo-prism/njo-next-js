@@ -299,6 +299,7 @@ const editions = booksGraph.filter((node) => node["@type"] === "Book");
 assert.equal(editions.length, 2, "The books hub must distinguish the two verified editions");
 const secondEdition = editions.find((node) => node.bookEdition === "Second edition")!;
 assert.ok(!("isbn" in secondEdition) && !("offers" in secondEdition) && !("publisher" in secondEdition), "ISBN, publisher and purchase offer belong on the paperback workExample, not the parent Book");
+assert.ok(!("numberOfPages" in secondEdition), "Page counts live on workExample, not the parent Book");
 assert.equal(secondEdition.datePublished, "2026-11-17", "Second Edition was published on Kindle on November 17, 2026");
 assert.ok(!("bookFormat" in secondEdition), "Formats live on workExample, not the parent Book");
 assert.deepEqual(secondEdition.sameAs, [
@@ -312,8 +313,12 @@ const kindleExample = workExamples.find((node) => node.bookFormat === "https://s
 assert.ok(paperbackExample, "workExample must include Paperback");
 assert.ok(kindleExample, "workExample must include EBook");
 assert.equal(paperbackExample!.isbn, "9780998174433");
+assert.equal(paperbackExample!.datePublished, "2026-11-10");
+assert.equal(paperbackExample!.numberOfPages, 279);
 assert.deepEqual(paperbackExample!.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "0998174432" });
 assert.equal(paperbackExample!.url, "https://www.amazon.com/dp/0998174432");
+assert.equal(kindleExample!.datePublished, "2026-11-17");
+assert.equal(kindleExample!.numberOfPages, 273);
 assert.deepEqual(kindleExample!.identifier, { "@type": "PropertyValue", propertyID: "ASIN", value: "B0HRL1C1LZ" });
 assert.equal(kindleExample!.url, "https://www.amazon.com/dp/B0HRL1C1LZ");
 assert.ok(!("isbn" in kindleExample!), "Kindle workExample has an ASIN, not an ISBN");
