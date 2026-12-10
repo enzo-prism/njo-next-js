@@ -35,6 +35,7 @@ import { IrreplaceableNewsCard, newsCardDateClass } from "@/components/irreplace
 import { communityPosts } from "@/data/community-posts";
 import { getUpcomingEventPrograms } from "@/data/events";
 import { getPastEventYears } from "@/data/past-events";
+import { BestSellerHeroBadge } from "@/components/best-seller-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
@@ -609,6 +610,7 @@ export default function MichaelNjoDDS({
                 <h2 className="font-serif text-xl font-semibold">
                   {bestsellerCommunityPost.title}
                 </h2>
+                <BestSellerHeroBadge />
                 {bestsellerCommunityPost.image ? (
                   <Image
                     src={bestsellerCommunityPost.image.src}
