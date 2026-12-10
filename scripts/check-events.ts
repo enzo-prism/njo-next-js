@@ -514,10 +514,19 @@ assert.equal(
 assert.equal(communityPosts.length, 25, "Community post inventory includes the six December 9 additions");
 const farranReviewPost = communityPosts.find((post) => post.slug === "dr-howard-farran-reviews-second-edition");
 assert.ok(farranReviewPost, "Dr. Howard Farran review thank-you post must exist");
-assert.equal(farranReviewPost?.image?.src, "/media/handbook-second-edition-cover.webp", "Farran post uses Dr. Njo's own cover art, not a third-party portrait");
-assert.ok(existsSync(path.join(process.cwd(), "public/media/handbook-second-edition-cover.webp")));
+assert.equal(farranReviewPost?.image?.src, "/media/howard-farran-dentaltown-review.webp", "Farran post uses the Dentaltown graphic Dr. Njo supplied on December 10");
+assert.deepEqual(farranReviewPost?.image && [farranReviewPost.image.width, farranReviewPost.image.height], [1080, 1350], "Farran graphic keeps its 1080x1350 portrait size");
+assert.ok(existsSync(path.join(process.cwd(), "public/media/howard-farran-dentaltown-review.webp")));
 assert.equal(/dentaltown\.com/i.test(JSON.stringify(farranReviewPost)), false, "Farran post must not link or embed Dentaltown");
 assert.ok(farranReviewPost?.body.join(" ").includes("Most dentists will sell a practice once."));
+assert.ok(farranReviewPost?.body.join(" ").includes("starting that conversation early gives you more time to decide what matters to you and your family."));
+for (const href of [
+  "https://www.facebook.com/permalink.php?story_fbid=pfbid02wcefh4hMPGNrAGZhgQwaj6WZFtevqdj2QewM8TUH7LrWXciB7gv8qL4tEzZJCkWal&id=61585387898445",
+  "https://www.instagram.com/p/DgxYtv0pbXc/",
+  "https://www.linkedin.com/feed/update/urn:li:activity:7536801625341022209/",
+]) {
+  assert.ok(farranReviewPost?.links?.some((link) => link.href === href), "Farran post links the December 10 social post: " + href);
+}
 assert.ok(
   profileNewsSource.includes("farranReviewCommunityPost") &&
     profileNewsSource.includes("dr-howard-farran-reviews-second-edition"),
