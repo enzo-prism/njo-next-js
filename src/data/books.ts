@@ -1,12 +1,13 @@
 import { SITE_URL } from "@/config/site";
 
 /**
- * Verified facts for Dr. Njo's handbook editions. Second Edition details were
- * read from the live Amazon Kindle listing on Nov 20, 2026. Keep this the
- * single source for page copy, Book JSON-LD and llms.txt so they cannot drift.
+ * Verified facts for Dr. Njo's handbook editions. Keep this the single
+ * source for page copy, Book JSON-LD and llms.txt so they cannot drift.
  *
- * Do not add a second-edition ISBN, publisher, print format availability or a
- * schema Offer until Dr. Njo confirms them: none appear on the listing.
+ * Second Edition formats were verified on Amazon Dec 10, 2026: Kindle
+ * (ASIN B0HRL1C1LZ, Nov 17, 273 pages) and paperback (ASIN 0998174432,
+ * ISBN-13 9780998174433, Nov 10, 279 pages, Celebrity Branding LLC).
+ * Do not add a schema Offer until a price end date is confirmed.
  */
 export const HANDBOOK_SUBTITLE =
   "A Blueprint for Buying and Selling Healthcare Practices in Different Economic Climates";
@@ -30,6 +31,17 @@ export const SECOND_EDITION = {
   datePublished: "2026-11-17",
   datePublishedDisplay: "November 17, 2026",
   pages: 273,
+  /**
+   * Paperback listing confirmed Dec 10, 2026. Distinct from the first-edition
+   * Wheatmark paperback (ISBN 1627878718).
+   */
+  paperbackUrl: "https://www.amazon.com/dp/0998174432",
+  paperbackAsin: "0998174432",
+  paperbackIsbn13: "9780998174433",
+  paperbackDatePublished: "2026-11-10",
+  paperbackDatePublishedDisplay: "November 10, 2026",
+  paperbackPages: 279,
+  paperbackPublisher: "Celebrity Branding LLC",
   editor: "Catrise Austin",
   forewordBy: "Dr. Glenn Vo",
   forewordByName: "Glenn Vo",
@@ -59,23 +71,49 @@ export function buildFirstEditionBookNode(authorId: string, extra: SchemaNode = 
 }
 
 export function buildSecondEditionBookNode(authorId: string, extra: SchemaNode = {}): SchemaNode {
+  const author = { "@id": authorId };
+  const kindleExample = {
+    "@type": "Book",
+    "@id": `${SECOND_EDITION.id}-kindle`,
+    bookEdition: "Second edition",
+    bookFormat: "https://schema.org/EBook",
+    datePublished: SECOND_EDITION.datePublished,
+    numberOfPages: SECOND_EDITION.pages,
+    inLanguage: "en",
+    url: SECOND_EDITION.kindleUrl,
+    identifier: { "@type": "PropertyValue", propertyID: "ASIN", value: SECOND_EDITION.asin },
+    author,
+  };
+  const paperbackExample = {
+    "@type": "Book",
+    "@id": `${SECOND_EDITION.id}-paperback`,
+    bookEdition: "Second edition",
+    bookFormat: "https://schema.org/Paperback",
+    datePublished: SECOND_EDITION.paperbackDatePublished,
+    numberOfPages: SECOND_EDITION.paperbackPages,
+    inLanguage: "en",
+    isbn: SECOND_EDITION.paperbackIsbn13,
+    url: SECOND_EDITION.paperbackUrl,
+    identifier: { "@type": "PropertyValue", propertyID: "ASIN", value: SECOND_EDITION.paperbackAsin },
+    publisher: { "@type": "Organization", name: SECOND_EDITION.paperbackPublisher },
+    author,
+  };
+
   return {
     "@type": "Book",
     "@id": SECOND_EDITION.id,
     name: SECOND_EDITION.name,
     alternativeHeadline: HANDBOOK_SUBTITLE,
     bookEdition: "Second edition",
-    bookFormat: "https://schema.org/EBook",
     datePublished: SECOND_EDITION.datePublished,
-    numberOfPages: SECOND_EDITION.pages,
     inLanguage: "en",
     url: `${SITE_URL}${SECOND_EDITION.path}`,
-    sameAs: [SECOND_EDITION.kindleUrl],
-    identifier: { "@type": "PropertyValue", propertyID: "ASIN", value: SECOND_EDITION.asin },
-    author: { "@id": authorId },
+    sameAs: [SECOND_EDITION.kindleUrl, SECOND_EDITION.paperbackUrl],
+    author,
     editor: { "@type": "Person", name: SECOND_EDITION.editor },
     contributor: { "@type": "Person", name: SECOND_EDITION.forewordByName, description: "Author of the foreword" },
     award: SECOND_EDITION.bestsellerAward,
+    workExample: [paperbackExample, kindleExample],
     ...extra,
   };
 }
