@@ -107,7 +107,9 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
 - `src/data/interview-video.ts`
   - Cloudinary playback and poster URLs for `/dr-michael-njo-interview`
 - `src/data/book-trailer.ts`
-  - Self-hosted 720p MP4, WebP poster, and English VTT captions for Dr. Njo's Second Edition intro on `/books` (`#book-trailer`)
+  - Self-hosted 720p MP4, `?v=2` WebP poster, and English VTT captions for Dr. Njo's Second Edition intro on `/books` (`#book-trailer`). The 31-second trailer stays retired.
+- `src/components/best-seller-badge.tsx`
+  - Cover ribbon on Second Edition announcement art; linked `#1 Best Seller in Dentistry` hero badge (Amazon Kindle URL) beside the `/books` title and on home/About handbook mentions
 - `src/data/podcast-episode.ts`
   - Official Apple Podcasts embed and listings for `/navigating-dental-insurance-podcast`
 - `src/data/resource-articles.ts`

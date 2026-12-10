@@ -27,6 +27,7 @@ import {
   type HeroSlide,
 } from "@/components/media/hero-slideshow";
 import { BookingButton } from "@/components/booking-button";
+import { BestSellerHeroBadge } from "@/components/best-seller-badge";
 import { BookLaunchFeature } from "@/components/book-launch-feature";
 import { DsoPricingCallout } from "@/components/dso-pricing-callout";
 import { Button } from "@/components/ui/button";
@@ -377,9 +378,12 @@ export default function Home({
               />
             </div>
             <div className="space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-                <BookOpen className="h-3.5 w-3.5" />
-                Published author
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                  <BookOpen className="h-3.5 w-3.5" />
+                  Published author
+                </div>
+                <BestSellerHeroBadge />
               </div>
               <h2 className="text-balance font-serif text-3xl font-semibold text-foreground">
                 {book.name}
