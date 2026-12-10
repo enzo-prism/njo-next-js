@@ -116,6 +116,7 @@ async function main() {
     assert.ok(booksHtml.includes("Paperback and Kindle"), "Books facts card must list Paperback and Kindle");
     assert.ok(booksHtml.includes("Paperback November 10, 2026"), "Books facts card must show the paperback publication date");
     assert.ok(booksHtml.includes("279 pages paperback"), "Books facts card must show the paperback page count");
+    assert.ok(booksHtml.includes("273 pages Kindle"), "Books facts card must show the Kindle page count");
     assert.ok(booksHtml.includes("https://www.amazon.com/dp/B0HRL1C1LZ"), "Books must keep the Kindle CTA");
     assert.ok(booksHtml.includes("https://www.amazon.com/dp/0998174432"), "Books must link the Second Edition paperback");
     assert.equal(videoObjectsInHtml(homeHtml), 0, "Home must not emit a VideoObject");
