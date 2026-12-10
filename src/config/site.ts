@@ -17,8 +17,10 @@ function readEnv(key: string, fallback: string) {
 }
 
 /** True only when NEXT_PUBLIC_SITE_ENV is the string "dev". Unset/"production"/anything else is live. */
-export function isPreviewSiteEnv(value = process.env.NEXT_PUBLIC_SITE_ENV): boolean {
-  return value?.trim() === "dev";
+export function isPreviewSiteEnv(value?: string): boolean {
+  // Explicit undefined must not fall through to process.env (JS default params would).
+  const resolved = arguments.length === 0 ? process.env.NEXT_PUBLIC_SITE_ENV : value;
+  return resolved?.trim() === "dev";
 }
 
 export const isPreviewSite = isPreviewSiteEnv();

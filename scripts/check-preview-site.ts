@@ -12,8 +12,8 @@ import { buildCanonicalUrl } from "@/seo/canonical";
 import { buildRouteMetadata } from "@/seo/metadata";
 import { buildRobotsRules } from "@/seo/robots-data";
 
-assert.equal(isPreviewSiteEnv(undefined), false);
 assert.equal(isPreviewSiteEnv(""), false);
+assert.equal(isPreviewSiteEnv(undefined), false);
 assert.equal(isPreviewSiteEnv("production"), false);
 assert.equal(isPreviewSiteEnv("Production"), false);
 assert.equal(isPreviewSiteEnv("staging"), false);
@@ -67,6 +67,18 @@ assert.match(nextConfigSource, /x-vercel-skip-toolbar/);
 const analyticsSource = readFileSync(path.join(rootDir, "src/components/analytics-consent.tsx"), "utf8");
 assert.match(analyticsSource, /if \(isPreviewSite\) return false;/);
 assert.match(analyticsSource, /!isPreviewSite && consent === "accepted"/);
+
+const bookingButtonSource = readFileSync(path.join(rootDir, "src/components/booking-button.tsx"), "utf8");
+assert.match(bookingButtonSource, /if \(isPreviewSite\)/);
+assert.match(bookingButtonSource, /data-njo-preview-booking="1"/);
+assert.match(bookingButtonSource, /type="button"/);
+const previewBookingReturn = bookingButtonSource.split("if (isPreviewSite)")[1]?.split("return (")[1]?.split(");")[0] ?? "";
+assert.match(previewBookingReturn, /type="button"/);
+assert.doesNotMatch(
+  previewBookingReturn,
+  /<a[\s\S]*href=\{href\}/,
+  "Preview BookingButton must not keep the live Calendly href.",
+);
 
 const bannerSource = readFileSync(path.join(rootDir, "src/components/preview-site-banner.tsx"), "utf8");
 assert.match(bannerSource, /data-njo-preview-banner="1"/);

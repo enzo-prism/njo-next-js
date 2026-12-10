@@ -19,16 +19,22 @@ function isBookingHref(href: string): boolean {
   }
 }
 
+function isPreviewBookingControl(target: EventTarget | null): boolean {
+  return target instanceof Element && Boolean(target.closest("[data-njo-preview-booking]"));
+}
+
 export function PreviewLeadGuard() {
   const [notice, setNotice] = useState(false);
 
   useEffect(() => {
-    const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    const blockBookingNavigation = (event: Event) => {
+      const target = event.target;
+      if (isPreviewBookingControl(target)) {
+        event.preventDefault();
+        setNotice(true);
         return;
       }
 
-      const target = event.target;
       if (!(target instanceof Element)) {
         return;
       }
@@ -43,8 +49,12 @@ export function PreviewLeadGuard() {
       setNotice(true);
     };
 
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("click", blockBookingNavigation, true);
+    document.addEventListener("auxclick", blockBookingNavigation, true);
+    return () => {
+      document.removeEventListener("click", blockBookingNavigation, true);
+      document.removeEventListener("auxclick", blockBookingNavigation, true);
+    };
   }, []);
 
   if (!notice) {

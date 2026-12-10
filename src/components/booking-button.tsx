@@ -1,6 +1,6 @@
 import { CalendarCheck } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
-import { BOOKING_URL } from "@/config/site";
+import { BOOKING_URL, isPreviewSite } from "@/config/site";
 
 type BookingButtonProps = {
   href?: string;
@@ -19,6 +19,21 @@ export function BookingButton({
   className,
   showIcon = true,
 }: BookingButtonProps) {
+  const labelNode = (
+    <>
+      {showIcon ? <CalendarCheck className="h-4 w-4" /> : null}
+      {label}
+    </>
+  );
+
+  if (isPreviewSite) {
+    return (
+      <Button type="button" variant={variant} size={size} className={className} data-njo-preview-booking="1">
+        {labelNode}
+      </Button>
+    );
+  }
+
   return (
     <Button asChild variant={variant} size={size} className={className}>
       <a
@@ -28,8 +43,7 @@ export function BookingButton({
         data-analytics-event="booking_click"
         data-analytics-label={label}
       >
-        {showIcon ? <CalendarCheck className="h-4 w-4" /> : null}
-        {label}
+        {labelNode}
       </a>
     </Button>
   );

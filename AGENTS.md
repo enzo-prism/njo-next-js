@@ -34,7 +34,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - noindex everywhere (`X-Robots-Tag`, meta robots `noindex,nofollow`, `robots.txt` `Disallow: /` and no sitemap line)
   - canonical, Open Graph, and `metadataBase` URLs stay `https://michaelnjodds.com`
   - GA4, Hotjar, Vercel Analytics, and the consent banner do not load
-  - forms and Calendly do not send real leads or email
+  - forms and Calendly do not send real leads or email; preview booking CTAs are buttons with no live scheduling href
   - a “Preview site, not live” pill links to the live site
 
 ## Runtime and Tooling
