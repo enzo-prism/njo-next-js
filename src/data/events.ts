@@ -33,6 +33,12 @@ export type EventProgram = {
   slug: string;
   category: "seminar" | "workshop" | "conference" | "dinner" | "webinar";
   onlineHost?: { name: string; url: string };
+  conferenceHost?: { name: string; url?: string };
+  venueAddress?: { addressLocality: string; addressRegion: string; addressCountry: string };
+  relatedLinks?: { label: string; href: string }[];
+  archiveLabel?: "Completed";
+  registrationLabel?: string;
+  confirmedPanelist?: boolean;
   registrationStatus: "Registration Open" | "Details to follow";
   scheduleLabel?: string;
   title: string;
@@ -78,11 +84,12 @@ function getProgramOccurrences(program: EventProgram): EventOccurrence[] {
 
 export function isEventOccurrenceUpcoming(occurrence: EventOccurrence, referenceDate: Date): boolean {
   // A date-only event has no confirmed time; retain the whole Pacific calendar day.
-  if (!occurrence.endDateTime && /^\d{4}-\d{2}-\d{2}$/.test(occurrence.startDateTime)) {
+  const lastDate = occurrence.endDateTime ?? occurrence.startDateTime;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(lastDate)) {
     const pacificDay = new Intl.DateTimeFormat("en-CA", {
       timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
     }).format(referenceDate);
-    return occurrence.startDateTime >= pacificDay;
+    return lastDate >= pacificDay;
   }
   const eventEnd = occurrence.endDateTime || occurrence.startDateTime;
   return parseDateTime(eventEnd) >= referenceDate.getTime();
@@ -381,6 +388,13 @@ export const eventPrograms: EventProgram[] = [
   },
   {
     slug: "insurance-untangled-2027-playbook",
+    archiveLabel: "Completed",
+    relatedLinks: [
+      {
+        label: "Read the December 9 webinar reminder",
+        href: "/blog/insurance-playbook-webinar-reminder",
+      },
+    ],
     category: "webinar",
     onlineHost: { name: "Insurance Untangled", url: "https://www.insuranceuntangled.com/events/" },
     title: "The 2027 Insurance Playbook",
@@ -390,6 +404,77 @@ export const eventPrograms: EventProgram[] = [
     endDateTime: "2026-12-09T11:00:00-08:00",
     timeLabel: "9:00–11:00 AM Pacific / Noon–2:00 PM Eastern",
     locationLabel: "Online",
-    description: "Dr. Michael Njo joins Laura Johnston, Sharyn Weiss, Tessina Bullock, and Courtney Staiger for an Insurance Untangled panel on PPO fees, claims, and network changes. The panel covers how to explain a change to patients and what to track in the first 90 days. Two CE credits. Contact Dr. Njo for registration details.",
+    description: "Dr. Michael Njo joins Laura Johnston, Sharyn Weiss, Tessina Bullock, and Courtney Staiger for an Insurance Untangled panel on PPO fees, claims, and network changes. The panel covers how to explain a change to patients and what to track in the first 90 days. The December 9 program offered two CE credits.",
+  },
+  {
+    slug: "dental-entrepreneur-fest-2027",
+    category: "conference",
+    title: "Dental Entrepreneur Fest 2027",
+    conferenceHost: {
+      name: "Dental Entrepreneur Fest",
+      url: "https://dentalentrepreneurfest.com/",
+    },
+    confirmedPanelist: true,
+    registrationStatus: "Registration Open",
+    registrationUrl: "https://dentalentrepreneurfest.com/",
+    registrationLabel: "View the festival program and registration",
+    nextDateLabel: "January 16, 2027",
+    nextDateTime: "2027-01-16T08:00:00-05:00",
+    endDateTime: "2027-01-16T17:00:00-05:00",
+    timeLabel: "Saturday program, 8 AM–5 PM Eastern",
+    locationLabel: "Orlando, FL",
+    description: "Dr. Michael Njo is a panelist on Saturday, January 16, at Dental Entrepreneur Fest in Orlando. The weekend program continues on Sunday, January 17.",
+    archiveLabel: "Completed",
+    relatedLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7535713930191548416/",
+      },
+      {
+        label: "Facebook",
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0mmhUgZeG6rufZwjpoyBASWqkM7s7e3MmhFosTg4BPKLHyrxNnPg6gZxmmDmKcDSAl&id=61585387898445",
+      },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/p/Dgpp-x_uucT/",
+      },
+    ],
+  },
+  {
+    slug: "gargle-growth-summit-2027",
+    category: "conference",
+    title: "GARGLE: The Growth Summit",
+    conferenceHost: {
+      name: "Gargle",
+    },
+    venueAddress: {
+      addressLocality: "Cancún",
+      addressRegion: "Quintana Roo",
+      addressCountry: "MX",
+    },
+    registrationStatus: "Details to follow",
+    registrationUrl: "https://practicetransitionsinstitute.com/events",
+    registrationLabel: "View summit and interest list details at PTI",
+    nextDateLabel: "September 23–25, 2027",
+    nextDateTime: "2027-09-23",
+    endDateTime: "2027-09-25",
+    timeLabel: "Three-day summit",
+    locationLabel: "Cancún, Mexico",
+    description: "A gathering for dental practice owners on leadership, practice growth and life beyond the chair. PTI has details for dentists interested in attending.",
+    archiveLabel: "Completed",
+    relatedLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7534010142313455616/",
+      },
+      {
+        label: "Facebook",
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02eCLxkmog16YWikZCJsMG95TNAAgCJuukN8DQVoyCsHTdGU2RBrFU3YySJHppHE6ml&id=61585387898445",
+      },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/p/Dgdjc9ghnZ5/",
+      },
+    ],
   },
 ];

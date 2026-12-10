@@ -94,13 +94,13 @@ for (const occurrence of seminar.upcomingDates ?? []) {
 }
 
 const beforeSeason = getUpcomingEventPrograms(new Date("2026-01-01T00:00:00-08:00"));
-assert.equal(beforeSeason.length, 6, "All published programs should be upcoming at the start of the year");
+assert.equal(beforeSeason.length, 8, "All published programs should be upcoming at the start of the year");
 assert.equal(beforeSeason[0].upcomingDates.length, 6, "All seminar dates should initially be upcoming");
 assert.equal(beforeSeason[2].slug, "beyond-the-chair-anaheim");
 assert.equal(beforeSeason[2].upcomingDates.length, 1);
 
 const augustView = getUpcomingEventPrograms(new Date("2026-08-17T12:00:00-07:00"));
-assert.equal(augustView.length, 5, "Completed programs must not render as upcoming");
+assert.equal(augustView.length, 7, "Completed programs must not render as upcoming");
 assert.equal(augustView[0].slug, "mastering-your-dental-transition");
 assert.equal(augustView[0].nextDateLabel, "October 2, 2026");
 assert.equal(
@@ -116,12 +116,12 @@ assert.equal(augustView[1].nextDateLabel, "September 25, 2026");
 assert.equal(augustView[1].locationLabel, "The Phillips Group, 2300 E. Katella Ave, Suite 405, Anaheim, CA");
 
 const afterSeason = getUpcomingEventPrograms(new Date("2026-10-03T00:00:00-07:00"));
-assert.equal(afterSeason.length, 4, "The 2027 Anaheim seminar should remain available after the 2026 dates");
+assert.equal(afterSeason.length, 6, "The 2027 Anaheim seminar should remain available after the 2026 dates");
 assert.equal(afterSeason[0].nextDateLabel, "March 12, 2027");
 assert.equal(afterSeason[0].upcomingDates.length, 3);
 
 const afterAnaheim = getUpcomingEventPrograms(new Date("2027-03-13T00:00:00-08:00"));
-assert.equal(afterAnaheim.length, 3, "2027 San Francisco and Sacramento seminar dates remain after Anaheim");
+assert.equal(afterAnaheim.length, 4, "2027 San Francisco and Sacramento seminar dates remain after Anaheim");
 assert.equal(afterAnaheim[0].nextDateLabel, "July 30, 2027");
 assert.equal(
   afterAnaheim[0].nextOccurrence.location,
@@ -130,7 +130,7 @@ assert.equal(
 assert.equal(afterAnaheim[0].upcomingDates.length, 2);
 
 const afterSanFrancisco = getUpcomingEventPrograms(new Date("2027-07-31T00:00:00-07:00"));
-assert.equal(afterSanFrancisco.length, 3, "Sacramento October 15, 2027 should remain after San Francisco");
+assert.equal(afterSanFrancisco.length, 4, "Sacramento October 15, 2027 should remain after San Francisco");
 assert.equal(afterSanFrancisco[0].nextDateLabel, "October 15, 2027");
 assert.equal(
   afterSanFrancisco[0].nextOccurrence.location,
@@ -511,7 +511,7 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 19, "Community post inventory includes the Next Level CEO TV news and the Farran review thank-you");
+assert.equal(communityPosts.length, 25, "Community post inventory includes the six December 9 additions");
 const farranReviewPost = communityPosts.find((post) => post.slug === "dr-howard-farran-reviews-second-edition");
 assert.ok(farranReviewPost, "Dr. Howard Farran review thank-you post must exist");
 assert.equal(farranReviewPost?.image?.src, "/media/handbook-second-edition-cover.webp", "Farran post uses Dr. Njo's own cover art, not a third-party portrait");

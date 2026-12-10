@@ -1,3 +1,4 @@
+import { EventRelatedLinks } from "@/components/events/event-related-links";
 import {
   ArrowRight,
   BookOpen,
@@ -535,6 +536,7 @@ export default function Home({
                     </a>
                   </p>
                 ) : null}
+                <EventRelatedLinks links={program.relatedLinks} />
                 <a
                   href={program.registrationUrl || CONTACT_PATH}
                   target={program.registrationUrl ? "_blank" : undefined}
@@ -544,7 +546,7 @@ export default function Home({
                   className="mt-auto inline-flex w-fit items-center gap-1.5 pt-1 text-sm font-medium text-brand hover:text-brand/70"
                 >
                   {program.registrationUrl
-                    ? "View current details at PTI"
+                    ? (program.registrationLabel ?? "View current details at PTI")
                     : "Contact Dr. Njo"}
                   <ArrowRight className="h-4 w-4" />
                 </a>

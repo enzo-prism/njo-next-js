@@ -7,6 +7,7 @@ export type CommunityPostImage = {
 };
 
 export type CommunityPost = {
+  showNewsSummary?: boolean;
   slug: string;
   title: string;
   description: string;
@@ -57,6 +58,173 @@ const nextLevelCeoPressReleaseLink = {
 };
 
 export const communityPosts: CommunityPost[] = [
+  {
+    slug: "insurance-playbook-webinar-reminder",
+    showNewsSummary: true,
+    title: "The 2027 Insurance Playbook webinar reminder",
+    description: "Dr. Njo shared this reminder on December 9, 2026, before the Insurance Untangled panel. The live session has ended.",
+    publishedAt: "2026-12-09",
+    body: [
+      "Dr. Njo’s December 9 social post, shared before the webinar:",
+      "“Today’s the day! I’m on the panel for Insurance Untangled’s live webinar, The 2027 Insurance Playbook, this morning from 9 to 11 AM Pacific (12 to 2 PM Eastern), with 2 CE credits. I’ll be joining Laura Johnston, Sharyn Weiss, Tessina Bullock, and Courtney Staiger. I hope you’ll join us.”",
+    ],
+    image: {
+      src: "/media/insurance-playbook-banner.png",
+      width: 640,
+      height: 200,
+      alt: "The 2027 Insurance Playbook panel with Dr. Njo, Laura Johnston, Sharyn Weiss, Tessina Bullock and Courtney Staiger",
+      caption: "",
+    },
+    links: [
+      {
+        href: "https://www.facebook.com/photo/?fbid=122159429019179596&set=a.122119981017179596",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/Dguz5DoM3qf/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7536439596448894976/",
+        label: "LinkedIn",
+      },
+      {
+        href: "/media/insurance-playbook-square-instagram.png",
+        label: "View the square Instagram graphic",
+      },
+    ],
+  },
+  {
+    slug: "handbook-70-percent-of-collections",
+    showNewsSummary: true,
+    title: "Why the handbook challenges the 70% of collections rule",
+    description: "Dr. Michael Njo’s second edition uses two practices with the same collections to show why a buyer also needs to understand profit and risk.",
+    publishedAt: "2026-12-09",
+    body: [
+      "On December 8, Dr. Michael Njo shared the November 23 press release for the second edition of his Dental Practice Transitions Handbook. It asks a buyer to compare two practices that each collect $1.5 million a year. A fixed percentage would give both the same price. The handbook shows why their earnings, hygiene programs, team stability and facilities can lead to different valuations.",
+    ],
+    image: {
+      src: "/media/handbook-second-edition-cover.webp",
+      width: 1120,
+      height: 1400,
+      alt: "Dental Practice Transitions Handbook, Second Edition, by Dr. Michael Njo",
+      caption: "",
+    },
+    links: [
+      {
+        href: "https://www.einpresswire.com/article/958386706/dr-michael-njo-s-new-handbook-challenges-the-70-of-collections-rule-for-dental-practice-sales",
+        label: "Read the November 23 press release",
+      },
+      {
+        href: "https://www.linkedin.com/posts/michael-njo-dds_excited-to-share-our-new-press-release-share-7536078086145069056-EjiE/",
+        label: "LinkedIn",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid021AHvgCqqRHfPwdusZPEUKrQZAoF4ZSSgmknwUuLCJpFbJykYPvpqXxNoSLvTJAkQl&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/DgsPfn2RSTq/",
+        label: "Instagram",
+      },
+    ],
+  },
+  {
+    slug: "finverified-advisory-board",
+    showNewsSummary: true,
+    title: "Dr. Michael Njo joins the FinVerified Advisory Board",
+    description: "Dr. Njo announced his advisory board role with FinVerified, a company focused on how practices handle patient payments.",
+    publishedAt: "2026-12-09",
+    body: [
+      "Dr. Michael Njo announced his membership on November 18. In his work with dental practice owners, he sees the importance of being able to trace a payment. FinVerified’s work includes documenting patient identity, consent and payment records.",
+    ],
+    links: [
+      {
+        href: "https://www.finverified.ai/",
+        label: "About FinVerified",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7528890265508679680/",
+        label: "LinkedIn",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02TzRfxK9CEopZ5U1zixcF2JzdKGBrwZiXxQP2jVeaAALmjQkNcc4BL7pBbnEEZA79l&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/Df5LOWGvhio/",
+        label: "Instagram",
+      },
+    ],
+  },
+  {
+    slug: "dugoni-school-lunch-and-learn",
+    showNewsSummary: true,
+    title: "During and Beyond Dental School at Dugoni",
+    description: "At a Dugoni Business Club Lunch & Learn, dental students explored their first contracts, career options and paths to ownership.",
+    publishedAt: "2026-12-09",
+    body: [
+      "In “During and Beyond Dental School,” Dr. Njo spoke with students at the Arthur A. Dugoni School of Dentistry about reading an associate agreement and asking questions before taking a first job. The Dugoni Business Club hosted the October 8 Lunch & Learn.",
+    ],
+    links: [
+      {
+        href: "https://practicetransitionsinstitute.com/blog/empowering-next-generation-dugoni-lunch-learn",
+        label: "Read the PTI Lunch & Learn recap",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid026fjNWYARDmCbWMUYP6BYDffsKZs1wYGu6oFQQ6tws4kpkp1Huw3yc3qCisCHHCnnl&id=61585387898445",
+        label: "Facebook",
+      },
+    ],
+  },
+  {
+    slug: "smcds-associate-workshop",
+    showNewsSummary: true,
+    title: "An associate workshop at the SMCDS compliance symposium",
+    description: "At the Peninsula Dental Compliance Symposium, Dr. Njo worked with associate dentists on evaluating early job opportunities.",
+    publishedAt: "2026-12-09",
+    body: [
+      "Dr. Njo’s workshop at the SMCDS Peninsula Dental Compliance Symposium connected the search for an associate position with longer-term ownership plans. Participants considered how the choices they make in a first job can shape the practice they might eventually buy.",
+    ],
+    links: [
+      {
+        href: "https://practicetransitionsinstitute.com/blog/smcds-peninsula-dental-compliance-symposium-associate-workshop",
+        label: "Read the PTI workshop recap",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid037CkCKdy9c9NeAR8ZX4QxQUGkQZLRaVt1JYFFLZxviwvFn2M9DRgwfYoajA5Jzz63l&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/DYM_uWEm_4T/",
+        label: "Instagram",
+      },
+    ],
+  },
+  {
+    slug: "teaching-dental-practice-transitions",
+    showNewsSummary: true,
+    title: "Teaching practice transitions at Dugoni, in Utah and at The Phillips Group",
+    description: "Dr. Njo shares three moments from his teaching and speaking work with dental students and colleagues.",
+    publishedAt: "2026-12-09",
+    body: [
+      "At the Arthur A. Dugoni School of Dentistry, Dr. Njo led a workshop on practice transitions. He also joined the Panel of Experts at the Utah Leadership Conference and shared a presentation at The Phillips Group.",
+    ],
+    links: [
+      {
+        href: "https://www.instagram.com/p/DXC1AMWEjdU/",
+        label: "Dugoni transitions workshop on Instagram",
+      },
+      {
+        href: "https://www.instagram.com/p/DXC1MqLkjav/",
+        label: "Utah Leadership Conference panel on Instagram",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0umjQnTsYuPuzKnqRjH8jP8o4mEE2BeVazsxDT6FRZHJ4KTEgyLbmqQTbpyZjWyz5l&id=61585387898445",
+        label: "The Phillips Group presentation on Facebook",
+      },
+    ],
+  },
   {
     slug: "dr-howard-farran-reviews-second-edition",
     title: "Dr. Howard Farran Reviews the Second Edition of My Handbook",

@@ -377,6 +377,7 @@ export default function BooksPage() {
           </ul>
           <h3 className="pt-4 text-xl font-semibold">Book coverage and features</h3>
           <ul className="list-disc space-y-2 pl-5">
+            <li><Link href="/blog/handbook-70-percent-of-collections" className="underline underline-offset-4">Why Dr. Njo challenges the 70% of collections rule</Link> — coverage of the second edition and the November 23 press release.</li>
             <li><Link href="/blog/dr-howard-farran-reviews-second-edition" className="underline underline-offset-4">Dr. Njo’s response to Howard Farran’s Dentaltown review</Link>
               <p className="mt-1">In his November 23 review, Farran asks what a buyer actually acquires when the selling dentist leaves. He considers how much patient loyalty stays with the team, which portions of a DSO offer depend on future performance, and who controls decisions after an associate buys in.</p></li>
             <li><Link href="/blog/dental-lifestyles-magazine-beyond-brokerage" className="underline underline-offset-4">Beyond Brokerage</Link> — Dr. Glenn Vo’s profile of Dr. Njo in <i>Dental Lifestyles</i>.</li>

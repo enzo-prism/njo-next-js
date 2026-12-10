@@ -1,6 +1,12 @@
 export type ProfileTab = "overview" | "news";
 
 const newsSectionIds = new Set([
+  "insurance-playbook-webinar-reminder",
+  "handbook-70-percent-of-collections",
+  "finverified-advisory-board",
+  "dugoni-school-lunch-and-learn",
+  "smcds-associate-workshop",
+  "teaching-dental-practice-transitions",
   "dr-howard-farran-reviews-second-edition",
   "dr-michael-njo-featured-on-next-level-ceo-tv",
   "dental-practice-transitions-handbook-second-edition-bestseller",

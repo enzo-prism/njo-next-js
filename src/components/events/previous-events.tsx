@@ -1,3 +1,4 @@
+import { EventRelatedLinks } from "@/components/events/event-related-links";
 import { CalendarDays, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { PreviousEventProgram } from "@/data/events";
@@ -16,6 +17,7 @@ export function PreviousEventsList({ programs }: { programs: PreviousEventProgra
           className="flex min-w-[280px] flex-1 flex-col gap-3 rounded-2xl border border-border/70 bg-card p-6 shadow-sm"
         >
           <h3 className="font-serif text-lg font-semibold text-foreground">{program.title}</h3>
+          <EventRelatedLinks links={program.relatedLinks} />
           <ul className="space-y-3">
             {program.completedOccurrences.map((occurrence) => (
               <li
@@ -30,7 +32,7 @@ export function PreviousEventsList({ programs }: { programs: PreviousEventProgra
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{occurrence.location}</span>
                 </span>
-                <Badge variant="secondary">Sold Out</Badge>
+                <Badge variant="secondary">{program.archiveLabel ?? "Sold Out"}</Badge>
               </li>
             ))}
           </ul>

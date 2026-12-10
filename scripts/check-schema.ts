@@ -131,6 +131,8 @@ for (const key of ["isbn", "publisher", "datePublished", "image", "aggregateRati
 }
 
 const expectedEventCities: Record<string, [string, string]> = {
+  "Orlando, FL": ["Orlando", "FL"],
+  "Cancún, Mexico": ["Cancún", "Quintana Roo"],
   "Sacramento, CA": ["Sacramento", "CA"],
   "Orange County, CA": ["Orange County", "CA"],
   "San Francisco, CA": ["San Francisco", "CA"],
@@ -145,7 +147,7 @@ const expectedEventCities: Record<string, [string, string]> = {
 };
 // Start before the season so completed workshops/retreats are also covered.
 const allEventNodes = buildUpcomingEventNodes(new Date("2026-01-01T00:00:00-08:00"));
-assert.equal(allEventNodes.length, 14);
+assert.equal(allEventNodes.length, 16);
 for (const node of [...allEventNodes, ...buildUpcomingEventNodes()]) {
   const place = node.location as Record<string, unknown>;
   if (node.name === "The 2027 Insurance Playbook") {
@@ -162,9 +164,9 @@ for (const node of [...allEventNodes, ...buildUpcomingEventNodes()]) {
     "@type": "PostalAddress",
     addressLocality: expectedCity[0],
     addressRegion: expectedCity[1],
-    addressCountry: "US",
+    addressCountry: place.name === "Cancún, Mexico" ? "MX" : "US",
   }, `${place.name} must have only a city/state/country PostalAddress, without streetAddress`);
-  assert.equal(node["@type"], node.name === "Leadership Retreat" || node.name === "Panel of Experts Dinner"
+  assert.equal(node["@type"], ["Leadership Retreat", "Panel of Experts Dinner", "Dental Entrepreneur Fest 2027", "GARGLE: The Growth Summit"].includes(node.name as string)
     ? "Event" : "EducationEvent");
 }
 for (const invalidLocation of ["Sacramento", "Sacramento, California", "1201 K St, CA", "Suite 405, CA"]) {
@@ -174,7 +176,7 @@ for (const invalidLocation of ["Sacramento", "Sacramento, California", "1201 K S
 const augustEventNodes = buildUpcomingEventNodes(new Date("2026-08-17T12:00:00-07:00"));
 assert.equal(
   augustEventNodes.length,
-  11,
+  13,
   "The December webinar, October 2026, March 2027, July 2027, October 2027, September 25 Anaheim, the four 2027 Panel of Experts dinners, and the October 14 dinner occurrences should be upcoming in August",
 );
 assert.equal(augustEventNodes[0].startDate, "2026-10-02T08:00:00-07:00");
