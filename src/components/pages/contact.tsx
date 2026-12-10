@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { BookingButton } from "@/components/booking-button";
 import { DsoPricingCallout } from "@/components/dso-pricing-callout";
+import { PreviewFormNotice } from "@/components/preview-form-notice";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
@@ -21,6 +22,7 @@ import { FORMSPREE_ENDPOINTS } from "@/config/form-backends";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "@/config/site";
 import { appendFormspreeOpsMetadata } from "@/lib/formspree-ops";
 import { CONTACT_FORM_LEAD_PARAMS, markContactSubmissionSuccess, recordFormLead } from "@/lib/ga4";
+import { canSendOutboundLeads, postFormspreeEndpoint } from "@/lib/preview-leads";
 import {
   isLeadFormRateLimited,
   LEAD_FORM_LIMITS,
@@ -90,24 +92,18 @@ export default function Contact() {
     payload.append("privacy_acknowledged", values.privacyAcknowledged ? "yes" : "no");
     payload.append("_gotcha", values.companyWebsite);
     appendFormspreeOpsMetadata(payload, "contact", startedAtRef.current);
-    trackAnalyticsEvent("form_submit", { form: "contact", path: window.location.pathname });
 
     try {
-      const res = await fetch(FORMSPREE_ENDPOINTS.contact, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-        },
-        body: payload,
-      });
-
-      if (!res.ok) {
-        throw new Error(`Failed with status ${res.status}`);
+      if (canSendOutboundLeads()) {
+        trackAnalyticsEvent("form_submit", { form: "contact", path: window.location.pathname });
       }
-      markLeadFormSubmitted("contact");
-      trackAnalyticsEvent("form_success", { form: "contact", path: window.location.pathname });
-      markContactSubmissionSuccess();
-      recordFormLead(CONTACT_FORM_LEAD_PARAMS);
+      const result = await postFormspreeEndpoint(FORMSPREE_ENDPOINTS.contact, payload);
+      if (result === "sent") {
+        markLeadFormSubmitted("contact");
+        trackAnalyticsEvent("form_success", { form: "contact", path: window.location.pathname });
+        markContactSubmissionSuccess();
+        recordFormLead(CONTACT_FORM_LEAD_PARAMS);
+      }
       router.push("/contact/success");
     } catch (err) {
       console.error(err);
@@ -384,6 +380,8 @@ export default function Contact() {
                       {submitError}
                     </p>
                   )}
+
+                  <PreviewFormNotice />
 
                   <Button type="submit" size="lg" disabled={form.formState.isSubmitting} className="w-full sm:w-auto">
                     {form.formState.isSubmitting ? "Sending…" : "Send message to Dr. Njo"}

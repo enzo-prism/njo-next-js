@@ -94,6 +94,10 @@ Both Formspree endpoints respond with valid preflight behavior for browser-origi
 
 There are no internal API handlers for these forms in this project. The site submits directly from the browser to Formspree.
 
+## Preview site (`NEXT_PUBLIC_SITE_ENV=dev`)
+
+On https://dev.michaelnjodds.com the same forms validate and show their success states, but they do not POST to Formspree. Shared helper: `src/lib/preview-leads.ts` (`canSendOutboundLeads`, `postFormspreeEndpoint`, `assertOutboundLeadsAllowed`). The success UI includes “Preview site: this form isn't sent.” Booking clicks are intercepted so Calendly does not create a live event. Caption `GET/PATCH` is not a lead path and is unchanged.
+
 ## Live Backend Verification (2026-03-04)
 
 Formspree endpoint health was verified from CLI without sending production inbox spam:

@@ -1,7 +1,17 @@
 import type { MetadataRoute } from "next";
+import { isPreviewSite } from "@/config/site";
 import { buildCanonicalUrl } from "@/seo/canonical";
 
-export function buildRobotsRules(): MetadataRoute.Robots {
+export function buildRobotsRules(previewSite = isPreviewSite): MetadataRoute.Robots {
+  if (previewSite) {
+    return {
+      rules: {
+        userAgent: "*",
+        disallow: "/",
+      },
+    };
+  }
+
   return {
     rules: {
       userAgent: "*",

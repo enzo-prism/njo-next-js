@@ -3,6 +3,7 @@ import {
   APPLE_PODCASTS_EMBED_ORIGIN,
   CALENDLY_ASSETS_ORIGIN,
   CALENDLY_MESSAGE_ORIGINS,
+  isPreviewSite,
 } from "./src/config/site";
 
 const calendlyAppOrigins = CALENDLY_MESSAGE_ORIGINS.join(" ");
@@ -93,6 +94,14 @@ const nextConfig: NextConfig = {
             key: "Cross-Origin-Opener-Policy",
             value: "same-origin-allow-popups",
           },
+          ...(isPreviewSite
+            ? [
+                {
+                  key: "X-Robots-Tag",
+                  value: "noindex, nofollow",
+                },
+              ]
+            : []),
         ],
       },
     ];

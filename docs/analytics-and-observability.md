@@ -38,6 +38,8 @@ Current responsibilities:
 - Mount Vercel Analytics and load Hotjar only after **Allow analytics**
 - Keep all providers disabled outside the canonical production hostname, except GA on
   `*.vercel.app` previews opened with `?analytics_test=1` (sent with `debug_mode`, visible in GA DebugView)
+- On the public preview site (`NEXT_PUBLIC_SITE_ENV=dev`, https://dev.michaelnjodds.com) do not mount
+  the consent manager at all: no GA, Hotjar, Vercel Analytics, consent banner, or `analytics_test`
 - Forward approved conversion events to Vercel Analytics and Google Analytics
 
 This is intentional. Future changes should keep analytics mounted once at the root layout instead of duplicating instrumentation across routes.

@@ -20,6 +20,10 @@ vercel project inspect njo-next-js
   - `NEXT_PUBLIC_GA_ID`
   - `NEXT_PUBLIC_HOTJAR_ID`
   - `NEXT_PUBLIC_HOTJAR_SV`
+- Leave `NEXT_PUBLIC_SITE_ENV` unset on this production project. The client preview at
+  `https://dev.michaelnjodds.com` is a separate Vercel project that deploys the `dev` branch
+  with `NEXT_PUBLIC_SITE_ENV=dev` (and `VERCEL_PREVIEW_FEEDBACK_ENABLED=0`). See the
+  README “Dev / client preview workflow” section.
 - Vercel Analytics is code-based in this repo and does not require a dedicated repo env var.
 
 Check envs:

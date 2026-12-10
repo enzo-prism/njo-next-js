@@ -1,4 +1,4 @@
-import { CALENDLY_MESSAGE_ORIGINS, PRODUCTION_HOSTNAME } from "@/config/site";
+import { CALENDLY_MESSAGE_ORIGINS, isPreviewSite, PRODUCTION_HOSTNAME } from "@/config/site";
 import { getAnalyticsConsent, isGoogleAnalyticsAllowed, trackAnalyticsEvent } from "@/lib/analytics-events";
 
 export const generateLeadMethods = {
@@ -93,6 +93,7 @@ export function isCalendlyEventScheduledMessage(data: unknown): boolean {
 
 function canTrackGenerateLead(): boolean {
   return (
+    !isPreviewSite &&
     typeof window !== "undefined" &&
     window.location.hostname.toLowerCase() === PRODUCTION_HOSTNAME &&
     isGoogleAnalyticsAllowed(getAnalyticsConsent())

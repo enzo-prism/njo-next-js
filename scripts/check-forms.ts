@@ -36,10 +36,21 @@ const calendlyTrackerSource = readFileSync(
   "utf8",
 );
 
+const previewLeadsSource = readFileSync(path.join(rootDir, "src/lib/preview-leads.ts"), "utf8");
+assert.match(
+  previewLeadsSource,
+  /export function canSendOutboundLeads/,
+  "Preview-site form helper must export canSendOutboundLeads.",
+);
+assert.match(
+  previewLeadsSource,
+  /export function assertOutboundLeadsAllowed/,
+  "Preview-site form helper must export a server-side send guard.",
+);
 assert.match(
   contactSource,
-  /fetch\(\s*FORMSPREE_ENDPOINTS\.contact\s*,/,
-  "Contact form must fetch the centralized contact Formspree endpoint.",
+  /postFormspreeEndpoint\(\s*FORMSPREE_ENDPOINTS\.contact/,
+  "Contact form must post through the centralized contact Formspree helper.",
 );
 assert.match(
   contactSource,
@@ -48,9 +59,16 @@ assert.match(
 );
 assert.match(
   phillipsEventSource,
-  /fetch\(\s*FORMSPREE_ENDPOINTS\.phillipsEvent\s*,/,
-  "Phillips event form must fetch the centralized event Formspree endpoint.",
+  /postFormspreeEndpoint\(\s*FORMSPREE_ENDPOINTS\.phillipsEvent/,
+  "Phillips event form must post through the centralized event Formspree helper.",
 );
+for (const [label, source] of [
+  ["contact", contactSource],
+  ["Phillips event", phillipsEventSource],
+] as const) {
+  assert.ok(source.includes("canSendOutboundLeads()"), `${label} form must skip outbound sends on the preview site.`);
+  assert.ok(source.includes("PreviewFormNotice"), `${label} form must show the preview-site notice.`);
+}
 assert.ok(
   !existsSync(path.join(rootDir, "src/app/api/contact")) &&
     !existsSync(path.join(rootDir, "src/app/api/forms")),

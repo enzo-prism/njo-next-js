@@ -3,8 +3,10 @@ import { Manrope, Merriweather } from "next/font/google";
 import { CalendlyLeadTracker } from "@/components/analytics/calendly-lead-tracker";
 import { AnalyticsConsentManager } from "@/components/analytics-consent";
 import SiteShell from "@/components/layout/site-shell";
+import { PreviewLeadGuard } from "@/components/preview-lead-guard";
+import { PreviewSiteBanner } from "@/components/preview-site-banner";
 import { SeasonScript } from "@/components/seasonal/seasonal-chrome";
-import { SITE_URL } from "@/config/site";
+import { isPreviewSite, SITE_URL } from "@/config/site";
 import { buildRouteMetadata } from "@/seo/metadata";
 import "./globals.css";
 
@@ -30,10 +32,15 @@ export const metadata: Metadata = {
     google: "V89YYJptRudT5VuKm1BmYGc3mYrcO5VfBbrYNlaRd6E",
   },
   manifest: "/manifest.webmanifest",
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: isPreviewSite
+    ? {
+        index: false,
+        follow: false,
+      }
+    : {
+        index: true,
+        follow: true,
+      },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -48,15 +55,22 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-njo-analytics={isPreviewSite ? "off" : undefined} suppressHydrationWarning>
       <head>
         {/* Sets <html data-njo-season> before first paint; see src/lib/seasonal.ts. */}
         <SeasonScript />
       </head>
       <body className={`${manrope.variable} ${merriweather.variable}`}>
         <SiteShell>{children}</SiteShell>
-        <CalendlyLeadTracker />
-        <AnalyticsConsentManager />
+        <PreviewSiteBanner />
+        {isPreviewSite ? (
+          <PreviewLeadGuard />
+        ) : (
+          <>
+            <CalendlyLeadTracker />
+            <AnalyticsConsentManager />
+          </>
+        )}
       </body>
     </html>
   );

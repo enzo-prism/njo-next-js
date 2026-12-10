@@ -6,6 +6,7 @@ import { BookingButton } from "@/components/booking-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "@/config/site";
 import { Container } from "@/components/layout/container";
+import { PreviewFormNotice } from "@/components/preview-form-notice";
 
 export default function ContactSuccess() {
   return (
@@ -22,6 +23,7 @@ export default function ContactSuccess() {
               Your message is on its way. Dr. Michael Njo (Michael Njo, DDS) reviews every inquiry personally and will respond
               within two business days.
             </CardDescription>
+            <PreviewFormNotice className="text-center" />
           </CardHeader>
           <CardContent className="space-y-4 text-sm text-muted-foreground">
             <p className="text-center text-foreground">

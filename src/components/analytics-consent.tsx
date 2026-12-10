@@ -4,7 +4,7 @@ import { Analytics, track } from "@vercel/analytics/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { PRODUCTION_HOSTNAME, siteRuntime } from "@/config/site";
+import { isPreviewSite, PRODUCTION_HOSTNAME, siteRuntime } from "@/config/site";
 import {
   ANALYTICS_CONSENT_CHANGE_EVENT,
   ANALYTICS_TRACK_EVENT,
@@ -58,6 +58,7 @@ function isAnalyticsTestBrowser() {
 }
 
 function canRunGoogleAnalytics() {
+  if (isPreviewSite) return false;
   return isProductionBrowser() || isAnalyticsTestBrowser();
 }
 
@@ -158,7 +159,7 @@ export function AnalyticsConsentManager() {
     if (consent === "accepted" && isProductionBrowser()) loadHotjar();
   }, [consent, hasLoadedPreference]);
 
-  const isBannerOpen = hasLoadedPreference && consent === null;
+  const isBannerOpen = !isPreviewSite && hasLoadedPreference && consent === null;
 
   useEffect(() => {
     if (!isBannerOpen) {
@@ -207,7 +208,7 @@ export function AnalyticsConsentManager() {
 
   return (
     <>
-      {consent === "accepted" && isProductionBrowser() ? <Analytics /> : null}
+      {!isPreviewSite && consent === "accepted" && isProductionBrowser() ? <Analytics /> : null}
       {isBannerOpen ? (
         <aside
           aria-label="Analytics privacy choices"
