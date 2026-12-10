@@ -1,3 +1,5 @@
+// Caption GET/PATCH is not a lead or email path. Outbound leads stay on Formspree
+// and are blocked on the preview site by `assertOutboundLeadsAllowed`.
 import { NextResponse } from "next/server";
 
 import { checkCaptionAdminAuth } from "@/lib/caption-admin-auth";

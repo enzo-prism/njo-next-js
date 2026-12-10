@@ -16,8 +16,42 @@ function readEnv(key: string, fallback: string) {
   return value.length > 0 ? value : fallback;
 }
 
-export const SITE_URL = readEnv("NEXT_PUBLIC_SITE_URL", DEFAULT_SITE_URL).replace(/\/+$/, "");
+/** True only when NEXT_PUBLIC_SITE_ENV is the string "dev". Unset/"production"/anything else is live. */
+export function isPreviewSiteEnv(value = process.env.NEXT_PUBLIC_SITE_ENV): boolean {
+  return value?.trim() === "dev";
+}
+
+export const isPreviewSite = isPreviewSiteEnv();
+
+export const PRODUCTION_SITE_URL = DEFAULT_SITE_URL.replace(/\/+$/, "");
 export const PRODUCTION_HOSTNAME = new URL(DEFAULT_SITE_URL).hostname;
+
+/**
+ * Canonical origin for metadata, OG, and sitemap. The preview site at
+ * https://dev.michaelnjodds.com keeps pointing at production even if
+ * NEXT_PUBLIC_SITE_URL or PREFERRED_HOSTNAME is set to the preview host.
+ */
+export function resolveCanonicalSiteUrl({
+  siteEnv = process.env.NEXT_PUBLIC_SITE_ENV,
+  siteUrl,
+}: {
+  siteEnv?: string;
+  siteUrl?: string;
+} = {}): string {
+  if (isPreviewSiteEnv(siteEnv)) {
+    return PRODUCTION_SITE_URL;
+  }
+
+  const raw = siteUrl ?? process.env.NEXT_PUBLIC_SITE_URL;
+  if (!raw) {
+    return PRODUCTION_SITE_URL;
+  }
+
+  const value = raw.trim();
+  return (value.length > 0 ? value : DEFAULT_SITE_URL).replace(/\/+$/, "");
+}
+
+export const SITE_URL = resolveCanonicalSiteUrl();
 export const CONTACT_PATH = "/contact";
 export const CONTACT_URL = `${SITE_URL}${CONTACT_PATH}`;
 export const CONTACT_EMAIL = DEFAULT_CONTACT_EMAIL;
@@ -51,11 +85,13 @@ export const siteRuntime = {
   hotjarSv: readEnv("NEXT_PUBLIC_HOTJAR_SV", DEFAULT_HOTJAR_SV),
 } as const;
 
-export const PREFERRED_HOSTNAME =
-  readEnv("PREFERRED_HOSTNAME", new URL(SITE_URL).hostname).toLowerCase();
+export const PREFERRED_HOSTNAME = isPreviewSite
+  ? PRODUCTION_HOSTNAME
+  : readEnv("PREFERRED_HOSTNAME", new URL(SITE_URL).hostname).toLowerCase();
 
-export const CANONICAL_PROTOCOL =
-  readEnv("CANONICAL_PROTOCOL", new URL(SITE_URL).protocol.replace(":", "")).toLowerCase();
+export const CANONICAL_PROTOCOL = isPreviewSite
+  ? "https"
+  : readEnv("CANONICAL_PROTOCOL", new URL(SITE_URL).protocol.replace(":", "")).toLowerCase();
 
 export const CANONICAL_ORIGIN = `${CANONICAL_PROTOCOL}://${PREFERRED_HOSTNAME}`;
 

@@ -30,8 +30,10 @@ Read this together with `AGENTS.md`. `AGENTS.md` defines invariants; this file e
   - there are no internal API routes for lead capture
   - `GET/PATCH /api/photo-captions` is a caption QA overlay, not a form backend; `PATCH` requires `Authorization: Bearer $CAPTION_ADMIN_TOKEN`
   - shared validation, privacy acknowledgment, honeypot, and repeat-submit safeguards live in `src/lib/lead-form-validation.ts`
+  - `NEXT_PUBLIC_SITE_ENV=dev` skips Formspree and Calendly sends via `src/lib/preview-leads.ts`
 - Analytics model:
   - consent-gated Vercel Analytics, Google Analytics, and Hotjar are coordinated once from `src/app/layout.tsx`
+  - the public preview site does not mount that manager
 
 ## Rendering Model
 
@@ -362,6 +364,8 @@ There are exactly two submission forms:
 
 Both submit directly to Formspree with `Accept: application/json`.
 
+When `NEXT_PUBLIC_SITE_ENV=dev`, `postFormspreeEndpoint()` returns `"preview"` without fetching Formspree, the UI still shows the success state plus “Preview site: this form isn't sent.”, and `assertOutboundLeadsAllowed()` is the guard for any future server-side send. Calendly clicks are intercepted by `PreviewLeadGuard`.
+
 ### Contact form payload
 
 Backend endpoint: `https://formspree.io/f/manaywyw`
@@ -463,6 +467,8 @@ Future changes should preserve the single-mount model. Do not add a second measu
   - validates that a caption edit survives save, a fresh load, a second edit, a second photo, and unpublish without losing other saved captions
 - `check:forms`
   - validates that contact and event submissions still use the intended Formspree endpoints
+- `check:preview-site`
+  - validates `NEXT_PUBLIC_SITE_ENV=dev` gates: noindex robots, production canonical lock, analytics/form skips, preview banner, and no API mailers
 - `check:contact-ctas`
   - validates that consultation CTAs route to `/contact`, that the public email/phone stay aligned, that both Calendly links (`BOOKING_URL` and `DSO_PRICING_BOOKING_URL`) are pinned and referenced only through `src/config/site.ts` (never hardcoded elsewhere). Also asserts the header, footer, and contact page each surface the `BookingButton`.
 - `build`

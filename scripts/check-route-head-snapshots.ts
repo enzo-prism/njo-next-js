@@ -106,4 +106,11 @@ for (const path of ["/dentalflix", "/phillips-event", "/testimonials/diana-fat-d
   assert.equal(robots?.follow, true, `${path} should remain followable`);
 }
 
+const previewHome = buildRouteMetadata("/", { previewSite: true });
+const previewRobots = previewHome.robots as { index?: boolean; follow?: boolean } | undefined;
+assert.equal(previewRobots?.index, false, "Preview site homepage must be noindex");
+assert.equal(previewRobots?.follow, false, "Preview site homepage must be nofollow");
+assert.equal(previewHome.alternates?.canonical, buildCanonicalUrl("/"));
+assert.equal((previewHome.openGraph as { url?: string } | undefined)?.url, buildCanonicalUrl("/"));
+
 console.log(`Checked ${cases.length} route metadata snapshots.`);

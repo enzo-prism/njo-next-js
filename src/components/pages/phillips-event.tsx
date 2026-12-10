@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { BookingButton } from "@/components/booking-button";
+import { PreviewFormNotice } from "@/components/preview-form-notice";
 import {
   Card,
   CardContent,
@@ -30,6 +31,7 @@ import { serviceInterestOptions } from "@/data/service-interest-options";
 import { FORMSPREE_ENDPOINTS } from "@/config/form-backends";
 import { CONTACT_EMAIL } from "@/config/site";
 import { appendFormspreeOpsMetadata } from "@/lib/formspree-ops";
+import { canSendOutboundLeads, postFormspreeEndpoint } from "@/lib/preview-leads";
 import { Container } from "@/components/layout/container";
 import {
   isLeadFormRateLimited,
@@ -94,20 +96,16 @@ export default function PhillipsEvent() {
     payload.append("privacy_acknowledged", values.privacyAcknowledged ? "yes" : "no");
     payload.append("_gotcha", values.companyWebsite);
     appendFormspreeOpsMetadata(payload, "phillips_event", startedAtRef.current);
-    trackAnalyticsEvent("form_submit", { form: "phillips_event", path: window.location.pathname });
 
     try {
-      const res = await fetch(FORMSPREE_ENDPOINTS.phillipsEvent, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: payload,
-      });
-
-      if (!res.ok) {
-        throw new Error(`Failed with status ${res.status}`);
+      if (canSendOutboundLeads()) {
+        trackAnalyticsEvent("form_submit", { form: "phillips_event", path: window.location.pathname });
       }
+      const result = await postFormspreeEndpoint(FORMSPREE_ENDPOINTS.phillipsEvent, payload);
       markLeadFormSubmitted("phillips_event");
-      trackAnalyticsEvent("form_success", { form: "phillips_event", path: window.location.pathname });
+      if (result === "sent") {
+        trackAnalyticsEvent("form_success", { form: "phillips_event", path: window.location.pathname });
+      }
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
@@ -139,6 +137,7 @@ export default function PhillipsEvent() {
             Dr. Njo has received your information and will follow up with you
             personally. Thank you for continuing the conversation after the presentation.
           </p>
+          <PreviewFormNotice className="text-center" />
           <div className="flex flex-col flex-wrap justify-center gap-3 sm:flex-row">
             <BookingButton />
             <Button asChild variant="outline">
@@ -400,6 +399,8 @@ export default function PhillipsEvent() {
                     {submitError}
                   </p>
                 )}
+
+                <PreviewFormNotice />
 
                 <div className="flex flex-col gap-2 sm:flex-row sm:justify-end sm:items-center pt-2">
                   <Button

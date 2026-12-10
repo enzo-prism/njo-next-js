@@ -116,6 +116,7 @@ See `docs/forms-and-backends.md` for implementation and QA details.
 
 | Variable                | Purpose                                 | Default                     |
 | ----------------------- | --------------------------------------- | --------------------------- |
+| `NEXT_PUBLIC_SITE_ENV`  | `dev` enables the public preview site; unset or `production` is live | unset (production) |
 | `NEXT_PUBLIC_SITE_URL`  | Canonical base URL for metadata/sitemap | `https://michaelnjodds.com` |
 | `PREFERRED_HOSTNAME`    | Canonical host enforcement logic        | `michaelnjodds.com`         |
 | `CANONICAL_PROTOCOL`    | Canonical protocol enforcement logic    | `https`                     |
@@ -180,6 +181,7 @@ This runs:
 - Event freshness and profile-tab behavior checks
 - Media framing, caption overlay wiring, and photo-caption save/reload assertions
 - Form wiring and contact/booking CTA checks
+- Preview-site env gates (`NEXT_PUBLIC_SITE_ENV=dev`)
 - Next build
 - Route metadata snapshots
 - Structured data assertions
@@ -228,6 +230,24 @@ vercel deploy --prod --yes
 ```
 
 See `docs/deployment-runbook.md` for full deployment/cutover workflow.
+
+## Dev / client preview workflow
+
+Feature PRs merge to `dev`. Clients review the long-lived preview at [https://dev.michaelnjodds.com](https://dev.michaelnjodds.com).
+
+That host is a **separate Vercel project** whose production branch is `dev` and whose Production env includes `NEXT_PUBLIC_SITE_ENV=dev`. Do not set that variable on the live `michaelnjodds.com` project. Canonical, Open Graph, and `metadataBase` URLs stay on `https://michaelnjodds.com` even if `NEXT_PUBLIC_SITE_URL` is pointed at the preview host.
+
+When `NEXT_PUBLIC_SITE_ENV=dev`:
+
+- Every response sends `X-Robots-Tag: noindex, nofollow`, meta robots are `noindex,nofollow`, and `robots.txt` is `Disallow: /` with no sitemap line
+- Google Analytics, Hotjar, Vercel Analytics, and the consent banner do not load
+- Contact and Phillips forms validate as usual, then show success with “Preview site: this form isn't sent.” They do not POST to Formspree. Calendly booking clicks are intercepted. `assertOutboundLeadsAllowed()` refuses any future server-side send
+- A fixed “Preview site, not live” pill links to the live site
+- Responses include `x-vercel-skip-toolbar: 1`. Also set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` on the preview Vercel project so the toolbar stays off
+
+When `NEXT_PUBLIC_SITE_ENV` is unset or `production`, behavior matches today’s live site.
+
+To promote an approved preview to production, open a PR from `dev` to `main` (or merge the approved feature PR to `main`). The live Vercel project should keep deploying `main` only.
 
 ## Domain Verification Notes
 

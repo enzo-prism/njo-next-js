@@ -66,6 +66,16 @@ async function main() {
   ]) {
     assert.ok(headerMap.has(requiredHeader), `Missing global security header: ${requiredHeader}`);
   }
+  assert.equal(
+    headerMap.has("x-robots-tag"),
+    false,
+    "Production must not send X-Robots-Tag; that header is preview-site only.",
+  );
+  assert.equal(
+    headerMap.has("x-vercel-skip-toolbar"),
+    false,
+    "Production must not send x-vercel-skip-toolbar; that header is preview-site only.",
+  );
   assert.ok(
     headerMap.get("content-security-policy")?.includes("frame-ancestors 'none'"),
     "Content Security Policy must prevent framing.",

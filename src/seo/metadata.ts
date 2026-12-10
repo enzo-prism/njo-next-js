@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SOCIAL_SHARE_IMAGE } from "@/config/site";
+import { isPreviewSite, SOCIAL_SHARE_IMAGE } from "@/config/site";
 import { getResourceArticleByPath } from "@/data/resource-articles";
 import { getCommunityPostByPath } from "@/data/community-posts";
 import { testimonialPages } from "@/data/testimonials";
@@ -241,7 +241,10 @@ export function buildPageKeywords(pathname: string): string[] | undefined {
   return [resourceArticle.primaryKeyword, ...resourceArticle.secondaryKeywords];
 }
 
-export function buildRouteMetadata(pathname: string): Metadata {
+export function buildRouteMetadata(
+  pathname: string,
+  options?: { previewSite?: boolean },
+): Metadata {
   const normalizedPath = normalizePathname(pathname);
   const resourceArticle = getResourceArticleByPath(normalizedPath);
   const communityPost = getCommunityPostByPath(normalizedPath);
@@ -251,6 +254,7 @@ export function buildRouteMetadata(pathname: string): Metadata {
   const ogType = buildOpenGraphType(pathname);
   const keywords = buildPageKeywords(pathname);
   const ogImage = getRouteOpenGraphImage(resourceArticle, communityPost);
+  const previewSite = options?.previewSite ?? isPreviewSite;
   const shouldNoIndex =
     (NOINDEX_STATIC_SITE_PATHS as readonly string[]).includes(normalizedPath) ||
     normalizedPath.startsWith("/testimonials/");
@@ -260,7 +264,11 @@ export function buildRouteMetadata(pathname: string): Metadata {
     description,
     keywords,
     authors: resourceArticle || communityPost ? [{ name: "Michael Njo, DDS" }] : undefined,
-    robots: shouldNoIndex ? { index: false, follow: true } : undefined,
+    robots: previewSite
+      ? { index: false, follow: false }
+      : shouldNoIndex
+        ? { index: false, follow: true }
+        : undefined,
     alternates: {
       canonical,
     },
