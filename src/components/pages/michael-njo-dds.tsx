@@ -544,7 +544,7 @@ export default function MichaelNjoDDS({
                 ))}
                 <div className="flex flex-wrap gap-3">
                   {farranReviewCommunityPost.link ? (
-                    <Button asChild size="sm">
+                    <Button asChild size="sm" className="h-auto max-w-full whitespace-normal py-2 text-center">
                       <a href={farranReviewCommunityPost.link.href} target="_blank" rel="noopener noreferrer">
                         {farranReviewCommunityPost.link.label}
                       </a>
