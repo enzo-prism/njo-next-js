@@ -65,6 +65,42 @@ const nextLevelCeoPressReleaseLink = {
 
 export const communityPosts: CommunityPost[] = [
   {
+    slug: "tpds-2027-leadership-council",
+    showNewsSummary: true,
+    title: "TPDS 2027 Leadership Council",
+    description:
+      "Dr. Njo shares that he has been appointed to the 2027 Leadership Council of The Peninsula Dental Society (TPDS).",
+    publishedAt: "2026-12-10",
+    image: {
+      src: "/media/tpds-2027-leadership-council.webp",
+      fallbackSrc: "/media/tpds-2027-leadership-council.png",
+      width: 1080,
+      height: 1080,
+      alt: "Navy graphic with a portrait of Dr. Njo and the words “Honored to Serve, 2027 Leadership Council, The Peninsula Dental Society” above “Michael Njo, DDS”.",
+      caption: "Dr. Njo joins the 2027 Leadership Council of The Peninsula Dental Society.",
+    },
+    links: [
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0rq3E574QuE2xwiiRpPin1Toqe82T5D6ZHp9WzixAcE9GgXUwyyg4h64ynKHcx7epl&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/DgyBwK-hKxE/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/posts/michael-njo-dds_peninsuladentalsociety-tpds-leadership-share-7536891890923909120-NEa7",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "I’m honored to share that I’ve been appointed to the 2027 Leadership Council of The Peninsula Dental Society (TPDS).",
+      "Thank you to our 2027 President, Dr. Jennifer Silvers, and the TPDS Board of Directors for this appointment. I look forward to contributing my time, experience, and perspective from 3+ decades in dentistry, and to working alongside my fellow council members to serve our dental community in the year ahead.",
+      "Congratulations to all of the 2027 Leadership Council members!",
+      "#PeninsulaDentalSociety #TPDS #Leadership #Dentistry #DentalCommunity",
+    ],
+  },
+  {
     slug: "howard-farran-dentaltown-review",
     title: "Howard Farran Dentaltown Review",
     description:
