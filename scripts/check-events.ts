@@ -511,7 +511,25 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 25, "Community post inventory includes the six December 9 additions");
+assert.equal(communityPosts.length, 26, "Community post inventory includes the December 10 TPDS 2027 Leadership Council post");
+const tpdsPost = communityPosts.find((post) => post.slug === "tpds-2027-leadership-council");
+assert.ok(tpdsPost, "TPDS 2027 Leadership Council post must exist");
+assert.equal(tpdsPost?.title, "TPDS 2027 Leadership Council");
+assert.equal(tpdsPost?.publishedAt, "2026-12-10");
+assert.equal(tpdsPost?.showNewsSummary, true, "TPDS post must be listed on the profile News tab");
+assert.equal(tpdsPost?.image?.src, "/media/tpds-2027-leadership-council.webp");
+assert.equal(tpdsPost?.image?.fallbackSrc, "/media/tpds-2027-leadership-council.png");
+assert.deepEqual(tpdsPost?.image && [tpdsPost.image.width, tpdsPost.image.height], [1080, 1080], "TPDS graphic keeps its 1080x1080 square size");
+assert.ok(existsSync(path.join(process.cwd(), "public/media/tpds-2027-leadership-council.webp")));
+assert.ok(existsSync(path.join(process.cwd(), "public/media/tpds-2027-leadership-council.png")));
+assert.ok(tpdsPost?.body.join(" ").includes("appointed to the 2027 Leadership Council of The Peninsula Dental Society (TPDS)."));
+for (const href of [
+  "https://www.facebook.com/permalink.php?story_fbid=pfbid0rq3E574QuE2xwiiRpPin1Toqe82T5D6ZHp9WzixAcE9GgXUwyyg4h64ynKHcx7epl&id=61585387898445",
+  "https://www.instagram.com/p/DgyBwK-hKxE/",
+  "https://www.linkedin.com/posts/michael-njo-dds_peninsuladentalsociety-tpds-leadership-share-7536891890923909120-NEa7",
+]) {
+  assert.ok(tpdsPost?.links?.some((link) => link.href === href), "TPDS post links the December 10 social post: " + href);
+}
 const farranReviewPost = communityPosts.find((post) => post.slug === "howard-farran-dentaltown-review");
 assert.ok(farranReviewPost, "Howard Farran Dentaltown Review post must exist");
 assert.equal(farranReviewPost?.title, "Howard Farran Dentaltown Review");
