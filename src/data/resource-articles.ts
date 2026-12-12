@@ -378,7 +378,7 @@ export const resourceArticles: ResourceArticle[] = [
       "An in-depth interview with Dr. Michael Njo on why practices start controlling their owners, the mistakes dentists make trying to fix it, and what it means to build a practice that is profitable, transferable, and always sale-ready.",
     category: "Interview",
     publishedAt: "2026-08-04T00:00:00Z",
-    updatedAt: "2026-08-04T00:00:00Z",
+    updatedAt: "2026-12-12T00:00:00Z",
     readTimeMinutes: 9,
     primaryKeyword: "dental practice consulting",
     secondaryKeywords: [
@@ -962,7 +962,7 @@ export const resourceArticles: ResourceArticle[] = [
       "Buying a first practice is more than a financing event. This guide helps associates assess clinical confidence, financial readiness, leadership appetite, and practice fit before stepping into ownership.",
     category: "Ownership readiness",
     publishedAt: "2026-03-14T00:00:00Z",
-    updatedAt: "2026-03-14T00:00:00Z",
+    updatedAt: "2026-12-12T00:00:00Z",
     readTimeMinutes: 8,
     primaryKeyword: "buy your first dental practice",
     secondaryKeywords: [

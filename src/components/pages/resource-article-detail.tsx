@@ -1,3 +1,4 @@
+import { TransitionVideo } from "@/components/transition-video";
 import { ArrowRight, BookOpen, CalendarDays, Clock3 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -132,6 +133,12 @@ export default function ResourceArticleDetailPage({ article }: ResourceArticleDe
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-8">
+          {article.slug === "are-you-ready-to-buy-your-first-dental-practice" && (
+            <TransitionVideo audience="buyer" />
+          )}
+          {article.slug === "building-a-practice-that-gives-you-options" && (
+            <TransitionVideo audience="seller" />
+          )}
           {article.heroImage ? (
             <Card className="overflow-hidden border-border/80 bg-slate-50">
               <CardContent className="p-4 sm:p-6">
