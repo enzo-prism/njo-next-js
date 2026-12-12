@@ -140,8 +140,29 @@ assert.equal(valentina.publishedAt, undefined, "Do not turn a Google Business Pr
 assert.equal(valentina.receivedAt, "2026-10-19");
 assert.equal(valentina.photo, undefined, "Valentina Holina must stay quote-only with no initials avatar.");
 assert.equal(valentina.quote, valentinaQuote, "Keep the client-supplied review source-exact, including paragraph breaks.");
-assert.equal(testimonialPages[0].slug, valentina.slug, "The newly received review should appear first.");
-assert.equal(getLatestFiveStarTestimonial()?.slug, valentina.slug, "The homepage should surface the newly received five-star review.");
+
+for (const [slug, receivedAt, length] of [
+  ["kevin-gremillion", "2026-11-22", 1171],
+  ["guillermo-arreguin", "2026-11-17", 507],
+  ["gloria-clarke", "2026-11-08", 1078],
+  ["eric-kaleka", "2026-09-03", 2103],
+  ["dr-bill-crafton-via-mikki-zbikowski", "2026-08-10", 1641],
+  ["tiffany-nguyenfa", "2026-07-03", 225],
+  ["stephen", "2026-07-01", 378],
+  ["aidan-flynn", "2026-07-01", 1158],
+  ["andrew-lim", "2026-06-30", 936],
+] as const) {
+  const review = testimonialPages.find((item) => item.slug === slug);
+  assert.ok(review, `Missing testimonial: ${slug}`);
+  assert.equal(review.source, "google");
+  assert.equal(review.stars, 5);
+  assert.equal(review.receivedAt, receivedAt);
+  assert.equal(review.publishedAt, undefined);
+  assert.equal(review.photo, undefined);
+  assert.equal(review.quote.length, length, `Check for a truncated review: ${slug}`);
+}
+assert.equal(testimonialPages[0].slug, "kevin-gremillion");
+assert.equal(getLatestFiveStarTestimonial()?.slug, "kevin-gremillion");
 
 const tanya = testimonialPages.find((testimonial) => testimonial.author === "Tanya Harris");
 assert.ok(tanya, "Tanya Harris's supplied Google review must be included.");
