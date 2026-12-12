@@ -511,7 +511,24 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 26, "Community post inventory includes the December 10 TPDS 2027 Leadership Council post");
+assert.equal(communityPosts.length, 28, "Community post inventory includes the two December 11 posts");
+for (const [slug, files] of [
+  ["grok-bot-shout-out-thank-you-dr-glenn-vo", ["webp", "png"]],
+  ["hy-smith-loom-video", ["webp", "png"]],
+] as const) {
+  const post = communityPosts.find((candidate) => candidate.slug === slug);
+  assert.ok(post, slug + " post must exist");
+  assert.equal(post?.publishedAt, "2026-12-11");
+  assert.equal(post?.showNewsSummary, true, slug + " must be listed on the profile News tab");
+  for (const ext of files) {
+    assert.ok(existsSync(path.join(process.cwd(), "public/media/" + slug + "." + ext)), slug + " " + ext + " must exist");
+  }
+}
+const hySmithPost = communityPosts.find((post) => post.slug === "hy-smith-loom-video");
+assert.ok(hySmithPost?.links?.some((link) => link.href === "https://www.facebook.com/reel/1180405291144310"), "Hy Smith post uses the reposted Facebook Reel link");
+assert.equal(JSON.stringify(hySmithPost).includes("2100361597338220"), false, "Hy Smith post must not use the removed Facebook link");
+assert.ok(hySmithPost?.links?.some((link) => link.href === "https://www.loom.com/share/7ad6f36081534b06bb17a1f0883db0ab"), "Hy Smith post links the Loom video");
+assert.equal(hySmithPost?.embedUrl, undefined, "Hy Smith post does not embed Loom");
 const tpdsPost = communityPosts.find((post) => post.slug === "tpds-2027-leadership-council");
 assert.ok(tpdsPost, "TPDS 2027 Leadership Council post must exist");
 assert.equal(tpdsPost?.title, "TPDS 2027 Leadership Council");
