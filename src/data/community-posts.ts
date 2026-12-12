@@ -65,6 +65,81 @@ const nextLevelCeoPressReleaseLink = {
 
 export const communityPosts: CommunityPost[] = [
   {
+    slug: "grok-bot-shout-out-thank-you-dr-glenn-vo",
+    showNewsSummary: true,
+    title: "Grok Bot Shout-Out: Thank You, Dr. Glenn Vo",
+    description:
+      "Dr. Njo shares how his team of Grok Bots helps him, and thanks Dr. Glenn Vo of Nifty Thrifty Dentists for introducing him to Grok Bot.",
+    publishedAt: "2026-12-11",
+    image: {
+      src: "/media/grok-bot-shout-out-thank-you-dr-glenn-vo.webp",
+      fallbackSrc: "/media/grok-bot-shout-out-thank-you-dr-glenn-vo.png",
+      width: 1080,
+      height: 1080,
+      alt: "Navy graphic with a portrait of Dr. Njo and the words “My Grok Bot Team. Good help makes all the difference. They draft. I review. I decide.” above “Thank you, Dr. Glenn Vo of Nifty Thrifty Dentists!”.",
+      caption: "Dr. Njo thanks Dr. Glenn Vo of Nifty Thrifty Dentists for introducing him to Grok Bot.",
+    },
+    links: [
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid031CNLf1Utpn7Yc1od2utixKjg9VjzQf5EtUQmQ9MzjgDs6A7cCAZSKWbjLuUAgRSLl&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/Dg0pjNUOwa0/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/posts/michael-njo-dds_grokbot-ai-dentalpractice-share-7537192490890702848-QRQ9/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "I’ll be honest: I’m amazed at how well my Grok Bots are working for me.",
+      "I have a whole team of them, and each one has a job. One gives me a morning briefing with my day’s appointments, the emails that need a reply, and the decisions that need me. One files client emails into the right OneNote notebooks. One posts to my Facebook, Instagram, and LinkedIn every morning, and another drafts my Constant Contact emails. Others draft outreach to dental leads and keep my trackers and contacts current, build valuation workbooks and engagement packets, and help me prep for my Inside Success documentary. There’s even one that helps me practice piano.",
+      "The best part? Nothing goes out without my approval. They draft, I review, and I decide.",
+      "And a special shout-out and thank-you to Dr. Glenn Vo of Nifty Thrifty Dentists! Glenn wrote the foreword to my Dental Practice Transitions Handbook, Second Edition, and he’s the one who introduced me to Grok Bot through his Nifty Thrifty podcast. Thank you, Glenn, for getting me started!",
+      "After 3+ decades in dentistry, I can tell you: good help makes all the difference.",
+      "#GrokBot #AI #DentalPractice #Dentistry #NiftyThriftyDentists #PracticeTransitions",
+    ],
+  },
+  {
+    slug: "hy-smith-loom-video",
+    showNewsSummary: true,
+    title: "Hy Smith Loom Video",
+    description:
+      "Dr. Njo talks about his mentor and friend Hy Smith, why he wrote the Second Edition, and the lessons from Hy that shaped it.",
+    publishedAt: "2026-12-11",
+    image: {
+      src: "/media/hy-smith-loom-video.webp",
+      fallbackSrc: "/media/hy-smith-loom-video.png",
+      width: 480,
+      height: 270,
+      alt: "Still from Dr. Njo’s Loom video about his mentor and friend Hy Smith and the Dental Practice Transitions Handbook, Second Edition.",
+      caption: "Dr. Njo’s video about his mentor and friend Hy Smith.",
+    },
+    links: [
+      {
+        href: "https://www.loom.com/share/7ad6f36081534b06bb17a1f0883db0ab",
+        label: "Watch the video on Loom",
+      },
+      {
+        href: "https://www.facebook.com/reel/1180405291144310",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/njodentalstrategies/reel/Dgz-0zePGvX/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7537165189016719360/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "My mentor and friend Hy Smith spent more than forty years at the Pride Institute, and a lot of what I teach comes from what I learned from him. In this short video, I talk about why I wrote the Second Edition of the Dental Practice Transitions Handbook, and the lessons from Hy that shaped it.",
+    ],
+  },
+  {
     slug: "tpds-2027-leadership-council",
     showNewsSummary: true,
     title: "TPDS 2027 Leadership Council",
