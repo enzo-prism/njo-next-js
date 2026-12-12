@@ -737,7 +737,7 @@ I firmly believe that without his guidance, the transition would have been far m
     source: "alignable",
   },
   {
-    quote: `I highly recommend Dr. Njo for dental consulting services. He is bright and frank and his…`,
+    quote: `I highly recommend Dr. Njo for dental consulting services.`,
     author: "Parisa Shahi",
     organization: "San Mateo Prosthodontics",
     stars: 5,
