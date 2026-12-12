@@ -116,6 +116,79 @@ const sortByNewest = (
 };
 
 export const testimonials: Testimonial[] = [
+  // PTI Google reviews. Dates are notification receipts, not publication dates.
+  {
+    quote:
+      "I would like to sincerely thank Michael of Dental Strategies for his exceptional service and professionalism throughout the sale of my dental practice. After owning and operating my practice for many years, making the decision to sell was a significant milestone in my career. Michael made the entire process as smooth and stress-free as possible. His extensive knowledge of the dental industry, attention to detail, and excellent communication gave me confidence every step of the way. He was always available to answer questions, provide guidance, and ensure that my best interests were represented.\nI am extremely grateful for Michael's dedication, honesty, and commitment to making the sale of my practice a success. He truly understands the importance of finding the right buyer and making the transition a positive experience for everyone involved. I would highly recommend Michael and Dental Strategies to any dentist considering selling their practice. His professionalism, integrity, and genuine care for his clients are second to none. Thank you, Michael, for helping me successfully close this chapter of my career and move forward into the next.\n— Dr. Kevin G",
+    author: "Kevin Gremillion",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-11-22",
+  },
+  {
+    quote:
+      "Working with Michael Njo on the purchase of my new office was an excellent experience from start to finish. He referred me to the right people at every step and guided me through the entire process. His experience and knowledge were extremely valuable to me, and he was professional and courteous the whole way through. I couldn't have asked for a better guide in acquiring my practice. Thank you, Michael!\n— Dr. Guillermo Arreguin, Arreguin Dental Corporation, Dino Smiles Children's Dentistry, Atwater, CA",
+    author: "Guillermo Arreguin",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-11-17",
+  },
+  {
+    quote:
+      "I had a pre-selected buyer and thought selling my practice would be a simple transaction.  I thought the most difficult part of selling a dental practice was finding the perfect buyer.  After 5 months of trying to sell my practice on my own, I was frustrated and decided perhaps I would benefit working with a broker.\nI had not taken into account the disdvantages of not working with a broker. We had no relationships with lenders. I was basically an absentee owner so the practice numbers needed to be presented showing the true value of the business.\nAfter a few calls I was referred to Dr. Michael Njo, and things finally began to come together.\nMichael brought the right advisors together, developed a clear transition plan, and kept the process moving. With his guidance and follow-through, we completed the sale just a few months later.\nThank you, Michael, for your thoroughness, responsiveness, and expertise. Having you coordinate the process made all the difference. I would highly recommend you to any dentist preparing to transition their practice.\n—Dr. Gloria Clarke",
+    author: "Gloria Clarke",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-11-08",
+  },
+  {
+    quote:
+      "I have worked with Michael Njo since 2012, when I was a young dentist just out of dental school and starting my first practice. Over the past 14 years, Michael has been alongside me through virtually every major stage of my professional and business journey.\n\nDuring that time, I have purchased a practice from a retiring dentist in El Segundo, built a new office from the ground up, sold my original practice, acquired another dental practice, and successfully merged that practice into our current operation. Through every acquisition, transition, expansion, and difficult decision, Michael has been an integral part of the process.\n\nWhat I value most about Michael is that his guidance has never been limited to simply helping me grow revenue. We have experienced consistent year-over-year growth, but more importantly, he helped me build a better business.\n\nEarly in my career, I was the type of business owner whose practice depended heavily on my personal involvement. If I wasn't there driving things forward, the business suffered. Michael helped me transition from that model into an organization with the systems, leadership, and structure to function successfully with or without me. That transformation has given me something even more valuable than financial growth: time and freedom. I now have the ability to pursue other interests both within and outside of dentistry without sacrificing the success of my practice.\n\nMichael has been a trusted advisor for nearly my entire professional career. He has been involved in many of the biggest decisions I have made in dentistry, and his strategic advice, perspective, and guidance have helped shape the business owner I am today.\n\nWhen I look back at where I started in 2012 and where my practice and career are today, I can confidently say that Michael has played an important role in that success. I am incredibly grateful for our relationship and would highly recommend him to any dentist who is serious not only about growing a successful practice, but about building a business that ultimately gives them greater freedom and opportunity.",
+    author: "Eric Kaleka",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-09-03",
+  },
+  {
+    quote:
+      "Working with Michael Njo on the sale of my dental practice was one of the best decisions I made during my transition into retirement. I had tried working with a few brokers without success. Then I was referred to Michael Njo who founded Dental Strategies. He receives client’s only by direct referral. Which to me was impressive. Selling a practice you have spent years building is about much more than numbers. It is about finding the right person to care for your patients, support your team, and carry forward the reputation and legacy of the practice. Michael understood that from the very beginning.\nMichael introduced me to Dr. Madison Brown, a former dental student he had mentored and someone he knew both personally and professionally. His knowledge of Madison’s character, clinical abilities, and goals gave me confidence that she was the right person to become the next owner of my practice.\nThroughout the transition, Michael served as a trusted advisor and intermediary. He helped us navigate the many business, financial, and personal considerations involved in a practice sale while keeping the process moving forward. His experience, honesty, and ability to communicate with everyone involved were invaluable.\nMost importantly, Michael cared about creating a successful outcome for both Madison and me. He was not simply trying to complete a transaction; he was helping one dentist conclude an important chapter while helping another begin hers.\nI am grateful for Michael’s guidance and friendship, and I would highly recommend him to any dentist considering the sale or transition of a dental practice.\nDr. Bill Crafton, DDS",
+    author: "Dr. Bill Crafton (via Mikki Zbikowski)",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-08-10",
+  },
+  {
+    quote:
+      "Michael helped us with our practice acquisition. He is well connected in both SoCal and NorCal, and his recommendations for representation were valuable. He was reassuring throughout the process and we appreciate his support.",
+    author: "Tiffany Nguyenfa",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-07-03",
+  },
+  {
+    quote:
+      "Selling a dental practice is a daunting and highly emotional endeavor.  Michael Njo kept the entire process smooth, organized and on track.  He was always quick to answer my questions and provided excellent solutions.  He has a high level of expertise and is very professional.  I can’t thank Michael Njo enough for the outstanding job he did appraising and selling my practice.",
+    author: "Stephen",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-07-01",
+  },
+  {
+    quote:
+      "I am recent grad of the Dugoni School of Denistry class of 2025.\u00a0 My time in dental school was fantastic but it was made all the better by my experience with the Dugoni Business Club and Dr. Michael Njo. I joined the club my first year having had no experience in the business world and no real knowledge of what it takes to run and manage a dental practice. The first event I went to was immediately informative and I knew this was a club that had a lot to offer and that Michael’s mentorship would be an invaluable asset to me in the future. Through Michael’s guidance and events he facilitated I was able to gained the connections to obtain a job upon graduation. It also provided me with the opportunity to purchase a practice, and the knowledge to know that practice was not right for me. With his help I am currently in talks to gain partnership in my current associateship with opportunities for ownership in other practices in the future. Michael has been a great mentor, friend and advisor to me since the day that I \u00a0met him and I would strongly recommend any dentist to seek his help if they are looking to acquire a practice or need a consultant.",
+    author: "Aidan Flynn",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-07-01",
+  },
+  {
+    quote:
+      "Dr. Njo has been a steady presence throughout my time at Dugoni School of Dentistry, serving as the advisor to our Business Club for the past two years. Coming from a family with no dentists, I had no idea what the business side of this profession looked like and his advice and guidance were instrumental to my growth and to the club's success. He never missed a single meeting, which says a lot about how committed he was.\nBeyond his role as club advisor, Dr. Njo became a real mentor to me. He gave me an honest look at how the business of dentistry works, saving me from having to learn a lot of it the hard way. By the time I graduated in June 2026, I'd come to see him as more than just an experienced practice transition advisor, he's a genuinely caring, generous person who invests in the people he works with.\nI'm grateful for everything he's taught me, and I know any dentist would be lucky to have him as a mentor or advisor.",
+    author: "Andrew Lim",
+    stars: 5,
+    source: "google",
+    receivedAt: "2026-06-30",
+  },
   {
     quote: `Michael Njo is truly a miracle worker!
 
@@ -145,6 +218,7 @@ If you are looking for someone who will go above and beyond to get you to the fi
     quote: `I decided to bring Michael on board because, from the very beginning, he gave me a sense of confidence, reassurance, and genuine support as I prepared for one of the biggest transitions of my career becoming a dental practice owner. Although you were initially recommended by the previous practice owner, someone whose judgment I deeply respect, it was through our personal interactions that I developed my own trust and appreciation for your character and expertise. What stood out most was your willingness to listen, offer guidance, and make yourself available even before we established a formal working relationship. Every conversation left me feeling that I had someone in my corner who genuinely wanted to see me succeed. I quickly realized that, for you, business is about more than numbers; it is about relationships, trust, and building a strong foundation for lasting success. My journey has taught me the importance of surrounding myself with people who believe in my vision, and I am grateful that our paths crossed. I look forward to learning from you, growing together, and building something meaningful as an owner. Here's to a successful future and a lasting relationship built on trust, respect, and shared success!`,
     author: "John Senat",
     stars: 5,
+    receivedAt: "2026-10-31",
   },
   {
     quote: `I've had the privilege of knowing Michael for the past five years. We first met in dental school when he was mentoring our business club, and since then he's been there through every major milestone.
