@@ -1,9 +1,9 @@
-/* Keep the break between the two phrases, even in a narrow footer column. */
+/* Wrap between phrases first, then balance the words when text is enlarged. */
 .prism-signature {
   display: flex;
   justify-content: center;
   position: relative;
-  padding: 0 1rem 1rem;
+  padding: 0 min(1rem, 5vw) 1rem;
   color: rgb(255 255 255 / 78%);
   min-width: 0;
 }
@@ -25,10 +25,11 @@
 }
 
 .prism-byline > span {
-  display: inline-flex;
-  gap: 0.3em;
-  align-items: center;
-  min-height: 1.9em;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.9;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .prism-byline i {
@@ -47,7 +48,8 @@
 }
 
 .prism-byline .prism-mark {
-  flex: none;
+  display: inline-block;
+  vertical-align: -0.36em;
   width: 1.45em;
   height: 1.45em;
   background: black url("./prism-mark.png") center / 67% auto no-repeat;
