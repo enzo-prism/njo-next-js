@@ -115,6 +115,10 @@ Important:
 - `/dentalflix` and `/phillips-event` remain public campaign/follow-up routes but are `noindex,follow` and omitted from the sitemap
 - redirect-only routes do not belong in `STATIC_SITE_PATHS`
 
+### Zoom shortcut
+
+The dynamic handler at `src/app/zoom/route.ts` serves `/zoom` as a temporary, uncached redirect. Set `ZOOM_MEETING_ID` to the 9–11 digit meeting ID in the production project only and redeploy when the room changes. Anyone following the link can see the ID. Never configure an invitation URL or passcode. Guests obtain their passcode privately. Without a valid ID, and on previews, the destination is Zoom’s meeting entry page. Check the Location header without following it into a meeting.
+
 ### Legacy route handling
 
 There are two legacy-route mechanisms:
