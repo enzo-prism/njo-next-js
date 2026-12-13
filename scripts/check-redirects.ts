@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { GET as zoomRedirect } from "@/app/zoom/route";
 import nextConfig from "../next.config";
 import { LEGACY_REDIRECTS } from "@/config/routes";
 import { APPLE_PODCASTS_EMBED_ORIGIN, CALENDLY_ASSETS_ORIGIN, CALENDLY_MESSAGE_ORIGINS, CANONICAL_PROTOCOL, PREFERRED_HOSTNAME } from "@/config/site";
@@ -52,7 +53,36 @@ assert.equal(
   null,
 );
 
+function checkZoomRedirect() {
+  const env = process.env.VERCEL_ENV;
+  const room = process.env.ZOOM_MEETING_ID;
+  try {
+    process.env.VERCEL_ENV = "production";
+    process.env.ZOOM_MEETING_ID = "12345678901";
+    const response = zoomRedirect();
+    assert.equal(response.status, 307);
+    assert.equal(response.headers.get("location"), "https://us02web.zoom.us/j/12345678901");
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+    assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+    assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/);
+
+    for (const invalid of ["", "123", "123456789012", "12345678901?pwd=example", "https://example.org"]) {
+      process.env.ZOOM_MEETING_ID = invalid;
+      assert.equal(zoomRedirect().headers.get("location"), "https://zoom.us/join");
+    }
+    process.env.VERCEL_ENV = "preview";
+    process.env.ZOOM_MEETING_ID = "12345678901";
+    assert.equal(zoomRedirect().headers.get("location"), "https://zoom.us/join");
+  } finally {
+    if (env === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = env;
+    if (room === undefined) delete process.env.ZOOM_MEETING_ID;
+    else process.env.ZOOM_MEETING_ID = room;
+  }
+}
+
 async function main() {
+  checkZoomRedirect();
   const headerRules = await nextConfig.headers?.();
   const globalHeaders = headerRules?.find((rule) => rule.source === "/:path*")?.headers ?? [];
   const headerMap = new Map(globalHeaders.map((header) => [header.key.toLowerCase(), header.value]));
