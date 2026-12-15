@@ -16,7 +16,8 @@ export type TestimonialFeature = {
 export type Testimonial = {
   quote: string;
   author: string;
-  stars: number;
+  /** Written recommendations may have no star rating. */
+  stars: number | null;
   publishedAt?: string;
   /** Date the review was received when its exact publication date is unavailable. */
   receivedAt?: string;
@@ -116,6 +117,33 @@ const sortByNewest = (
 };
 
 export const testimonials: Testimonial[] = [
+  {
+    quote: "Thank you for your help, guidance, and encouragement along the way. I truly appreciate everything you have done for me, and I will never forget it.",
+    author: "Roman S.",
+    stars: null,
+    receivedAt: "2026-12-15",
+  },
+  {
+    quote: "Michael NJO is one of the highest-level business consultants I’ve had the pleasure of working with. When it comes to buying, selling, and growing practices, very few people match his expertise. As a national broker myself, I can confidently say his integrity, abundance mindset, and commitment to creating win-win outcomes set him apart. He has my highest recommendation.",
+    author: "Elijah Desmond",
+    organization: "CEO, Dental Pitch Advisory & Brokerage",
+    stars: null,
+    receivedAt: "2026-11-02",
+  },
+  {
+    quote: "I've had the privilege of knowing and working alongside Dr. Michael Njo for more than a decade. During that time, we've collaborated on countless dental practice acquisitions, commercial real estate purchases, startups, expansions, and practice transitions. Having worked with hundreds of healthcare professionals throughout my career, I can confidently say that Dr. Michael Njo is one of the most experienced and trusted advisors in our industry.\n\nAs a healthcare lender, I've learned that financing is only one piece of a successful transaction. The most challenging part is often coordinating the many moving pieces —buyers, sellers, attorneys, CPAs, lenders, contractors, designers, escrow, and title companies—all while navigating the unexpected issues that inevitably arise. That's where experience truly separates the best from the rest.\n\nWith more than two decades of guiding dentists through the most important milestones of practice ownership—from their first acquisition to the eventual sale of a thriving practice—Dr. Michael Njo has developed an exceptional ability to anticipate challenges before they become problems. He brings a calm, organized, and strategic approach to every transaction, keeping everyone aligned and focused on the end goal. When deals become complicated, Dr. Michael Njo doesn't create chaos—he creates solutions.\n\nFrom my perspective as a healthcare lender, that level of leadership makes an enormous difference. Well-managed transactions close more efficiently, communication is clearer, clients are better informed, and everyone involved—from the buyer and seller to the lending and legal teams—has a smoother, more enjoyable experience. Those outcomes don't happen by accident; they're the result of experience, preparation, and a genuine commitment to doing what's right for the client.\n\nWhat I respect most about Dr. Michael Njo is that he never loses sight of the people behind the transaction. He understands that buying, building, expanding, or selling a practice is one of the most significant financial and personal decisions a dentist will ever make. He approaches every client relationship with integrity, professionalism, and a long-term mindset, serving as a trusted advisor rather than simply helping complete a deal.\n\nI'm proud to have worked alongside Dr. Michael Njo for so many years and have complete confidence recommending him to any dentist looking for a knowledgeable advocate and experienced guide. If Dr. Michael Njo is part of your team, you're not just gaining an advisor—you're gaining a trusted professional who understands the entire journey of practice ownership and is committed to helping you achieve the best possible outcome.",
+    author: "Jason Schneller",
+    organization: "Senior Vice President, Healthcare Lending, Provide",
+    stars: null,
+    receivedAt: "2026-11-02",
+  },
+  {
+    quote: "When it comes to practice transitions, Michael Njo is one of the best in the business. As founder of Practice Transitions Institute and author of the Dental Practice Transitions Handbook, he brings decades of hands on experience to every deal, but what sets him apart is the heart behind the expertise. Michael shows up ready to play, treats every transition like it's the only one that matters, and genuinely cares about getting the outcome right for both sides of the table. If you're a dentist facing a transition, buying, selling, or somewhere in between, you want Michael in your corner.",
+    author: "Tim McNeely",
+    organization: "Senior Vice President, Wealth Advisor",
+    stars: null,
+    receivedAt: "2026-11-02",
+  },
   // PTI Google reviews. Dates are notification receipts, not publication dates.
   {
     quote:

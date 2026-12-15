@@ -511,7 +511,13 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 28, "Community post inventory includes the two December 11 posts");
+assert.equal(communityPosts.length, 29, "Community post inventory includes the December 14 podcast");
+const nancy = communityPosts.find((post) => post.slug === "nancy-kay-coy-podcast");
+assert.ok(nancy?.showNewsSummary && nancy.image);
+assert.equal(nancy.youtubeId, "35AYmBafq7A");
+assert.equal(nancy.publishedAt, "2026-12-14");
+assert.ok(existsSync(path.join(process.cwd(), "public", nancy.image.src)));
+assert.deepEqual(nancy.links?.map(({ label }) => label), ["Watch the episode on YouTube", "LinkedIn", "Facebook", "Instagram"]);
 for (const [slug, files] of [
   ["grok-bot-shout-out-thank-you-dr-glenn-vo", ["webp", "png"]],
   ["hy-smith-loom-video", ["webp", "png"]],
@@ -1015,11 +1021,11 @@ assert.deepEqual(
   [],
   "Sold out requires a source that says the date sold out or registration closed as full",
 );
-const archiveDec3 = getPastEventYears(new Date("2026-12-03T12:00:00-08:00"));
+const archiveDec10 = getPastEventYears(new Date("2026-12-10T12:00:00-08:00"));
 assert.deepEqual(
-  archiveDec3.flatMap((year) => year.events.map((event) => event.id)),
+  archiveDec10.flatMap((year) => year.events.map((event) => event.id)),
   pastEvents.map((event) => event.id),
-  "Every listed past event is before Dec 3, 2026",
+  "Every listed past event is before Dec 10, 2026",
 );
 const archiveIds = (date: string) =>
   getPastEventYears(new Date(date)).flatMap((year) => year.events.map((event) => event.id));

@@ -14,6 +14,7 @@ type LatestReviewCardProps = {
  * (the date is intentionally omitted), linking out to the full testimonial.
  */
 export function LatestReviewCard({ testimonial, className }: LatestReviewCardProps) {
+  if (testimonial.stars === null) return null;
   return (
     <figure
       className={cn(

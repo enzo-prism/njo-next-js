@@ -1,6 +1,6 @@
 /**
  * Past events archive, mirrored from the PTI site's /events archive
- * (enzo-prism/pti `src/data/eventArchive.ts`). Dr. Njo asked in the
+ * (enzo-prism/pti `src/data/events.ts`). Dr. Njo asked in the
  * November 2, 2026 sync for sold-out banners on past events and a 2025
  * events section on both sites. Cities only, no venue or firm names.
  * `soldOut` is true only when a source says the date sold out or
@@ -26,6 +26,15 @@ export type PastEventYear = {
 const MASTERING = "Mastering Your Dental Transition Into and Out of Practice";
 
 export const pastEvents: readonly PastEvent[] = [
+  {
+    id: "insurance-untangled-2027-playbook",
+    title: "The 2027 Insurance Playbook",
+    category: "webinar",
+    dateLabel: "December 9, 2026",
+    lastDay: "2026-12-09",
+    city: "Online",
+    soldOut: false,
+  },
   {
     id: "sacramento-seminar-oct-2026",
     title: MASTERING,

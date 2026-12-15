@@ -106,14 +106,16 @@ export default function TestimonialDetailPage({ slug: requestedSlug }: Testimoni
         </CardHeader>
         <CardContent>
           <blockquote className="font-serif text-lg leading-relaxed whitespace-pre-line text-slate-700">{testimonial.quote}</blockquote>
-          <StarCount count={testimonial.stars} />
+          {testimonial.stars !== null && <StarCount count={testimonial.stars} />}
           <p className="mt-4 flex items-center gap-1 text-sm text-muted-foreground">
             <CalendarDays className="h-4 w-4" />
             {testimonial.source === "alignable"
               ? "Recommendation via Alignable"
               : testimonial.source === "google"
                 ? "Review via Google"
-                : "Verified client story"}
+                : testimonial.stars === null
+                  ? "Written testimonial"
+                  : "Verified client story"}
           </p>
         </CardContent>
       </Card>
