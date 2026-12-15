@@ -11,6 +11,11 @@ type EpisodePlayerProps = {
   alt: string;
 };
 
+// Transfer focus once when the player replaces its trigger.
+function focusPlayer(frame: HTMLIFrameElement | null) {
+  frame?.focus({ preventScroll: true });
+}
+
 // Keep the supplied artwork visible and avoid contacting YouTube until play.
 export function EpisodePlayer({ videoId, title, poster, alt }: EpisodePlayerProps) {
   const [playing, setPlaying] = useState(false);
@@ -18,6 +23,7 @@ export function EpisodePlayer({ videoId, title, poster, alt }: EpisodePlayerProp
   if (playing) {
     return (
       <iframe
+        ref={focusPlayer}
         className="block aspect-video w-full"
         src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`}
         title={title}
