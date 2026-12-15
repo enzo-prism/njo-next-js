@@ -14,6 +14,7 @@ export const bookTrailer = {
     "Dr. Njo introduces the Second Edition, carrying on Hy Smith's work, the Amazon #1 ranking, Dr. Glenn Vo's foreword, and the \"70% of collections\" myth.",
   description:
     "Dr. Michael Njo introduces Dental Practice Transitions Handbook Second Edition. He talks about carrying on Hy Smith's work, the Amazon #1 ranking, Dr. Glenn Vo's foreword, and the \"70% of collections\" myth.",
-  uploadDate: "2026-12-03",
+  // First production release of the two-cover intro (9e63718), December 7 Pacific.
+  uploadDate: "2026-12-08T04:33:04Z",
   duration: "PT2M6S",
 } as const;
