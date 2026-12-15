@@ -24,7 +24,7 @@ export function EpisodePlayer({ videoId, title, poster, alt }: EpisodePlayerProp
     return (
       <iframe
         ref={focusPlayer}
-        className="block aspect-video w-full"
+        className="block aspect-video w-full focus:outline focus:outline-4 focus:-outline-offset-4 focus:outline-blue-500"
         src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`}
         title={title}
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -37,7 +37,7 @@ export function EpisodePlayer({ videoId, title, poster, alt }: EpisodePlayerProp
   return (
     <button
       type="button"
-      className="group relative block aspect-video w-full cursor-pointer focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-blue-600"
+      className="group relative block aspect-video w-full cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-blue-600"
       aria-label={`Play ${title}`}
       onClick={() => setPlaying(true)}
     >
