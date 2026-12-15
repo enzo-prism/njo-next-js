@@ -341,7 +341,7 @@ const trailer = videoObjects[0];
 assert.ok(trailer, "The books hub must include the Second Edition VideoObject");
 assert.equal(trailer.name, "Dental Practice Transitions Handbook Second Edition");
 assert.equal(trailer.duration, "PT2M6S");
-assert.equal(trailer.uploadDate, "2026-12-03");
+assert.equal(trailer.uploadDate, "2026-12-08T04:33:04Z");
 assert.equal(
   trailer.contentUrl,
   "https://michaelnjodds.com/videos/njo-handbook-second-edition-720p.mp4",
