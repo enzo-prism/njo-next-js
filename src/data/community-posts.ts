@@ -24,6 +24,7 @@ export type CommunityPost = {
     alt: string;
     cacheVersion?: string;
   };
+  youtubeId?: string;
   embedUrl?: string;
   embedTitle?: string;
   link?: {
@@ -64,6 +65,31 @@ const nextLevelCeoPressReleaseLink = {
 };
 
 export const communityPosts: CommunityPost[] = [
+  {
+    slug: "nancy-kay-coy-podcast",
+    showNewsSummary: true,
+    title: "Nancy Kay Coy Podcast: Could Your Dental Practice Run Without You?",
+    description: "Nancy Kay Coy and Dr. Michael Njo discuss how to build a dental practice that gives its owner more freedom and holds its value.",
+    publishedAt: "2026-12-14",
+    youtubeId: "35AYmBafq7A",
+    image: {
+      src: "/media/nancy-kay-coy-podcast.jpg",
+      width: 1280,
+      height: 720,
+      alt: "Nancy Kay Coy and Dr. Michael Njo on Inside the Business, discussing whether a dental practice can run without its owner.",
+      caption: "Inside the Business with Nancy Kay Coy and Dr. Michael Njo",
+    },
+    links: [
+      { href: "https://www.youtube.com/watch?v=35AYmBafq7A", label: "Watch the episode on YouTube" },
+      { href: "https://www.linkedin.com/feed/update/urn:li:activity:7538279530529042432/", label: "LinkedIn" },
+      { href: "https://www.facebook.com/photo/?fbid=122159972025179596&set=a.122119981017179596", label: "Facebook" },
+      { href: "https://www.instagram.com/njodentalstrategies/p/Dg8zCtURBsu/", label: "Instagram" },
+    ],
+    body: [
+      "So much fun chatting with Nancy Kay Coy on a topic that's so important for a practice owner's well-being: could your dental practice run without you?",
+      "We talked about building value, freedom, and a future you can step into when you're ready.",
+    ],
+  },
   {
     slug: "grok-bot-shout-out-thank-you-dr-glenn-vo",
     showNewsSummary: true,

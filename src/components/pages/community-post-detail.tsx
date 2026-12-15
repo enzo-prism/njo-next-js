@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EpisodePlayer } from "@/components/episode-player";
 import { CalendarDays } from "lucide-react";
 import { CommunityPostGraphic } from "@/components/community-post-graphic";
 import { withIrReplaceableTitle } from "@/components/irreplaceable-book-title";
@@ -72,6 +73,10 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
                 />
               </figure>
             ))}
+          </div>
+        ) : post.youtubeId && post.image ? (
+          <div className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
+            <EpisodePlayer videoId={post.youtubeId} title={post.title} poster={post.image.src} alt={post.image.alt} />
           </div>
         ) : post.image ? (
           <figure className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">

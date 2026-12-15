@@ -44,7 +44,11 @@ export function TestimonialListCard({ testimonial, withLink = true, className }:
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <Rating value={testimonial.stars} />
+        {testimonial.stars === null ? (
+          <span className="text-sm font-medium text-brand">Written testimonial</span>
+        ) : (
+          <Rating value={testimonial.stars} />
+        )}
         {testimonial.source ? <SourceBadge source={testimonial.source} /> : null}
       </div>
 

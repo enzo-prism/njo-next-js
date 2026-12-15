@@ -161,7 +161,13 @@ for (const [slug, receivedAt, length] of [
   assert.equal(review.photo, undefined);
   assert.equal(review.quote.length, length, `Check for a truncated review: ${slug}`);
 }
-assert.equal(testimonialPages[0].slug, "kevin-gremillion");
+assert.equal(testimonialPages[0].slug, "roman-s");
+for (const slug of ["roman-s", "elijah-desmond", "jason-schneller", "tim-mcneely"]) {
+  const letter = testimonialPages.find((entry) => entry.slug === slug);
+  assert.ok(letter?.receivedAt);
+  assert.equal(letter.stars, null);
+  assert.equal(letter.source, undefined);
+}
 assert.equal(getLatestFiveStarTestimonial()?.slug, "kevin-gremillion");
 
 const tanya = testimonialPages.find((testimonial) => testimonial.author === "Tanya Harris");
