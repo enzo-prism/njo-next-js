@@ -1,6 +1,15 @@
 export type ProfileTab = "overview" | "news";
 
 const newsSectionIds = new Set([
+  // The Reinvention hash opens the film on Overview.
+  "tony-choi-practice-sale",
+  "practice-ownership-in-the-classroom",
+  "dugoni-business-club-leaders",
+  "dugoni-friends-and-classmates",
+  "board-service-and-dental-innovation",
+  "backstage-friends-and-partners",
+  "practice-milestones-and-teamwork",
+  "when-clients-become-friends",
   "insurance-playbook-webinar-reminder",
   "handbook-70-percent-of-collections",
   "finverified-advisory-board",

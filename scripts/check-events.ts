@@ -513,6 +513,10 @@ assert.equal(
 );
 assert.equal(communityPosts.length, 39, "Community inventory includes seven photo stories, Tony Choi and Reinvention");
 {
+  for (const post of communityPosts.filter((post) => post.moments?.length || post.slug === "tony-choi-practice-sale")) {
+    assert.equal(resolveProfileTab("", `#${post.slug}`), "news", post.slug);
+  }
+  assert.equal(resolveProfileTab("", "#reinvention"), "overview", "Open the film on Overview");
   const entries = communityPosts.flatMap((post) => post.moments ?? []);
   assert.equal(entries.length, 20);
   assert.equal(new Set(entries.map((item) => item.id)).size, 20);
