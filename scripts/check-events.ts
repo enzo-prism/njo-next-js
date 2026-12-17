@@ -511,7 +511,24 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 30, "Community post inventory includes the December 16 #1 Best Seller Book post");
+assert.equal(communityPosts.length, 39, "Community inventory includes seven photo stories, Tony Choi and Reinvention");
+{
+  const entries = communityPosts.flatMap((post) => post.moments ?? []);
+  assert.equal(entries.length, 20);
+  assert.equal(new Set(entries.map((item) => item.id)).size, 20);
+  for (const item of entries) {
+    assert.ok(item.text && item.alt && existsSync(path.join("public", item.src)), item.id);
+  }
+  const film = renderCommunityPost("reinvention");
+  for (const ext of ["mp4", "vtt", "webp"]) {
+    const file = "/media/stories/reinvention." + ext;
+    assert.ok(film.includes(file) && existsSync(path.join("public", file)), file);
+  }
+  const testimonial = renderCommunityPost("tony-choi-practice-sale");
+  for (const item of ["Tony Choi", "Dg-2IAmRs6z", "7538643969971269632", "pfbid02SZKeruTup", "tony-choi.png"]) {
+    assert.ok(testimonial.includes(item), item);
+  }
+}
 {
   const post = communityPosts.find((candidate) => candidate.slug === "best-seller-book");
   assert.ok(post, "best-seller-book post must exist");

@@ -1,3 +1,5 @@
+import { PhotoStory } from "@/components/PhotoStory";
+import { ReinventionFilm } from "@/components/ReinventionFilm";
 import Link from "next/link";
 import { EpisodePlayer } from "@/components/episode-player";
 import { CalendarDays } from "lucide-react";
@@ -39,7 +41,11 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
           </p>
         </header>
 
-        {post.imageLayout === "stacked-hero" && post.images?.length ? (
+        {post.moments ? (
+          <PhotoStory moments={post.moments} />
+        ) : post.slug === "reinvention" ? (
+          <ReinventionFilm />
+        ) : post.imageLayout === "stacked-hero" && post.images?.length ? (
           <div className="space-y-5">
             {post.images.map((image, index) => (
               <figure
@@ -102,7 +108,7 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
           </div>
         ) : null}
 
-        <Card className="border-border/80 bg-background">
+        {!post.moments && <Card className="border-border/80 bg-background">
           <CardContent className="space-y-5 p-6 text-lg leading-relaxed text-slate-700 md:p-8">
             {post.body.map((paragraph) => (
               <p key={paragraph} className="max-w-[54ch] break-words [overflow-wrap:anywhere]">
@@ -122,7 +128,7 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
               </p>
             ))}
           </CardContent>
-        </Card>
+        </Card>}
 
         <div className="flex flex-wrap gap-3">
           {matchingEvent?.registrationUrl ? (

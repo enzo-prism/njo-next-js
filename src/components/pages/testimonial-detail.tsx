@@ -1,3 +1,4 @@
+import { TonyChoiStory } from "@/components/TonyChoiStory";
 import Link from "next/link";
 import { CalendarDays, ArrowLeft, ArrowRight, CheckCircle2, FileText, Home, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -106,6 +107,7 @@ export default function TestimonialDetailPage({ slug: requestedSlug }: Testimoni
         </CardHeader>
         <CardContent>
           <blockquote className="font-serif text-lg leading-relaxed whitespace-pre-line text-slate-700">{testimonial.quote}</blockquote>
+          {testimonial.slug === "tony-choi" && <TonyChoiStory />}
           {testimonial.stars !== null && <StarCount count={testimonial.stars} />}
           <p className="mt-4 flex items-center gap-1 text-sm text-muted-foreground">
             <CalendarDays className="h-4 w-4" />
