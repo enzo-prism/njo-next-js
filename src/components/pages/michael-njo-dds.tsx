@@ -4,6 +4,7 @@ import { EventRelatedLinks } from "@/components/events/event-related-links";
 import { AuthorityResources } from "@/components/authority-resources";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { ReinventionFilm } from "@/components/ReinventionFilm";
 import Link from "next/link";
 import {
   CalendarDays,
@@ -277,6 +278,17 @@ export default function MichaelNjoDDS({
                 </div>
               </div>
             </div>
+
+            <section id="reinvention" aria-labelledby="reinvention-title" className="mx-auto grid max-w-5xl scroll-mt-28 items-center gap-6 px-4 py-10 md:grid-cols-5 md:gap-10">
+              <div className="space-y-3 md:col-span-2">
+                <h2 id="reinvention-title" className="text-3xl font-semibold tracking-tight">Reinvention</h2>
+                <p className="leading-relaxed text-slate-600">After a neck injury changed his plans, Dr. Njo returned to teaching. In this short film, he tells how calls from fellow dentists led him to consulting.</p>
+                <Link href="/blog/reinvention" className="inline-block text-sm font-medium underline underline-offset-4">Read the story behind the film</Link>
+              </div>
+              <div className="md:col-span-3">
+                <ReinventionFilm />
+              </div>
+            </section>
 
             <div className={`${panel} space-y-4`}>
               <h2 className="font-serif text-xl font-semibold">

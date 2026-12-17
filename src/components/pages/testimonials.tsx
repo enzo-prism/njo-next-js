@@ -48,6 +48,11 @@ export default function TestimonialsPage() {
           title="Testimonials for Dr. Michael Njo"
           description="Real-world stories from dentists and healthcare professionals who partnered with Dr. Njo for transitions, growth, and leadership support."
         />
+        <p className="mt-4 text-center text-sm font-medium">
+          <Link className="underline underline-offset-4" href="/blog/tony-choi-practice-sale">
+            Tony Choi’s story · From the seminar to a practice sale
+          </Link>
+        </p>
         <div className="mt-6 rounded-2xl border border-border/70 bg-card p-5 text-sm leading-relaxed text-muted-foreground shadow-sm">
           <p>
             These stories span Dr. Njo&apos;s personal consulting, coaching, teaching,

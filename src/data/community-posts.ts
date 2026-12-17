@@ -1,3 +1,5 @@
+import { communityStories } from "./community-stories";
+import type { PhotoMoment } from "@/components/PhotoStory";
 export type CommunityPostImage = {
   src: string;
   fallbackSrc?: string;
@@ -24,6 +26,7 @@ export type CommunityPost = {
     alt: string;
     cacheVersion?: string;
   };
+  moments?: PhotoMoment[];
   youtubeId?: string;
   embedUrl?: string;
   embedTitle?: string;
@@ -65,6 +68,7 @@ const nextLevelCeoPressReleaseLink = {
 };
 
 export const communityPosts: CommunityPost[] = [
+  ...communityStories,
   {
     slug: "best-seller-book",
     showNewsSummary: true,
