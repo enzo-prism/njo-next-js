@@ -7,6 +7,7 @@ const newsSectionIds = new Set([
   "dugoni-school-lunch-and-learn",
   "smcds-associate-workshop",
   "teaching-dental-practice-transitions",
+  "best-seller-book",
   "grok-bot-shout-out-thank-you-dr-glenn-vo",
   "hy-smith-loom-video",
   "tpds-2027-leadership-council",
