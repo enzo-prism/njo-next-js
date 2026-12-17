@@ -511,7 +511,26 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 29, "Community post inventory includes the December 14 podcast");
+assert.equal(communityPosts.length, 30, "Community post inventory includes the December 16 #1 Best Seller Book post");
+{
+  const post = communityPosts.find((candidate) => candidate.slug === "best-seller-book");
+  assert.ok(post, "best-seller-book post must exist");
+  assert.equal(post?.title, "#1 Best Seller Book");
+  assert.equal(post?.publishedAt, "2026-12-16");
+  assert.equal(post?.showNewsSummary, true, "best-seller-book must be listed on the profile News tab");
+  for (const ext of ["webp", "png"]) {
+    assert.ok(existsSync(path.join(process.cwd(), "public/media/best-seller-book." + ext)), "best-seller-book " + ext + " must exist");
+  }
+  for (const href of [
+    "https://www.amazon.com/dp/B0HRL1C1LZ",
+    "https://www.facebook.com/permalink.php?story_fbid=pfbid02eHhfAm6wQZafvc77QxuwACRkQ9AhyqVUAWLDT9bdtVRX2wG7u6Thr3HbqREeGrNnl&id=61585387898445",
+    "https://www.instagram.com/njodentalstrategies/p/DhBbYV1pPdo/",
+    "https://www.linkedin.com/feed/update/urn:li:share:7539005232354181126/",
+  ]) {
+    assert.ok(post?.links?.some((link) => link.href === href), "best-seller-book links " + href);
+  }
+  assert.ok(post?.body.join(" ").includes("made the #1 Best Seller in Dentistry on Amazon Kindle"));
+}
 const nancy = communityPosts.find((post) => post.slug === "nancy-kay-coy-podcast");
 assert.ok(nancy?.showNewsSummary && nancy.image);
 assert.equal(nancy.youtubeId, "35AYmBafq7A");
