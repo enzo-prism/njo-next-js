@@ -640,6 +640,11 @@ export const communityPosts: CommunityPost[] = [
       alt: "Dr. Michael Njo and Dr. Diana Fat standing in her Sacramento dental office, with a graphic announcing her appointment to the University of the Pacific Board of Regents.",
       caption: "Congratulations to Dr. Diana Fat on her appointment to the University of the Pacific Board of Regents.",
     },
+    links: [
+      { href: "https://www.facebook.com/photo/?fbid=122160320649179596&set=a.122119981017179596", label: "Facebook" },
+      { href: "https://www.instagram.com/njodentalstrategies/p/DhGlf2ytG5O/", label: "Instagram" },
+      { href: "https://www.linkedin.com/feed/update/urn:li:activity:7539367463000621056/", label: "LinkedIn" },
+    ],
     body: [
       "I am so proud to congratulate my longtime client of more than 20 years, Dr. Diana Fat, a distinguished Sacramento prosthodontist, on her appointment to the University of the Pacific Board of Regents.",
       "Diana continues to make a meaningful difference in dentistry, in her community, and now for our alma mater. Congratulations, Diana—this honor is so well deserved!",
