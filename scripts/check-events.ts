@@ -513,6 +513,20 @@ assert.equal(
 );
 assert.equal(communityPosts.length, 39, "Community inventory includes seven photo stories, Tony Choi and Reinvention");
 {
+  const post = communityPosts.find((candidate) => candidate.slug === "diana-fat-board-of-regents");
+  assert.ok(post, "diana-fat-board-of-regents post must exist");
+  assert.equal(post?.publishedAt, "2026-08-28");
+  assert.equal(post?.image?.src, "/media/diana-fat-board-of-regents.webp");
+  for (const href of [
+    "https://www.facebook.com/photo/?fbid=122160320649179596&set=a.122119981017179596",
+    "https://www.instagram.com/njodentalstrategies/p/DhGlf2ytG5O/",
+    "https://www.linkedin.com/feed/update/urn:li:activity:7539367463000621056/",
+  ]) {
+    assert.ok(post?.links?.some((link) => link.href === href), "diana-fat-board-of-regents links the December 18 social post: " + href);
+  }
+  assert.ok(post?.body.join(" ").includes("Congratulations, Diana—this honor is so well deserved!"));
+}
+{
   for (const post of communityPosts.filter((post) => post.moments?.length || post.slug === "tony-choi-practice-sale")) {
     assert.equal(resolveProfileTab("", `#${post.slug}`), "news", post.slug);
   }
