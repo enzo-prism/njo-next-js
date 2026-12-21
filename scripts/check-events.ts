@@ -511,7 +511,20 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 39, "Community inventory includes seven photo stories, Tony Choi and Reinvention");
+assert.equal(communityPosts.length, 40, "Community inventory includes the Dental Entrepreneur Fest panel announcement");
+{
+  const post = communityPosts.find((item) => item.slug === "dental-entrepreneur-fest-2027-panelist");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.publishedAt, "2026-12-21");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  const festival = eventPrograms.filter((item) => item.slug === "dental-entrepreneur-fest-2027");
+  assert.equal(festival.length, 1);
+  assert.ok(festival[0].relatedLinks?.some((link) => link.href === buildCommunityPostPath(post.slug)));
+  for (const id of ["dentalentrepreneurfest.com", "pfbid02mEafpHSL", "DhOTxtpPYGu", "7540818627487473665"]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href.includes(id)), id);
+  }
+}
 {
   const post = communityPosts.find((candidate) => candidate.slug === "diana-fat-board-of-regents");
   assert.ok(post, "diana-fat-board-of-regents post must exist");
