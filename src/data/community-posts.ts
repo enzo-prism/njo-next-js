@@ -68,6 +68,43 @@ const nextLevelCeoPressReleaseLink = {
 };
 
 export const communityPosts: CommunityPost[] = [
+  {
+    slug: "dental-entrepreneur-fest-2027-panelist",
+    showNewsSummary: true,
+    title: "Dental Entrepreneur Fest 2027 — Panelist Announcement",
+    description: "Dr. Michael Njo will join the Dental Entrepreneur Fest panel on Saturday, January 16, 2027, at the Renaissance Orlando at SeaWorld.",
+    publishedAt: "2026-12-21",
+    image: {
+      src: "/media/dental-entrepreneur-fest-2027-panelist.webp",
+      width: 1254,
+      height: 1254,
+      alt: "Dr. Michael Njo, DDS, on the Dental Entrepreneur Fest 2027 panelist flyer with a QR code for the January 16–17 event in Orlando.",
+      caption: "Dr. Michael Njo joins the January 16 panel at Dental Entrepreneur Fest 2027.",
+    },
+    links: [
+      {
+        href: "https://dentalentrepreneurfest.com/",
+        label: "View the festival program and registration",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02mEafpHSLstJPjKAjwjR1NrBhY43caS3m8WtuKFYUBeGgtvPUNwSM9Dy68dCSQaBXl&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/DhOTxtpPYGu/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7540818627487473665/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "Honored to be joining the panel at Dental Entrepreneur Fest 2027 in Orlando!",
+      "On Saturday, January 16, 2027, I'll be at the Renaissance Orlando at SeaWorld alongside practice owners, coaches, consultants, speakers, creators, and dental industry builders to connect, exchange real-world ideas, and talk about what it takes to grow a practice, business, and impact in dentistry.",
+      "If you're heading to Orlando—or thinking about joining us—scan the QR code on the flyer or visit DentalEntrepreneurFest.com. I'd love to see you there and connect in person!",
+    ],
+  },
   ...communityStories,
   {
     slug: "best-seller-book",
