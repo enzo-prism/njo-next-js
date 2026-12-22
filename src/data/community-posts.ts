@@ -498,9 +498,9 @@ export const communityPosts: CommunityPost[] = [
       "Dr. Michael Njo appears on Next Level CEO, the educational series hosted by Daymond John, discussing practice value, financial sustainability, and ownership transitions.",
     publishedAt: "2026-12-01",
     image: {
-      src: "/dr-njo-headshot.webp",
-      width: 383,
-      height: 460,
+      src: "/dr-njo-headshot-2026.webp",
+      width: 766,
+      height: 920,
       alt: "Dr. Michael Njo, DDS, professional headshot.",
       caption: "Dr. Michael Njo, DDS.",
     },

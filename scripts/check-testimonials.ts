@@ -162,6 +162,8 @@ for (const [slug, receivedAt, length] of [
   assert.equal(review.quote.length, length, `Check for a truncated review: ${slug}`);
 }
 assert.equal(testimonialPages[0].slug, "roman-s");
+assert.equal(testimonialPages[0].quote.length, 881, "Roman's December 15 letter must be posted in full");
+assert.ok(testimonialPages[0].quote.startsWith("Good morning Michael,\n\n") && testimonialPages[0].quote.endsWith("Warmly,\nRoman"));
 for (const slug of ["roman-s", "elijah-desmond", "jason-schneller", "tim-mcneely"]) {
   const letter = testimonialPages.find((entry) => entry.slug === slug);
   assert.ok(letter?.receivedAt);

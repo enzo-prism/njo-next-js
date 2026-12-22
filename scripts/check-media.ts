@@ -365,6 +365,8 @@ async function main() {
     "videos/njo-handbook-second-edition-poster.webp",
     "videos/njo-handbook-second-edition-poster.jpg",
     "videos/njo-handbook-second-edition.vtt",
+    "videos/second-edition-book-trailer.mp4",
+    "videos/second-edition-book-trailer-poster.webp",
   ];
   for (const relativePath of secondEditionVideoFiles) {
     try {
@@ -398,12 +400,20 @@ async function main() {
     errors.push("The books hub must use a native self-hosted <video>, not a Loom iframe.");
   }
   if (
+    !booksSource.includes('id="second-edition-trailer"') ||
+    booksSource.indexOf('id="second-edition-trailer"') < booksSource.indexOf('id="book-trailer"') ||
+    !bookTrailerSource.includes("second-edition-book-trailer.mp4") ||
+    !bookTrailerSource.includes("second-edition-book-trailer-poster.webp")
+  ) {
+    errors.push("The books hub must play the recut Second Edition trailer after the personal video.");
+  }
+  if (
     booksSource.includes("shortBookTrailer") ||
     booksSource.includes("book-trailer-short") ||
     bookTrailerSource.includes("shortBookTrailer") ||
     bookTrailerSource.includes("dental-practice-transitions-handbook-trailer")
   ) {
-    errors.push("The 31s trailer player and its data must stay removed from /books.");
+    errors.push("The original cut of the 31s trailer must stay removed from /books; use secondEditionTrailer.");
   }
   for (const leftover of [
     "videos/dental-practice-transitions-handbook-trailer.mp4",
