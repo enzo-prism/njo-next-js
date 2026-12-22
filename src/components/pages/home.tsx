@@ -177,7 +177,7 @@ export default function Home({
               <span className="relative h-12 w-12 shrink-0">
                 <span className="relative block h-12 w-12 overflow-hidden rounded-full border border-border shadow-sm">
                   <Image
-                    src="/dr-njo-headshot.webp"
+                    src="/dr-njo-headshot-2026.webp"
                     alt="Michael Njo, DDS — professional headshot"
                     fill
                     sizes="48px"

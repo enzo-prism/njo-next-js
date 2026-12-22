@@ -712,11 +712,11 @@ const nextLevelCeoPost = communityPosts.find((post) => post.slug === "dr-michael
 assert.ok(nextLevelCeoPost, "Next Level CEO TV news post must exist");
 assert.equal(nextLevelCeoPost?.publishedAt, "2026-12-01");
 assert.equal(nextLevelCeoPost?.title, "Dr. Michael Njo Featured on Next Level CEO TV");
-assert.equal(nextLevelCeoPost?.image?.src, "/dr-njo-headshot.webp");
-assert.equal(nextLevelCeoPost?.image?.width, 383);
-assert.equal(nextLevelCeoPost?.image?.height, 460);
+assert.equal(nextLevelCeoPost?.image?.src, "/dr-njo-headshot-2026.webp");
+assert.equal(nextLevelCeoPost?.image?.width, 766);
+assert.equal(nextLevelCeoPost?.image?.height, 920);
 assert.equal(
-  existsSync(path.join(process.cwd(), "public/dr-njo-headshot.webp")),
+  existsSync(path.join(process.cwd(), "public/dr-njo-headshot-2026.webp")),
   true,
 );
 assert.equal(nextLevelCeoPost?.link?.href, "https://cast.insidesuccesstv.com/michael-njo");

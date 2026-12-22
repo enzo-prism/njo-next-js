@@ -336,7 +336,7 @@ assert.equal(kindleExample!.url, "https://www.amazon.com/dp/B0HRL1C1LZ");
 assert.ok(!("isbn" in kindleExample!), "Kindle workExample has an ASIN, not an ISBN");
 assert.ok(String(secondEdition.award).startsWith("#1 Best Seller in Dentistry"), "The verified bestseller milestone belongs on the Book");
 const videoObjects = collectVideoObjects(booksGraph);
-assert.equal(videoObjects.length, 1, "The books hub must carry exactly one VideoObject (the personal video, not the 31s trailer)");
+assert.equal(videoObjects.length, 1, "The books hub must carry exactly one VideoObject (the personal video, not the short trailer)");
 const trailer = videoObjects[0];
 assert.ok(trailer, "The books hub must include the Second Edition VideoObject");
 assert.equal(trailer.name, "Dental Practice Transitions Handbook Second Edition");
