@@ -345,10 +345,14 @@ assert.equal(
   "San Francisco, CA",
 );
 assert.equal(sanFrancisco2027?.endDateTime, "2027-07-30T15:00:00-07:00");
-assert.equal(
-  communityPosts.some((post) => /july 30, 2027|october 15, 2027/i.test(`${post.slug} ${post.title} ${post.body.join(" ")}`)),
-  false,
-  "2027 calendar dates must not become news/community posts",
+// Dr. Njo's December 22, 2026 PTI 2027 Seminar Series announcement is the one
+// requested post that names the 2027 seminar dates; calendar additions alone still must not.
+assert.deepEqual(
+  communityPosts
+    .filter((post) => /july 30, 2027|october 15, 2027/i.test(`${post.slug} ${post.title} ${post.body.join(" ")}`))
+    .map((post) => post.slug),
+  ["pti-2027-seminar-series"],
+  "2027 calendar dates must not become news/community posts, except Dr. Njo's December 22 seminar series announcement",
 );
 
 const fortyOverFortyPost = communityPosts.find((post) => post.slug === "dental-lifestyles-40-over-40-2026");
@@ -511,7 +515,32 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 40, "Community inventory includes the Dental Entrepreneur Fest panel announcement");
+assert.equal(communityPosts.length, 41, "Community inventory includes the PTI 2027 Seminar Series announcement");
+{
+  const post = communityPosts.find((item) => item.slug === "pti-2027-seminar-series");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.publishedAt, "2026-12-22");
+  assert.equal(post.title, "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  const text = post.body.join("\n");
+  for (const fragment of [
+    "Anaheim — March 12, 2027",
+    "San Francisco — July 30, 2027",
+    "Sacramento — October 15, 2027",
+    "$247 for the first participant ($150 off the regular $397)",
+    "$197 for each additional attendee",
+    "Offer ends December 31, 2026.",
+  ]) {
+    assert.ok(text.includes(fragment), fragment);
+  }
+  const seminarProgram = eventPrograms.filter((item) => item.slug === "mastering-your-dental-transition");
+  assert.equal(seminarProgram.length, 1);
+  assert.ok(seminarProgram[0].relatedLinks?.some((link) => link.href === buildCommunityPostPath(post.slug)));
+  for (const id of ["pfbid0FjUhW79ecZWPXxLGi9gcntS3ADXCVpxdTTAZhHpRaNHL6zoczv5sC4zyiTu1kMvSl", "DhQ4NPXNbqi", "7541180120640843779"]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href.includes(id)), id);
+  }
+}
 {
   const post = communityPosts.find((item) => item.slug === "dental-entrepreneur-fest-2027-panelist");
   assert.ok(post?.showNewsSummary && post.image);
