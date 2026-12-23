@@ -2,6 +2,7 @@ export type ProfileTab = "overview" | "news";
 
 const newsSectionIds = new Set([
   // The Reinvention hash opens the film on Overview.
+  "backstage-business-spotlight-dec-23",
   "dental-entrepreneur-fest-2027-panelist",
   "tony-choi-practice-sale",
   "practice-ownership-in-the-classroom",
