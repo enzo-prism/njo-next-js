@@ -511,7 +511,26 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 40, "Community inventory includes the Dental Entrepreneur Fest panel announcement");
+assert.equal(communityPosts.length, 41, "Community inventory includes the December 23 Backstage Business Spotlight post");
+{
+  const post = communityPosts.find((item) => item.slug === "backstage-business-spotlight-dec-23");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.title, "Backstage Business Spotlight");
+  assert.equal(post.publishedAt, "2026-12-23");
+  assert.equal(post.image.src, "/media/backstage-business-spotlight-dec-23.webp");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  assert.deepEqual(post.body, [
+    "Honored to be featured in the Backstage Business Spotlight.",
+    "Through Dental Strategies, I help dentists confidently navigate buying, selling, and transitioning practice ownership—practice valuations, succession planning, exit strategy, acquisitions, sales, and buy-in or buy-out guidance.",
+    "Grateful to The Backstage Pass for the spotlight. You can learn more at backstagedentistry.com.",
+  ]);
+  for (const id of ["pfbid02KMvfZtuPq7ehF3PsMhTAYDXmG9Ywws9wwU8bHRhEtA5og5moqPaANbQGQymDmpQfl", "DhTcYxEx3RY", "7541543183013433344"]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href.includes(id)), id);
+  }
+  assert.ok(communityPosts.some((item) => item.slug === "backstage-business-spotlight-michael-njo"), "September 21 Backstage spotlight article stays separate");
+  assert.ok(!eventPrograms.some((item) => item.slug === post.slug), "December 23 Backstage spotlight is news only and must not become an event listing");
+}
 {
   const post = communityPosts.find((item) => item.slug === "dental-entrepreneur-fest-2027-panelist");
   assert.ok(post?.showNewsSummary && post.image);

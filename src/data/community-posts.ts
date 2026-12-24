@@ -69,6 +69,39 @@ const nextLevelCeoPressReleaseLink = {
 
 export const communityPosts: CommunityPost[] = [
   {
+    slug: "backstage-business-spotlight-dec-23",
+    showNewsSummary: true,
+    title: "Backstage Business Spotlight",
+    description: "Honored to be featured in the Backstage Business Spotlight.",
+    publishedAt: "2026-12-23",
+    image: {
+      src: "/media/backstage-business-spotlight-dec-23.webp",
+      width: 1080,
+      height: 1350,
+      alt: "The Backstage Pass Backstage Business Spotlight card for Michael Njo, Dental Practice Transition Expert, Practice Transitions Institute, backstagedentistry.com.",
+      caption: "Backstage Business Spotlight featuring Michael Njo of Dental Strategies.",
+    },
+    links: [
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02KMvfZtuPq7ehF3PsMhTAYDXmG9Ywws9wwU8bHRhEtA5og5moqPaANbQGQymDmpQfl&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/njodentalstrategies/p/DhTcYxEx3RY/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7541543183013433344/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "Honored to be featured in the Backstage Business Spotlight.",
+      "Through Dental Strategies, I help dentists confidently navigate buying, selling, and transitioning practice ownership—practice valuations, succession planning, exit strategy, acquisitions, sales, and buy-in or buy-out guidance.",
+      "Grateful to The Backstage Pass for the spotlight. You can learn more at backstagedentistry.com.",
+    ],
+  },
+  {
     slug: "dental-entrepreneur-fest-2027-panelist",
     showNewsSummary: true,
     title: "Dental Entrepreneur Fest 2027 — Panelist Announcement",
