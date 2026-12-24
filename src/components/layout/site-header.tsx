@@ -50,15 +50,15 @@ export default function SiteHeader() {
   const pathname = usePathname() || "/";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <Container className="flex items-center justify-between gap-3 py-3">
         <Link href="/" className="group flex items-center gap-2.5">
           <span className="relative shrink-0">
             <Image
-              src="/favicon-32x32.png"
+              src="/brand-mark.png"
               alt=""
-              width={32}
-              height={32}
+              width={36}
+              height={36}
               className="h-9 w-9 shrink-0 object-contain"
               priority
             />
@@ -114,7 +114,7 @@ export default function SiteHeader() {
             </Button>
           </SheetTrigger>
           <SheetContent className="w-[85%] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:max-w-sm">
-            <SheetTitle className="mb-1 pr-12 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <SheetTitle className="mb-4 pr-12 font-sans text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               Navigation
             </SheetTitle>
             <SheetDescription className="sr-only">
@@ -153,7 +153,7 @@ export default function SiteHeader() {
               <Button asChild variant="outline" className="h-auto w-full whitespace-normal py-2 text-center leading-snug">
                 <a href={`mailto:${CONTACT_EMAIL}`}>
                   <Mail className="h-4 w-4" />
-                  <span className="min-w-0 break-all">Email: {CONTACT_EMAIL}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>
                 </a>
               </Button>
               <Button asChild variant="outline" className="h-auto w-full whitespace-normal py-2 text-center leading-snug">

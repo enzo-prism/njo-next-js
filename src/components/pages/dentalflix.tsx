@@ -70,7 +70,7 @@ export default function DentalflixPage() {
                 key={step}
                 className="flex items-start gap-3 rounded-lg border border-border bg-background px-4 py-3"
               >
-                <Badge>{index + 1}</Badge>
+                <Badge className="h-6 w-6 shrink-0 justify-center px-0 tabular-nums">{index + 1}</Badge>
                 <p className="text-sm text-muted-foreground">{step}</p>
               </div>
             ))}

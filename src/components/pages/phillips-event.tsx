@@ -155,7 +155,7 @@ export default function PhillipsEvent() {
   return (
     <Container className="space-y-8 py-10 sm:py-14">
       <section className="mx-auto max-w-3xl space-y-3 text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Phillips event follow-up</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Phillips event follow-up</p>
         <h1 className="text-balance text-4xl font-semibold">Continue the conversation with Dr. Michael Njo</h1>
         <p className="text-pretty text-muted-foreground">
           For attendees of a Phillips-supported presentation and dental professionals exploring practice growth,
@@ -294,10 +294,10 @@ export default function PhillipsEvent() {
                       <legend className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                         Services you&apos;re interested in
                       </legend>
-                      <FormDescription id="phillips-services-description">
+                      <FormDescription id="phillips-services-description" className="mt-2">
                         Select the services that align with your priorities.
                       </FormDescription>
-                      <div className="grid gap-2 sm:grid-cols-2 pt-1">
+                      <div className="mt-3 grid gap-2 sm:grid-cols-2">
                         {serviceInterestOptions.map((svc) => {
                           const checked =
                             form.watch("services").includes(svc);
@@ -338,7 +338,7 @@ export default function PhillipsEvent() {
                           );
                         })}
                       </div>
-                      <FormMessage id="phillips-services-error" />
+                      <FormMessage className="mt-3" id="phillips-services-error" />
                       </fieldset>
                     </FormItem>
                   )}

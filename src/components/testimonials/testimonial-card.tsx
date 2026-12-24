@@ -29,7 +29,7 @@ const sourceLabels: Record<TestimonialSource, string> = {
 
 export function SourceBadge({ source }: { source: TestimonialSource }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-violet-700">
+    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-violet-700">
       via {sourceLabels[source]}
     </span>
   );
@@ -43,7 +43,7 @@ export function TestimonialListCard({ testimonial, withLink = true, className }:
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         {testimonial.stars === null ? (
           <span className="text-sm font-medium text-brand">Written testimonial</span>
         ) : (

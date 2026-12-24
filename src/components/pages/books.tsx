@@ -291,7 +291,7 @@ export default function BooksPage() {
           description="Dr. Njo also contributes to multi-author guides for practice owners and recommends selected books from his professional network."
         />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <div className="flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-6 shadow-sm">
+          <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-border/70 bg-card p-6 shadow-sm">
             <div className="flex items-start gap-4">
               <div className="w-20 shrink-0 overflow-hidden rounded-lg border border-border/70">
                 <Image
@@ -333,7 +333,7 @@ export default function BooksPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-6 shadow-sm">
+          <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-border/70 bg-card p-6 shadow-sm">
             <div className="space-y-1">
               <Badge variant="outline">Recommended by Dr. Njo</Badge>
               <h3 className="font-serif text-lg font-semibold text-foreground">

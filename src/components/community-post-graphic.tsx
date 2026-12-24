@@ -13,7 +13,7 @@ export function CommunityPostGraphic({ image, priority = false, sizes, className
 
   if (image.fallbackSrc) {
     return (
-      <picture>
+      <picture className="block">
         <source srcSet={image.src} type="image/webp" />
         <img
           src={image.fallbackSrc}

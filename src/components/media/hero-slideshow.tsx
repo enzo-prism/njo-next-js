@@ -190,14 +190,14 @@ export function HeroSlideshow({
         ) : null}
       </div>
 
-      <div className="border-t border-white/10 bg-slate-950 px-5 py-3 sm:px-6">
+      <div className="border-t border-white/10 bg-slate-950 px-2.5 py-3 min-[375px]:px-5 sm:px-6">
         <p ref={liveRegionRef} className="sr-only" aria-live="polite">
           {active.alt}
         </p>
 
         {slides.length > 1 ? (
           <div
-            className="flex items-center gap-1"
+            className="flex items-center min-[375px]:gap-1"
             aria-label="Select slide"
           >
             {slides.map((slide, i) => {

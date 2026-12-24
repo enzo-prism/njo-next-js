@@ -28,18 +28,18 @@ export default function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-auto bg-ink text-slate-300">
+    <footer className="relative mt-auto bg-ink pb-[var(--analytics-consent-space,0px)] text-slate-300">
       <FooterGreeting />
       <Container className="py-14">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-md space-y-4">
             <div className="flex items-center gap-2.5">
               <Image
-                src="/favicon-32x32.png"
+                src="/brand-mark.png"
                 alt=""
-                width={32}
-                height={32}
-                className="h-9 w-9 shrink-0 object-contain"
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0 rounded-lg bg-white object-contain"
               />
               <span className="flex flex-col leading-tight">
                 <span className="font-serif text-[15px] font-semibold text-white">Michael Njo, DDS</span>
@@ -61,9 +61,9 @@ export default function SiteFooter() {
                   data-analytics-event="contact_click"
                   data-analytics-label="Footer contact"
                 >
-                  <MessageSquareText className="mr-2 h-4 w-4" />
+                  <MessageSquareText className="h-4 w-4" />
                   Contact Dr. Njo
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
             </div>
@@ -72,7 +72,7 @@ export default function SiteFooter() {
           <div className="grid gap-10 sm:grid-cols-2">
             <nav aria-label="Footer" className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Explore</p>
-              <div className="grid gap-2">
+              <div className="grid">
                 {footerLinks.map((link) => (
                   <Link
                     key={link.href}

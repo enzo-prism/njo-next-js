@@ -2,7 +2,7 @@
 
 import { Analytics, track } from "@vercel/analytics/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { isPreviewSite, PRODUCTION_HOSTNAME, siteRuntime } from "@/config/site";
 import {
@@ -134,9 +134,12 @@ function sendAnalyticsEvent({ name, properties }: AnalyticsEventDetail) {
   }
 }
 
+const CONSENT_SPACE_VARIABLE = "--analytics-consent-space";
+
 export function AnalyticsConsentManager() {
   const [consent, setConsentState] = useState<AnalyticsConsent | null>(null);
   const [hasLoadedPreference, setHasLoadedPreference] = useState(false);
+  const bannerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setConsentState(getAnalyticsConsent());
@@ -165,10 +168,19 @@ export function AnalyticsConsentManager() {
     if (!isBannerOpen) {
       return;
     }
-    const previousPadding = document.body.style.paddingBottom;
-    document.body.style.paddingBottom = "12rem";
+    // The footer pads itself by this much, so the banner never hides its links
+    // and the reserved space keeps the footer's own background.
+    const banner = bannerRef.current;
+    if (!banner) return;
+    const root = document.documentElement;
+    const reserveSpace = () =>
+      root.style.setProperty(CONSENT_SPACE_VARIABLE, `${banner.offsetHeight + 24}px`);
+    reserveSpace();
+    const observer = new ResizeObserver(reserveSpace);
+    observer.observe(banner);
     return () => {
-      document.body.style.paddingBottom = previousPadding;
+      observer.disconnect();
+      root.style.removeProperty(CONSENT_SPACE_VARIABLE);
     };
   }, [isBannerOpen]);
 
@@ -211,6 +223,7 @@ export function AnalyticsConsentManager() {
       {!isPreviewSite && consent === "accepted" && isProductionBrowser() ? <Analytics /> : null}
       {isBannerOpen ? (
         <aside
+          ref={bannerRef}
           aria-label="Analytics privacy choices"
           className="fixed inset-x-3 bottom-3 z-[45] mx-auto max-w-3xl rounded-2xl border border-border bg-background p-4 shadow-2xl sm:p-5"
         >

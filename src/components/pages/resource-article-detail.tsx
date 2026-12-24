@@ -273,12 +273,12 @@ export default function ResourceArticleDetailPage({ article }: ResourceArticleDe
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-slate-900 transition-colors hover:text-primary"
+                      className="inline-block py-1 font-medium text-slate-900 transition-colors hover:text-primary"
                     >
                       {link.label}
                     </a>
                   ) : (
-                    <Link href={link.href} className="font-medium text-slate-900 transition-colors hover:text-primary">
+                    <Link href={link.href} className="inline-block py-1 font-medium text-slate-900 transition-colors hover:text-primary">
                       {link.label}
                     </Link>
                   )}

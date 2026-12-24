@@ -50,7 +50,7 @@ export function BookLaunchFeature({ article, detail = false, priority = false, c
         </div>
 
         <div className="min-w-0 space-y-5 px-6 pb-8 sm:px-10 sm:pb-10 lg:px-8 lg:py-12 lg:pr-12">
-          <div className="inline-flex max-w-full items-center gap-2 whitespace-normal rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1.5 text-xs font-semibold uppercase leading-snug tracking-[0.16em] text-amber-200">
+          <div className="inline-flex max-w-full items-center gap-2 whitespace-normal rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1.5 text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-amber-200 sm:tracking-[0.16em]">
             <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             New book · Released July 15, 2026
           </div>
@@ -88,7 +88,7 @@ export function BookLaunchFeature({ article, detail = false, priority = false, c
                 </Link>
               </Button>
             ) : null}
-            <Button asChild variant="ghost" className="h-auto w-full whitespace-normal py-2.5 text-center leading-snug text-white/85 hover:bg-white/10 hover:text-white sm:w-auto">
+            <Button asChild variant="ghost" className="h-auto w-full whitespace-normal py-2.5 text-center leading-snug text-white/85 hover:bg-white/10 hover:text-white sm:w-auto sm:px-0 sm:hover:bg-transparent sm:hover:underline sm:hover:underline-offset-4">
               <a href={launch.syndicatedPressReleaseUrl} target="_blank" rel="noopener noreferrer">
                 Read the launch announcement
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />

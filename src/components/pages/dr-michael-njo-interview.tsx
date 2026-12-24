@@ -124,57 +124,61 @@ export default function DrMichaelNjoInterview() {
 
   return (
     <Container className="space-y-10 py-10 sm:py-14">
-      <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-        <Card>
-          <CardHeader>
-            <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-              Featured Conversation
-            </p>
-            <p className="sr-only">Full Interview</p>
-            <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-              Helping Dentists Thrive Through Every Stage of Their Career
-            </h1>
-            <CardDescription>
-              Learn how Dr. Njo applies practical transition principles in
-              long-cycle ownership, growth, and legal transitions.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Interviewed by Dr. Farokh Jiveh, Dr. Michael Njo shares the
-              framework he used moving from clinical dentistry to building a
-              high-trust consulting practice.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <BookingButton />
-              <Button asChild variant="outline">
-                <a
-                  href="#interview-video"
-                  className="inline-flex items-center gap-2"
+      <section className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+        <div className="flex flex-col gap-4">
+          <Card className="flex flex-1 flex-col justify-center">
+            <CardHeader className="space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                Featured Conversation
+              </p>
+              <p className="sr-only">Full Interview</p>
+              <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+                Helping Dentists Thrive Through Every Stage of Their Career
+              </h1>
+              <CardDescription>
+                Learn how Dr. Njo applies practical transition principles in
+                long-cycle ownership, growth, and legal transitions.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Interviewed by Dr. Farokh Jiveh, Dr. Michael Njo shares the
+                framework he used moving from clinical dentistry to building a
+                high-trust consulting practice.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <BookingButton />
+                <Button asChild variant="outline">
+                  <a
+                    href="#interview-video"
+                    className="inline-flex items-center gap-2"
+                  >
+                    <Play className="h-4 w-4" />
+                    Watch interview
+                  </a>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link
+                    href={CONTACT_PATH}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <MessageSquareText className="h-4 w-4" />
+                    Contact Dr. Njo
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-auto max-w-full whitespace-normal text-center"
                 >
-                  <Play className="h-4 w-4" />
-                  Watch interview
-                </a>
-              </Button>
-              <Button asChild variant="outline">
-                <Link
-                  href={CONTACT_PATH}
-                  className="inline-flex items-center gap-2"
-                >
-                  <MessageSquareText className="h-4 w-4" />
-                  Contact Dr. Njo
-                </Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/navigating-dental-insurance-podcast">
-                  Hear the BoomCloud podcast episode
-                </Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+                  <Link href="/navigating-dental-insurance-podcast">
+                    Hear the BoomCloud podcast episode
+                  </Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
 
-        <div className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle>Share this interview</CardTitle>
@@ -182,11 +186,12 @@ export default function DrMichaelNjoInterview() {
                 Quick actions for your team and workflow
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="flex flex-wrap gap-3">
               <Button
                 type="button"
                 onClick={copyLink}
                 variant="outline"
+                size="sm"
                 className="inline-flex items-center gap-2"
               >
                 <Copy className="h-4 w-4" />
@@ -208,42 +213,43 @@ export default function DrMichaelNjoInterview() {
             </CardContent>
           </Card>
 
-          <Card className="overflow-hidden">
-            <div className="grid gap-0 sm:grid-cols-[0.78fr_1.22fr] lg:grid-cols-1">
-              <div className="bg-slate-950/95 p-4">
-                <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/40">
-                  <Image
-                    src={interviewQuoteImage.src}
-                    alt={interviewQuoteImage.alt}
-                    width={interviewQuoteImage.width}
-                    height={interviewQuoteImage.height}
-                    sizes={interviewQuoteImage.sizes}
-                    className="h-auto w-full object-contain"
-                    priority
-                  />
-                </div>
-              </div>
-              <div className="space-y-3 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                  Social Proof
-                </p>
-                <h2 className="text-xl font-semibold">
-                  A message already traveling well in Michael&apos;s orbit
-                </h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  This feature card distills the same promise behind the
-                  interview: clinical leaders should not have to carry every
-                  operational, transition, and growth challenge alone.
-                </p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  That message already travels in Michael&apos;s professional
-                  orbit — the same practical guidance he brings to residency
-                  rooms, peer dinners, and one-on-one advisory work.
-                </p>
+        </div>
+
+        <Card className="overflow-hidden">
+          <div className="grid gap-0 sm:grid-cols-[0.78fr_1.22fr] lg:grid-cols-1">
+            <div className="bg-slate-950/95 p-4">
+              <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/40">
+                <Image
+                  src={interviewQuoteImage.src}
+                  alt={interviewQuoteImage.alt}
+                  width={interviewQuoteImage.width}
+                  height={interviewQuoteImage.height}
+                  sizes={interviewQuoteImage.sizes}
+                  className="h-auto w-full object-contain"
+                  priority
+                />
               </div>
             </div>
-          </Card>
-        </div>
+            <div className="space-y-3 p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                Social Proof
+              </p>
+              <h2 className="text-xl font-semibold">
+                A message already traveling well in Michael&apos;s orbit
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                This feature card distills the same promise behind the
+                interview: clinical leaders should not have to carry every
+                operational, transition, and growth challenge alone.
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                That message already travels in Michael&apos;s professional
+                orbit — the same practical guidance he brings to residency
+                rooms, peer dinners, and one-on-one advisory work.
+              </p>
+            </div>
+          </div>
+        </Card>
       </section>
 
       <Card id="interview-video">
@@ -269,7 +275,7 @@ export default function DrMichaelNjoInterview() {
         </CardContent>
       </Card>
 
-      <section className="grid gap-6 md:grid-cols-3">
+      <section className="grid gap-4 md:grid-cols-3">
         {corePrinciples.map((principle) => (
           <Card key={principle.title}>
             <CardHeader>
