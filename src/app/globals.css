@@ -3,36 +3,38 @@
 @tailwind utilities;
 
 :root {
+  /* HSL channels, not full colours: tailwind.config.ts wraps them in
+     hsl(var(--x) / <alpha-value>) so utilities like bg-brand/10 work. */
   /* Surfaces */
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(215, 38%, 14%);
-  --muted: hsl(214, 32%, 95%);
-  --muted-foreground: hsl(215, 16%, 40%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(215, 38%, 14%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(215, 38%, 14%);
-  --border: hsl(214, 27%, 90%);
-  --input: hsl(214, 27%, 88%);
+  --background: 0 0% 100%;
+  --foreground: 215 38% 14%;
+  --muted: 214 32% 95%;
+  --muted-foreground: 215 16% 40%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 38% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 38% 14%;
+  --border: 214 27% 90%;
+  --input: 214 27% 88%;
 
   /* Brand: deep advisory navy */
-  --primary: hsl(212, 64%, 24%);
-  --primary-foreground: hsl(210, 40%, 98%);
-  --brand: hsl(212, 64%, 24%);
-  --brand-foreground: hsl(210, 40%, 98%);
+  --primary: 212 64% 24%;
+  --primary-foreground: 210 40% 98%;
+  --brand: 212 64% 24%;
+  --brand-foreground: 210 40% 98%;
 
   /* Neutrals for component mechanics */
-  --secondary: hsl(214, 32%, 94%);
-  --secondary-foreground: hsl(215, 35%, 20%);
-  --accent: hsl(214, 32%, 94%);
-  --accent-foreground: hsl(215, 35%, 20%);
-  --destructive: hsl(0, 72%, 51%);
-  --destructive-foreground: hsl(0, 0%, 100%);
-  --ring: hsl(212, 64%, 32%);
+  --secondary: 214 32% 94%;
+  --secondary-foreground: 215 35% 20%;
+  --accent: 214 32% 94%;
+  --accent-foreground: 215 35% 20%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 212 64% 32%;
 
   /* Editorial bands */
-  --ink: hsl(216, 52%, 11%);
-  --surface: hsl(210, 33%, 97.5%);
+  --ink: 216 52% 11%;
+  --surface: 210 33% 97.5%;
 
   --radius: 0.75rem;
 }
@@ -732,6 +734,10 @@ html:not([data-njo-reveal-hold]) .njo-medal-sheen::before {
 
 /* ---------- Headshot laurel ---------- */
 
+/* The laurel overhangs the headshot, so give the eyebrow text room. */
+html[data-njo-season="christmas"] :has(> .njo-laurel) + p {
+  margin-left: 0.5rem;
+}
 html[data-njo-season="christmas"] .njo-laurel {
   position: absolute;
   inset: -10px;

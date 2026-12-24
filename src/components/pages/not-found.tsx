@@ -20,11 +20,11 @@ export default function NotFound() {
             The page you were looking for does not exist, may have moved, or is temporarily unavailable.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 text-center">
           <p className="text-sm text-muted-foreground">
             Try returning to the homepage, searching our services pages, or contacting us if you think this is a broken link.
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Button asChild>
               <Link href="/" className="inline-flex items-center gap-2">
                 <Home className="h-4 w-4" />

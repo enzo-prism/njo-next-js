@@ -219,7 +219,7 @@ export default function MichaelNjoDDS({
           onValueChange={handleTabChange}
           className="space-y-8"
         >
-          <TabsList className="mx-auto grid h-11 min-h-11 w-full max-w-md grid-cols-2">
+          <TabsList className="mx-auto grid h-auto w-full max-w-md grid-cols-2">
             <TabsTrigger value="overview" className="min-h-11">
               Overview
             </TabsTrigger>
@@ -313,8 +313,8 @@ export default function MichaelNjoDDS({
 
             {/* Residency feature */}
             <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
-              <div className="grid gap-0 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-                <div className="relative aspect-[4/3] bg-surface">
+              <div className="grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
+                <div className="relative aspect-[4/3] bg-surface lg:aspect-auto">
                   <Image
                     src={gprResidencyPresentationImage.src}
                     alt={gprResidencyPresentationImage.alt}
@@ -389,7 +389,7 @@ export default function MichaelNjoDDS({
             {profileRelationshipImages.length > 0 ? (
               <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
                 <div className="grid gap-0 xl:grid-cols-[0.88fr_1.12fr]">
-                  <div className="space-y-4 p-6 md:p-8">
+                  <div className="space-y-4 p-6 md:p-8 xl:sticky xl:top-20 xl:self-start">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
                       Relationships, recognition, and leadership
                     </p>
@@ -430,6 +430,7 @@ export default function MichaelNjoDDS({
                   <div className="bg-surface p-4 md:p-6">
                     <EditorialMosaic
                       assets={profileRelationshipImages}
+                      layoutMode="columns"
                       qaCaptions={qaCaptions}
                     />
                   </div>
@@ -599,7 +600,7 @@ export default function MichaelNjoDDS({
                 ))}
                 <div className="flex flex-wrap gap-3">
                   {nextLevelCeoCommunityPost.link ? (
-                    <Button asChild size="sm">
+                    <Button asChild size="sm" className="h-auto max-w-full whitespace-normal py-2 text-center">
                       <a href={nextLevelCeoCommunityPost.link.href} target="_blank" rel="noopener noreferrer">
                         {nextLevelCeoCommunityPost.link.label}
                       </a>
@@ -957,10 +958,10 @@ export default function MichaelNjoDDS({
               </h2>
               <div className="grid gap-3 sm:grid-cols-3">
                 <Image
-                  src="/media/IMG_4918.webp"
+                  src="/media/panel-of-experts-dinner-group.webp"
                   alt="Dr. Michael Njo with dentists and referral partners at the Panel of Experts dinner"
-                  width={1600}
-                  height={2133}
+                  width={1490}
+                  height={2023}
                   className="h-auto w-full rounded-xl bg-slate-50 object-contain"
                   sizes="(min-width: 768px) 240px, 100vw"
                 />
@@ -973,10 +974,10 @@ export default function MichaelNjoDDS({
                   sizes="(min-width: 768px) 240px, 100vw"
                 />
                 <Image
-                  src="/media/IMG_3346.webp"
+                  src="/media/panel-of-experts-dinner-table.webp"
                   alt="Panel of Experts dinner table with dentists and referral partners"
-                  width={1600}
-                  height={2133}
+                  width={1505}
+                  height={2038}
                   className="h-auto w-full rounded-xl bg-slate-50 object-contain"
                   sizes="(min-width: 768px) 240px, 100vw"
                 />
@@ -1070,7 +1071,7 @@ export default function MichaelNjoDDS({
             {profileNewsImages.length > 0 ? (
               <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
                 <div className="grid gap-0 xl:grid-cols-[0.86fr_1.14fr]">
-                  <div className="space-y-4 p-6 md:p-8">
+                  <div className="space-y-4 p-6 md:p-8 xl:sticky xl:top-20 xl:self-start">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
                       Speaking proof
                     </p>
@@ -1093,6 +1094,7 @@ export default function MichaelNjoDDS({
                   <div className="bg-surface p-4 md:p-6">
                     <EditorialMosaic
                       assets={profileNewsImages}
+                      layoutMode="columns"
                       qaCaptions={qaCaptions}
                     />
                   </div>
@@ -1204,7 +1206,7 @@ export default function MichaelNjoDDS({
 
                 <EventRelatedLinks links={program.relatedLinks} />
                 {program.registrationUrl ? (
-                  <Button asChild size="sm">
+                  <Button asChild size="sm" className="h-auto max-w-full whitespace-normal py-2 text-center">
                     <a
                       href={program.registrationUrl}
                       target="_blank"

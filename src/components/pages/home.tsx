@@ -170,8 +170,8 @@ export default function Home({
     <>
       {/* Hero */}
       <Section spacing="none" className="pt-10 pb-14 sm:pt-14 sm:pb-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="space-y-7">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="min-w-0 space-y-7">
             <SeasonGreeting />
             <div className="flex items-center gap-3">
               <span className="relative h-12 w-12 shrink-0">
@@ -189,7 +189,8 @@ export default function Home({
                 <AvatarLaurel />
               </span>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-                Michael Njo, DDS · Dental Strategies
+                <span className="whitespace-nowrap">Michael Njo, DDS ·</span>{" "}
+                <span className="whitespace-nowrap">Dental Strategies</span>
               </p>
             </div>
 
@@ -265,7 +266,7 @@ export default function Home({
                 Start with {networkArticle.title}<ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <Button asChild variant="outline" className="shrink-0">
+            <Button asChild variant="outline" className="shrink-0 self-start lg:self-auto">
               <Link href="/resources#from-dr-njos-network">Explore the resources<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
           </div>
@@ -323,7 +324,7 @@ export default function Home({
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((item) => (
             <li key={item.step} className="space-y-3">
-              <span className="block font-serif text-4xl font-semibold text-brand/25">
+              <span className="block font-serif text-4xl font-semibold text-brand/60">
                 {item.step}
               </span>
               <h3 className="text-lg font-semibold text-foreground">
@@ -474,7 +475,7 @@ export default function Home({
               <Button asChild variant="outline">
                 <Link href="/michael-njo-dds">See full profile</Link>
               </Button>
-              <Button asChild variant="ghost">
+              <Button asChild variant="outline">
                 <Link href="/books">Explore the handbook and editions</Link>
               </Button>
             </div>
@@ -499,7 +500,7 @@ export default function Home({
             {upcomingEventPrograms.map((program) => (
               <div
                 key={program.slug}
-                className="flex min-w-[280px] flex-1 flex-col gap-3 rounded-2xl border border-border/70 bg-card p-6 shadow-sm"
+                className="flex min-w-[min(100%,280px)] flex-1 flex-col gap-3 rounded-2xl border border-border/70 bg-card p-6 shadow-sm"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge>{program.registrationStatus}</Badge>
@@ -511,15 +512,15 @@ export default function Home({
                   {program.title}
                 </h3>
                 <div className="space-y-1.5 text-sm text-muted-foreground">
-                  <p className="inline-flex items-center gap-2">
-                    <CalendarDays className="h-4 w-4" />
+                  <p className="flex items-center gap-2">
+                    <CalendarDays className="h-4 w-4 shrink-0" />
                     Next: {program.nextDateLabel}
                   </p>
-                  <p className="inline-flex items-center gap-2">
-                    <Clock3 className="h-4 w-4" />
+                  <p className="flex items-center gap-2">
+                    <Clock3 className="h-4 w-4 shrink-0" />
                     {program.timeLabel}
                   </p>
-                  <p className="inline-flex items-start gap-2">
+                  <p className="flex items-start gap-2">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{program.nextOccurrence.location}</span>
                   </p>
@@ -547,12 +548,12 @@ export default function Home({
                   rel={
                     program.registrationUrl ? "noopener noreferrer" : undefined
                   }
-                  className="mt-auto inline-flex w-fit items-center gap-1.5 pt-1 text-sm font-medium text-brand hover:text-brand/70"
+                  className="mt-auto block w-fit pt-1 text-sm font-medium text-brand hover:text-brand/70"
                 >
                   {program.registrationUrl
                     ? (program.registrationLabel ?? "View current details at PTI")
                     : "Contact Dr. Njo"}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="ml-1.5 inline h-4 w-4 align-[-0.2em]" />
                 </a>
               </div>
             ))}

@@ -285,8 +285,8 @@ export default function Contact() {
                       <FormItem>
                         <fieldset aria-describedby="contact-services-description contact-services-error">
                         <legend className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Services you&apos;re interested in</legend>
-                        <FormDescription id="contact-services-description">Select the services that align with your priorities.</FormDescription>
-                        <div className="grid gap-2 pt-1 sm:grid-cols-2">
+                        <FormDescription id="contact-services-description" className="mt-2">Select the services that align with your priorities.</FormDescription>
+                        <div className="mt-3 grid gap-2 sm:grid-cols-2">
                           {serviceInterestOptions.map((svc) => {
                             const checked = form.watch("services").includes(svc);
                             return (
@@ -320,7 +320,7 @@ export default function Contact() {
                             );
                           })}
                         </div>
-                        <FormMessage id="contact-services-error" />
+                        <FormMessage className="mt-3" id="contact-services-error" />
                         </fieldset>
                       </FormItem>
                     )}

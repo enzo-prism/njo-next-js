@@ -53,7 +53,7 @@ export default function ResourcesPage() {
   return (
     <Container className="space-y-8 py-10 sm:py-14">
       <section className="space-y-3 text-center">
-        <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
           Resources
         </p>
         <h1 className="text-4xl font-semibold">
@@ -81,7 +81,7 @@ export default function ResourcesPage() {
 
       {secondBookArticle ? (
         <Card className="overflow-hidden">
-          <div className="grid gap-0 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="grid gap-0 md:grid-cols-[0.8fr_1.2fr]">
             <div className="bg-slate-100/70 p-4">
               <figure className="relative overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-sm">
                 <BestSellerBadge />
@@ -96,8 +96,8 @@ export default function ResourcesPage() {
                 />
               </figure>
             </div>
-            <div className="space-y-5 p-6">
-              <CardHeader className="space-y-3 px-0 pt-0">
+            <div className="space-y-5 p-6 md:self-center">
+              <CardHeader className="space-y-3 p-0">
                 <Badge variant="secondary" className="w-fit uppercase tracking-wide">
                   Out now · Reached #1 Best Seller in Dentistry
                 </Badge>
@@ -109,7 +109,7 @@ export default function ResourcesPage() {
               <Button asChild variant="outline">
                 <Link href={buildResourceArticlePath(secondBookArticle.slug)}>
                   About the Second Edition
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
             </div>
@@ -121,11 +121,11 @@ export default function ResourcesPage() {
         <BookLaunchFeature article={bookLaunchArticle} priority />
       ) : null}
 
-      <section className="grid gap-4 md:grid-cols-2">
+      <section className="grid gap-8">
         {book && (
           <Card className="overflow-hidden">
-            <div className="grid gap-0 lg:grid-cols-[1fr_1.1fr]">
-              <div className="bg-slate-100/70 p-4">
+            <div className="grid gap-0 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+              <div className="space-y-4 bg-slate-100/70 p-4">
                 <figure className="overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-sm">
                   <Image
                     src={resourceBookFeatureImage.src}
@@ -137,21 +137,6 @@ export default function ResourcesPage() {
                     priority
                   />
                 </figure>
-              </div>
-
-              <div className="space-y-5 p-6">
-                <CardHeader className="space-y-3 px-0 pt-0">
-                  <CardTitle className="text-2xl">{book.name}</CardTitle>
-                  <CardDescription className="max-w-lg text-sm leading-relaxed">
-                    {book.description}
-                  </CardDescription>
-                </CardHeader>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  A practical reference for dentists and healthcare owners
-                  navigating acquisitions, sales, partnerships, and transition
-                  timing across different market conditions.
-                </p>
-
                 <figure className="overflow-hidden rounded-[1.5rem] border border-border bg-slate-50 shadow-sm">
                   <div className="relative aspect-[4/3]">
                     <Image
@@ -166,6 +151,20 @@ export default function ResourcesPage() {
                     />
                   </div>
                 </figure>
+              </div>
+
+              <div className="space-y-5 p-6 md:self-center">
+                <CardHeader className="space-y-3 p-0">
+                  <CardTitle className="text-2xl">{book.name}</CardTitle>
+                  <CardDescription className="max-w-lg text-sm leading-relaxed">
+                    {book.description}
+                  </CardDescription>
+                </CardHeader>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  A practical reference for dentists and healthcare owners
+                  navigating acquisitions, sales, partnerships, and transition
+                  timing across different market conditions.
+                </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Button
@@ -174,7 +173,7 @@ export default function ResourcesPage() {
                   >
                     <a href={book.url} target="_blank" rel="noopener noreferrer">
                       View on Amazon
-                      <ArrowRight className="ml-2 h-4 w-4" />
+                      <ArrowRight className="h-4 w-4" />
                     </a>
                   </Button>
                   {secondBookArticle ? (
@@ -215,7 +214,7 @@ export default function ResourcesPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
-              <ul className="grid gap-3 text-sm text-white/85 sm:grid-cols-2">
+              <ul className="grid gap-3 text-sm text-white/85 sm:grid-cols-2 lg:grid-cols-3">
                 {[
                   "Sell a dental practice",
                   "Buy and evaluate a practice",
@@ -244,7 +243,7 @@ export default function ResourcesPage() {
                   rel="noopener noreferrer"
                 >
                   Explore PTI Transition Services
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </a>
               </Button>
             </CardContent>
@@ -303,7 +302,7 @@ export default function ResourcesPage() {
                 >
                   <Link href={buildResourceArticlePath(article.slug)}>
                     Read article
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
               </CardContent>

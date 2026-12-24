@@ -88,7 +88,16 @@ const slugify = (value: string) =>
 const buildExcerpt = (quote: string, maxLength = 200) => {
   const cleaned = quote.replace(/\s+/g, " ").trim();
   if (cleaned.length <= maxLength) return cleaned;
-  return `${cleaned.slice(0, maxLength - 1).trimEnd()}…`;
+  // Prefer ending on a finished sentence; otherwise cut at the last whole word, and drop punctuation that would sit before "…".
+  const clipped = cleaned.slice(0, maxLength);
+  const sentenceEnd = Math.max(
+    ...[". ", "! ", "? "].map((mark) => clipped.lastIndexOf(mark)),
+  );
+  const endsOnTitle = /\b(?:Drs?|Mrs?|Ms|St|vs)$/.test(clipped.slice(0, sentenceEnd));
+  if (sentenceEnd >= maxLength * 0.7 && !endsOnTitle) return clipped.slice(0, sentenceEnd + 1);
+  const lastSpace = clipped.lastIndexOf(" ");
+  const words = lastSpace > 0 ? clipped.slice(0, lastSpace) : clipped.slice(0, maxLength - 1);
+  return `${words.replace(/[\s.,;:!?–—-]+$/u, "")}…`;
 };
 
 const isNjoIndexSlug = (
