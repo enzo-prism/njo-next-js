@@ -3,6 +3,7 @@ export type ProfileTab = "overview" | "news";
 const newsSectionIds = new Set([
   // The Reinvention hash opens the film on Overview.
   "dental-entrepreneur-fest-2027-panelist",
+  "pti-2027-seminar-series",
   "tony-choi-practice-sale",
   "practice-ownership-in-the-classroom",
   "dugoni-business-club-leaders",
