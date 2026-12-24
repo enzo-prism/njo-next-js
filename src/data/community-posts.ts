@@ -69,6 +69,44 @@ const nextLevelCeoPressReleaseLink = {
 
 export const communityPosts: CommunityPost[] = [
   {
+    slug: "testimonial-justus-williams-dec-24",
+    showNewsSummary: true,
+    title: "Testimonial – Justus Williams",
+    description: "Grateful for kind words like these from Justus Williams, who bought his first practice.",
+    category: "Testimonials",
+    publishedAt: "2026-12-24",
+    image: {
+      src: "/media/testimonial-justus-williams-dec-24.webp",
+      width: 1080,
+      height: 1080,
+      alt: "Client Story testimonial card with Justus Williams, Practice Buyer: “Michael has made this such a smooth process for me.” Dental Strategies | Practice Transitions Institute.",
+      caption: "Testimonial from Justus Williams, Practice Buyer.",
+    },
+    links: [
+      {
+        href: "https://practicetransitionsinstitute.com/testimonials",
+        label: "https://practicetransitionsinstitute.com/testimonials",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0m6cS5eoMtzSAQKzUpBrTDmkFAtFATSBpRjkY6UR89z93nH9MKHrtjmqBik6dVut3l&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/njodentalstrategies/p/DhWBp2HhZB3/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7541904200218128385/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "Grateful for kind words like these from Justus Williams, who bought his first practice.",
+      "“Michael has made this such a smooth process for me. He knew my inexperience, but still guided and protected my decision making. I felt that everything was fairly and graciously handled. I am so grateful for his guidance. I am happy I was able to buy my first practice with Michael.”",
+      "— Justus Williams, Practice Buyer",
+    ],
+  },
+  {
     slug: "dental-entrepreneur-fest-2027-panelist",
     showNewsSummary: true,
     title: "Dental Entrepreneur Fest 2027 — Panelist Announcement",
