@@ -1,6 +1,7 @@
 export type ProfileTab = "overview" | "news";
 
 const newsSectionIds = new Set([
+  "testimonial-justus-williams-dec-24",
   // The Reinvention hash opens the film on Overview.
   "dental-entrepreneur-fest-2027-panelist",
   "tony-choi-practice-sale",
