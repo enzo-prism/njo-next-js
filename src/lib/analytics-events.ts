@@ -16,7 +16,13 @@ let inPageChoice: AnalyticsConsent | null = null;
 export function getAnalyticsConsent(): AnalyticsConsent | null {
   if (typeof window === "undefined") return null;
   if (inPageChoice) return inPageChoice;
+  // Preserve a decline through the reload that unloads the old scripts, even
+  // if browser storage is read-only. History can never grant consent.
   try {
+    if (window.history?.state?.[ANALYTICS_CONSENT_STORAGE_KEY] === "declined") {
+      inPageChoice = "declined";
+      return inPageChoice;
+    }
     const value = window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY);
     return value === "accepted" || value === "declined" ? value : null;
   } catch {
@@ -32,14 +38,35 @@ export function isGoogleAnalyticsAllowed(consent: AnalyticsConsent | null) {
 }
 
 export function setAnalyticsConsent(value: AnalyticsConsent) {
+  let saved = false;
   try {
     window.localStorage.setItem(ANALYTICS_CONSENT_STORAGE_KEY, value);
-    inPageChoice = null;
+    saved = window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY) === value;
   } catch {
-    inPageChoice = value;
+    // The in-page choice still applies.
+  }
+  inPageChoice = saved ? null : value;
+
+  const carryDecline = !saved && value === "declined";
+  if (carryDecline) {
+    try {
+      window.localStorage.removeItem(ANALYTICS_CONSENT_STORAGE_KEY);
+    } catch {
+      // A read-only store may still contain the old acceptance.
+    }
+  }
+  try {
+    if (carryDecline || window.history.state?.[ANALYTICS_CONSENT_STORAGE_KEY]) {
+      // Keep the router's state and URL intact.
+      const state = { ...window.history.state };
+      if (carryDecline) state[ANALYTICS_CONSENT_STORAGE_KEY] = "declined";
+      else delete state[ANALYTICS_CONSENT_STORAGE_KEY];
+      window.history.replaceState(state, "");
+    }
+  } catch {
+    // A blocked History API must never prevent unloading the old scripts.
   }
   window.dispatchEvent(new CustomEvent<AnalyticsConsent>(ANALYTICS_CONSENT_CHANGE_EVENT, { detail: value }));
-  return inPageChoice === null;
 }
 
 export function trackAnalyticsEvent(

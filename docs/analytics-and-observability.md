@@ -21,9 +21,11 @@ Consent model (implemented in the November 6, 2026 production release; the Augus
 
 The banner still appears until the visitor chooses. **Privacy choices** in the footer reopens the
 banner with the existing preference still in effect. Opening it neither changes storage nor loads
-any new providers. A visitor who switches from Allow to Decline is reloaded after the decline
-is saved to unload previously allowed scripts. If storage is blocked, the in-page choice applies
-without a reload and cannot persist across visits. A site this small does not qualify for GA4 behavioral modeling, so cookieless
+any new providers. Switching from Allow to Decline always reloads the page to unload previously
+allowed scripts. If local storage is blocked, the current history entry carries a decline through
+that reload. The site never infers acceptance from history. If both storage and history writes
+are blocked, the page still reloads to unload those scripts but cannot retain the choice.
+A site this small does not qualify for GA4 behavioral modeling, so cookieless
 pings from EEA/UK/CH visitors who never answer do not appear in standard reports.
 
 ## Source of Truth in Code
@@ -164,7 +166,8 @@ npm run check:parity
 5. Reopen **Privacy choices** after a saved decline. Check that it stays declined on reopen and
    reload, with no new provider requests. Select **Allow analytics** and confirm all enabled
    providers load. Reopen the banner again and verify the current choice is still allowed.
-   Select **Decline** and check that the page reloads with no analytics scripts.
+   Select **Decline** and check that the page reloads with no analytics scripts. Repeat with
+   local storage writes blocked, including changing back to Allow after declining.
 6. Trigger a booking click and a non-submitting form interaction, then confirm only non-sensitive event properties are emitted.
 
 If the preview is protected, use the workflow in `docs/deployment-runbook.md` for CLI smoke checks, then validate browser-side analytics manually.

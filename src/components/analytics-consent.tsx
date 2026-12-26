@@ -227,11 +227,11 @@ export function AnalyticsConsentManager() {
 
   const chooseConsent = (value: AnalyticsConsent) => {
     const revoking = consent === "accepted" && value === "declined";
-    const saved = setAnalyticsConsent(value);
+    setAnalyticsConsent(value);
     if (revoking && canRunGoogleAnalytics()) {
       disableGoogleAnalytics();
-      // Unload previously allowed scripts only after the decline is durable.
-      if (saved) window.location.reload();
+      // Remove active Hotjar and Vercel scripts even when storage is blocked.
+      window.location.reload();
     }
   };
 
