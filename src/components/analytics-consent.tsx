@@ -8,6 +8,7 @@ import { isPreviewSite, PRODUCTION_HOSTNAME, siteRuntime } from "@/config/site";
 import {
   ANALYTICS_CONSENT_CHANGE_EVENT,
   ANALYTICS_TRACK_EVENT,
+  OPEN_ANALYTICS_CHOICES_EVENT,
   getAnalyticsConsent,
   isGoogleAnalyticsAllowed,
   setAnalyticsConsent,
@@ -139,6 +140,7 @@ const CONSENT_SPACE_VARIABLE = "--analytics-consent-space";
 export function AnalyticsConsentManager() {
   const [consent, setConsentState] = useState<AnalyticsConsent | null>(null);
   const [hasLoadedPreference, setHasLoadedPreference] = useState(false);
+  const [reviewingChoice, setReviewingChoice] = useState(false);
   const bannerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -147,9 +149,15 @@ export function AnalyticsConsentManager() {
 
     const handleConsentChange = (event: Event) => {
       setConsentState((event as CustomEvent<AnalyticsConsent>).detail);
+      setReviewingChoice(false);
     };
+    const showChoices = () => setReviewingChoice(true);
+    window.addEventListener(OPEN_ANALYTICS_CHOICES_EVENT, showChoices);
     window.addEventListener(ANALYTICS_CONSENT_CHANGE_EVENT, handleConsentChange);
-    return () => window.removeEventListener(ANALYTICS_CONSENT_CHANGE_EVENT, handleConsentChange);
+    return () => {
+      window.removeEventListener(OPEN_ANALYTICS_CHOICES_EVENT, showChoices);
+      window.removeEventListener(ANALYTICS_CONSENT_CHANGE_EVENT, handleConsentChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -162,7 +170,11 @@ export function AnalyticsConsentManager() {
     if (consent === "accepted" && isProductionBrowser()) loadHotjar();
   }, [consent, hasLoadedPreference]);
 
-  const isBannerOpen = !isPreviewSite && hasLoadedPreference && consent === null;
+  const isBannerOpen = !isPreviewSite && hasLoadedPreference && (consent === null || reviewingChoice);
+
+  useEffect(() => {
+    if (reviewingChoice) bannerRef.current?.focus({ preventScroll: true });
+  }, [reviewingChoice]);
 
   useEffect(() => {
     if (!isBannerOpen) {
@@ -214,8 +226,13 @@ export function AnalyticsConsentManager() {
   }, []);
 
   const chooseConsent = (value: AnalyticsConsent) => {
-    setAnalyticsConsent(value);
-    setConsentState(value);
+    const revoking = consent === "accepted" && value === "declined";
+    const saved = setAnalyticsConsent(value);
+    if (revoking && canRunGoogleAnalytics()) {
+      disableGoogleAnalytics();
+      // Unload previously allowed scripts only after the decline is durable.
+      if (saved) window.location.reload();
+    }
   };
 
   return (
@@ -224,11 +241,17 @@ export function AnalyticsConsentManager() {
       {isBannerOpen ? (
         <aside
           ref={bannerRef}
+          tabIndex={-1}
           aria-label="Analytics privacy choices"
           className="fixed inset-x-3 bottom-3 z-[45] mx-auto max-w-3xl rounded-2xl border border-border bg-background p-4 shadow-2xl sm:p-5"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+              {consent !== null ? (
+                <strong className="mb-1 block text-foreground">
+                  Analytics are currently {consent === "declined" ? "declined" : "allowed"}.
+                </strong>
+              ) : null}
               We use Google Analytics to understand how visitors use this site. Hotjar session insights load
               only if you allow them, and you can decline analytics here or later under Privacy choices. Read our{" "}
               <Link href="/privacy" className="font-medium text-foreground underline underline-offset-4">

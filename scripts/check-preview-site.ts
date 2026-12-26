@@ -72,6 +72,13 @@ const analyticsSource = readFileSync(path.join(rootDir, "src/components/analytic
 assert.match(analyticsSource, /if \(isPreviewSite\) return false;/);
 assert.match(analyticsSource, /!isPreviewSite && consent === "accepted"/);
 
+// Reviewing the saved analytics preference must not reset it, even briefly.
+const choicesSource = readFileSync(path.join(rootDir, "src/components/privacy-choices-button.tsx"), "utf8");
+assert.match(choicesSource, /dispatchEvent\(new Event\(OPEN_ANALYTICS_CHOICES_EVENT\)\)/);
+assert.doesNotMatch(choicesSource, /localStorage|location\.reload|setAnalyticsConsent|ANALYTICS_CONSENT_CHANGE_EVENT/);
+assert.match(analyticsSource, /addEventListener\(OPEN_ANALYTICS_CHOICES_EVENT, showChoices\)/);
+assert.match(analyticsSource, /consent === null \|\| reviewingChoice/);
+
 const bookingButtonSource = readFileSync(path.join(rootDir, "src/components/booking-button.tsx"), "utf8");
 assert.match(bookingButtonSource, /if \(isPreviewSite\)/);
 assert.match(bookingButtonSource, /data-njo-preview-booking="1"/);
