@@ -69,6 +69,154 @@ const nextLevelCeoPressReleaseLink = {
 
 export const communityPosts: CommunityPost[] = [
   {
+    slug: "merry-christmas-2026",
+    showNewsSummary: true,
+    title: "Merry Christmas 2026",
+    description: "A note of thanks from Dr. Michael Njo to clients, colleagues, friends and their families.",
+    category: "Holidays and Personal",
+    publishedAt: "2026-12-25",
+    image: {
+      src: "/media/merry-christmas-2026.webp",
+      width: 1254,
+      height: 1254,
+      alt: "A Christmas tree and a cabin in the snow. Merry Christmas! Wishing you peace, joy, and time with the people you love. Practice Transitions Institute™ and Dental Strategies™.",
+      caption: "A Christmas greeting from Dr. Michael Njo.",
+    },
+    links: [
+      { label: "Facebook", href: "https://www.facebook.com/photo/?fbid=122161059249179596&set=a.122119981017179596" },
+      { label: "Instagram", href: "https://www.instagram.com/njodentalstrategies/p/DhYmGDKv5kt/" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/feed/update/urn:li:activity:7542266577489084416/" },
+    ],
+    body: [
+      "Merry Christmas! 🎄",
+      "As we celebrate this Christmas season, I am reminded of how blessed I am to have so many wonderful people in my life.",
+      "To our clients, colleagues, friends and their families, thank you for your friendship, trust and continued support throughout the year.",
+      "Whatever your traditions may be, may this holiday season bring you peace, joy, good health and meaningful time with those you love.",
+      "After all, the greatest gift we can give one another is our time.",
+      "With gratitude,",
+      "Michael A. Njo, DDS",
+      "Practice Transitions Institute™",
+      "Dental Strategies™",
+    ],
+  },
+  {
+    slug: "testimonial-justus-williams-dec-24",
+    showNewsSummary: true,
+    title: "Testimonial – Justus Williams",
+    description: "Grateful for kind words like these from Justus Williams, who bought his first practice.",
+    category: "Testimonials",
+    publishedAt: "2026-12-24",
+    image: {
+      src: "/media/testimonial-justus-williams-dec-24.webp",
+      width: 1080,
+      height: 1080,
+      alt: "Client Story testimonial card with Justus Williams, Practice Buyer: “Michael has made this such a smooth process for me.” Dental Strategies | Practice Transitions Institute.",
+      caption: "Testimonial from Justus Williams, Practice Buyer.",
+    },
+    links: [
+      {
+        href: "https://practicetransitionsinstitute.com/testimonials",
+        label: "https://practicetransitionsinstitute.com/testimonials",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0m6cS5eoMtzSAQKzUpBrTDmkFAtFATSBpRjkY6UR89z93nH9MKHrtjmqBik6dVut3l&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/njodentalstrategies/p/DhWBp2HhZB3/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7541904200218128385/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "Grateful for kind words like these from Justus Williams, who bought his first practice.",
+      "“Michael has made this such a smooth process for me. He knew my inexperience, but still guided and protected my decision making. I felt that everything was fairly and graciously handled. I am so grateful for his guidance. I am happy I was able to buy my first practice with Michael.”",
+      "— Justus Williams, Practice Buyer",
+    ],
+  },
+  {
+    slug: "backstage-business-spotlight-dec-23",
+    showNewsSummary: true,
+    title: "Backstage Business Spotlight",
+    description: "Honored to be featured in the Backstage Business Spotlight.",
+    publishedAt: "2026-12-23",
+    image: {
+      src: "/media/backstage-business-spotlight-dec-23.webp",
+      width: 1080,
+      height: 1350,
+      alt: "The Backstage Pass Backstage Business Spotlight card for Michael Njo, Dental Practice Transition Expert, Practice Transitions Institute, backstagedentistry.com.",
+      caption: "Backstage Business Spotlight featuring Michael Njo of Dental Strategies.",
+    },
+    links: [
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid02KMvfZtuPq7ehF3PsMhTAYDXmG9Ywws9wwU8bHRhEtA5og5moqPaANbQGQymDmpQfl&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/njodentalstrategies/p/DhTcYxEx3RY/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7541543183013433344/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "Honored to be featured in the Backstage Business Spotlight.",
+      "Through Dental Strategies, I help dentists confidently navigate buying, selling, and transitioning practice ownership—practice valuations, succession planning, exit strategy, acquisitions, sales, and buy-in or buy-out guidance.",
+      "Grateful to The Backstage Pass for the spotlight. You can learn more at backstagedentistry.com.",
+    ],
+  },
+  {
+    slug: "pti-2027-seminar-series",
+    showNewsSummary: true,
+    title: "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)",
+    description: "Don't miss out on end-of-year savings! Join us for our 2027 PTI Seminar Series, \"Mastering Your Dental Transition.\" Offer ends December 31, 2026.",
+    publishedAt: "2026-12-22",
+    image: {
+      src: "/media/pti-2027-seminar-series.webp",
+      width: 1080,
+      height: 1080,
+      alt: "PTI 2027 Seminar Series graphic for \"Mastering Your Dental Transition\": end-of-year savings, $247 (regular $397), offer ends Dec 31, 2026, with Anaheim Mar 12, San Francisco Jul 30, and Sacramento Oct 15, 2027, led by Michael A. Njo, DDS, and Liz Armato.",
+      caption: "PTI 2027 Seminar Series: Mastering Your Dental Transition, with end-of-year savings through December 31, 2026.",
+    },
+    links: [
+      {
+        href: "https://practicetransitionsinstitute.com/events/practice-transition-seminar",
+        label: "View seminar dates and registration at PTI",
+      },
+      {
+        href: "https://www.facebook.com/permalink.php?story_fbid=pfbid0FjUhW79ecZWPXxLGi9gcntS3ADXCVpxdTTAZhHpRaNHL6zoczv5sC4zyiTu1kMvSl&id=61585387898445",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/njodentalstrategies/p/DhQ4NPXNbqi/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7541180120640843779/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "Don't miss out on end-of-year savings! 🎉",
+      "Join us for our 2027 PTI Seminar Series, \"Mastering Your Dental Transition.\" Whether you're considering buying, expanding, bringing on a partner, or eventually selling, this one-day seminar gives you practical guidance to help you understand your options and make informed decisions about your practice and your future.",
+      "You'll learn how to increase practice value, determine when to start planning, evaluate your transition options, protect your financial future, assess today's market, and build the right team.",
+      "📅 Choose the location that works for you:",
+      "• Anaheim — March 12, 2027",
+      "• San Francisco — July 30, 2027",
+      "• Sacramento — October 15, 2027",
+      "🕗 8:00 AM–3:00 PM, with breakfast, catered lunch, and educational materials included, plus complimentary one-on-one consultations from 3:30–5:00 PM. Liz Armato, COO of Practice Transitions Institute, and I will be leading the day.",
+      "💰 End-of-year savings: $247 for the first participant ($150 off the regular $397), and $197 for each additional attendee. Offer ends December 31, 2026.",
+      "📞 Call (833) 784-1121",
+      "✉️ Email info@practicetransitionsinstitute.com",
+      "🌐 Visit practicetransitionsinstitute.com",
+    ],
+  },
+  {
     slug: "dental-entrepreneur-fest-2027-panelist",
     showNewsSummary: true,
     title: "Dental Entrepreneur Fest 2027 — Panelist Announcement",

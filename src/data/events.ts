@@ -274,6 +274,12 @@ export const eventPrograms: EventProgram[] = [
       },
     ],
     registrationUrl: "https://practicetransitionsinstitute.com/events/practice-transition-seminar",
+    relatedLinks: [
+      {
+        label: "Read the PTI 2027 Seminar Series end-of-year savings announcement",
+        href: "/blog/pti-2027-seminar-series",
+      },
+    ],
   },
   {
     slug: "leadership-retreat-2026",

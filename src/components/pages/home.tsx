@@ -54,6 +54,7 @@ import { EventOccurrenceDetails } from "@/components/events/event-occurrence-det
 import { PreviousEventsList } from "@/components/events/previous-events";
 import { getPreviousEventPrograms, getUpcomingEventPrograms } from "@/data/events";
 import { buildResourceArticlePath, resourceArticles } from "@/data/resource-articles";
+import { buildCommunityPostPath, getCommunityPostBySlug } from "@/data/community-posts";
 import { CONTACT_PATH } from "@/config/site";
 import {
   AvatarLaurel,
@@ -165,6 +166,11 @@ export default function Home({
     bookReviews.find((review) => review.body.length < 220) ?? bookReviews[0];
   const upcomingEventPrograms = getUpcomingEventPrograms(referenceDate);
   const previousEventPrograms = getPreviousEventPrograms(referenceDate);
+  // The greeting stays in News after the Pacific holiday week.
+  const greeting = referenceDate >= new Date("2026-12-25T00:00:00-08:00") &&
+    referenceDate < new Date("2027-01-01T00:00:00-08:00")
+    ? getCommunityPostBySlug("merry-christmas-2026")
+    : undefined;
 
   return (
     <>
@@ -254,6 +260,21 @@ export default function Home({
           ))}
         </dl>
       </Section>
+
+      {greeting?.image && (
+        <Section spacing="compact" width="narrow" aria-labelledby="christmas-title" className="!pb-0">
+          <Link href={buildCommunityPostPath(greeting.slug)} className="group flex flex-col items-center gap-6 rounded-2xl border border-brand/20 bg-surface p-5 sm:flex-row sm:p-7">
+            <Image src={greeting.image.src} alt={greeting.image.alt} width={greeting.image.width} height={greeting.image.height} sizes="(min-width: 640px) 192px, 80vw" className="h-auto w-full max-w-72 rounded-xl sm:w-48" />
+            <div className="space-y-3">
+              <h2 id="christmas-title" className="text-2xl font-semibold sm:text-3xl">{greeting.title}</h2>
+              <p className="leading-relaxed text-muted-foreground">{greeting.description}</p>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand underline-offset-4 group-hover:underline">
+                Read Dr. Njo’s Christmas message <ArrowRight className="size-4" aria-hidden="true" />
+              </span>
+            </div>
+          </Link>
+        </Section>
+      )}
 
       {networkArticle ? (
         <Section spacing="compact" aria-labelledby="network-resources-title">

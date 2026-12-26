@@ -345,10 +345,14 @@ assert.equal(
   "San Francisco, CA",
 );
 assert.equal(sanFrancisco2027?.endDateTime, "2027-07-30T15:00:00-07:00");
-assert.equal(
-  communityPosts.some((post) => /july 30, 2027|october 15, 2027/i.test(`${post.slug} ${post.title} ${post.body.join(" ")}`)),
-  false,
-  "2027 calendar dates must not become news/community posts",
+// Dr. Njo's December 22, 2026 PTI 2027 Seminar Series announcement is the one
+// requested post that names the 2027 seminar dates; calendar additions alone still must not.
+assert.deepEqual(
+  communityPosts
+    .filter((post) => /july 30, 2027|october 15, 2027/i.test(`${post.slug} ${post.title} ${post.body.join(" ")}`))
+    .map((post) => post.slug),
+  ["pti-2027-seminar-series"],
+  "2027 calendar dates must not become news/community posts, except Dr. Njo's December 22 seminar series announcement",
 );
 
 const fortyOverFortyPost = communityPosts.find((post) => post.slug === "dental-lifestyles-40-over-40-2026");
@@ -511,7 +515,82 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 40, "Community inventory includes the Dental Entrepreneur Fest panel announcement");
+assert.equal(communityPosts.length, 44, "Community inventory through Christmas 2026");
+assert.equal(new Set(communityPosts.map((post) => post.slug)).size, communityPosts.length);
+{
+  const post = communityPosts.find((item) => item.slug === "merry-christmas-2026");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.publishedAt, "2026-12-25");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  assert.ok(post.body.includes("After all, the greatest gift we can give one another is our time."));
+  for (const id of ["122161059249179596", "DhYmGDKv5kt", "7542266577489084416"]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href.includes(id)), id);
+  }
+}
+{
+  const post = communityPosts.find((item) => item.slug === "testimonial-justus-williams-dec-24");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.title, "Testimonial – Justus Williams");
+  assert.equal(post.category, "Testimonials");
+  assert.equal(post.publishedAt, "2026-12-24");
+  assert.equal(post.image.src, "/media/testimonial-justus-williams-dec-24.webp");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  assert.deepEqual(post.body, [
+    "Grateful for kind words like these from Justus Williams, who bought his first practice.",
+    "“Michael has made this such a smooth process for me. He knew my inexperience, but still guided and protected my decision making. I felt that everything was fairly and graciously handled. I am so grateful for his guidance. I am happy I was able to buy my first practice with Michael.”",
+    "— Justus Williams, Practice Buyer",
+  ]);
+  for (const id of ["https://practicetransitionsinstitute.com/testimonials", "pfbid0m6cS5eoMtzSAQKzUpBrTDmkFAtFATSBpRjkY6UR89z93nH9MKHrtjmqBik6dVut3l", "DhWBp2HhZB3", "7541904200218128385"]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href.includes(id)), id);
+  }
+  assert.ok(!eventPrograms.some((item) => item.slug === post.slug), "December 24 Justus Williams testimonial is news only and must not become an event listing");
+}
+{
+  const post = communityPosts.find((item) => item.slug === "backstage-business-spotlight-dec-23");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.title, "Backstage Business Spotlight");
+  assert.equal(post.publishedAt, "2026-12-23");
+  assert.equal(post.image.src, "/media/backstage-business-spotlight-dec-23.webp");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  assert.deepEqual(post.body, [
+    "Honored to be featured in the Backstage Business Spotlight.",
+    "Through Dental Strategies, I help dentists confidently navigate buying, selling, and transitioning practice ownership—practice valuations, succession planning, exit strategy, acquisitions, sales, and buy-in or buy-out guidance.",
+    "Grateful to The Backstage Pass for the spotlight. You can learn more at backstagedentistry.com.",
+  ]);
+  for (const id of ["pfbid02KMvfZtuPq7ehF3PsMhTAYDXmG9Ywws9wwU8bHRhEtA5og5moqPaANbQGQymDmpQfl", "DhTcYxEx3RY", "7541543183013433344"]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href.includes(id)), id);
+  }
+  assert.ok(communityPosts.some((item) => item.slug === "backstage-business-spotlight-michael-njo"), "September 21 Backstage spotlight article stays separate");
+  assert.ok(!eventPrograms.some((item) => item.slug === post.slug), "December 23 Backstage spotlight is news only and must not become an event listing");
+}
+{
+  const post = communityPosts.find((item) => item.slug === "pti-2027-seminar-series");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.publishedAt, "2026-12-22");
+  assert.equal(post.title, "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  const text = post.body.join("\n");
+  for (const fragment of [
+    "Anaheim — March 12, 2027",
+    "San Francisco — July 30, 2027",
+    "Sacramento — October 15, 2027",
+    "$247 for the first participant ($150 off the regular $397)",
+    "$197 for each additional attendee",
+    "Offer ends December 31, 2026.",
+  ]) {
+    assert.ok(text.includes(fragment), fragment);
+  }
+  const seminarProgram = eventPrograms.filter((item) => item.slug === "mastering-your-dental-transition");
+  assert.equal(seminarProgram.length, 1);
+  assert.ok(seminarProgram[0].relatedLinks?.some((link) => link.href === buildCommunityPostPath(post.slug)));
+  for (const id of ["pfbid0FjUhW79ecZWPXxLGi9gcntS3ADXCVpxdTTAZhHpRaNHL6zoczv5sC4zyiTu1kMvSl", "DhQ4NPXNbqi", "7541180120640843779"]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href.includes(id)), id);
+  }
+}
 {
   const post = communityPosts.find((item) => item.slug === "dental-entrepreneur-fest-2027-panelist");
   assert.ok(post?.showNewsSummary && post.image);
