@@ -134,7 +134,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - Home/profile routes refresh event state hourly and completed events are excluded from current Event schema
   - Current programs that PTI hosts (including Beyond the Chair) set `registrationUrl` so home, news, and community posts hand off to PTI instead of a generic contact CTA
   - The October 2, 2026 Sacramento date stays on Mastering Your Dental Transition (no duplicate date, no news post); speakers and date-gated early-bird pricing stay on that date, with no public flyer. MYDT locations are city/state only, program prose must not name venues/host firms, and occurrence guest labels are prohibited
-  - 2027 Mastering Your Dental Transition dates include San Francisco on July 30, 2027 and Sacramento on October 15, 2027; city/state only, calendar only, no news posts
+  - 2027 Mastering Your Dental Transition dates include San Francisco on July 30, 2027 and Sacramento on October 15, 2027; city/state only, calendar only, no news posts. Exception: Dr. Njo's December 22, 2026 "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)" post (/blog/pti-2027-seminar-series) names these dates at his request and is linked from the seminar card in Upcoming events
   - Beyond the Chair is a workshop and retains The Phillips Group venue/address; seminars and workshops both emit EducationEvent. Dinners and the Leadership Retreat are outside the MYDT city-only rule
   - Every Event Place has a city-only PostalAddress parsed from the final city/state pair, never a street/suite; invalid locations throw rather than omitting the address
 - `src/lib/profile-tabs.ts`
