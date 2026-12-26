@@ -13,6 +13,17 @@ for (const path of INDEXABLE_STATIC_SITE_PATHS) {
   assert.ok(urls.has(buildCanonicalUrl(path)), `Missing static sitemap URL: ${path}`);
 }
 
+// The Christmas greeting appeared on the homepage and in the profile's News tab.
+const greeting = communityPosts.find((post) => post.slug === "merry-christmas-2026");
+assert.ok(greeting);
+for (const path of ["/", "/michael-njo-dds"]) {
+  const entry = entries.find((item) => item.url === buildCanonicalUrl(path));
+  assert.ok(
+    entry?.lastModified && new Date(entry.lastModified) >= new Date(greeting.publishedAt),
+    `Sitemap date for ${path} predates the featured greeting`,
+  );
+}
+
 for (const path of NOINDEX_STATIC_SITE_PATHS) {
   assert.ok(!urls.has(buildCanonicalUrl(path)), `Noindex campaign route should not appear in sitemap: ${path}`);
 }
