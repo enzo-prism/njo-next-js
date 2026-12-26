@@ -19,9 +19,13 @@ Consent model (implemented in the November 6, 2026 production release; the Augus
   `ga-disable-<id>` so no further hits are sent, and GA is not loaded on later visits.
 - **Hotjar and Vercel Analytics are opt-in.** They load only after **Allow analytics**.
 
-The banner still appears until the visitor chooses. **Privacy choices** in the footer clears the
-saved choice and reloads the page so previously loaded analytics are removed before the visitor
-chooses again. A site this small does not qualify for GA4 behavioral modeling, so cookieless
+The banner still appears until the visitor chooses. **Privacy choices** in the footer reopens the
+banner with the existing preference still in effect. Opening it neither changes storage nor loads
+any new providers. Switching from Allow to Decline always reloads the page to unload previously
+allowed scripts. If local storage is blocked, the current history entry carries a decline through
+that reload. The site never infers acceptance from history. If both storage and history writes
+are blocked, the page still reloads to unload those scripts but cannot retain the choice.
+A site this small does not qualify for GA4 behavioral modeling, so cookieless
 pings from EEA/UK/CH visitors who never answer do not appear in standard reports.
 
 ## Source of Truth in Code
@@ -159,7 +163,11 @@ npm run check:parity
 3. On production, clear the saved privacy choice and confirm GA collect requests fire before a choice
    while Hotjar and Vercel Analytics stay absent.
 4. Select **Decline** and confirm no further GA collect requests are sent, including after reload.
-5. Reset through the footer, select **Allow analytics**, and confirm all enabled providers load.
+5. Reopen **Privacy choices** after a saved decline. Check that it stays declined on reopen and
+   reload, with no new provider requests. Select **Allow analytics** and confirm all enabled
+   providers load. Reopen the banner again and verify the current choice is still allowed.
+   Select **Decline** and check that the page reloads with no analytics scripts. Repeat with
+   local storage writes blocked, including changing back to Allow after declining.
 6. Trigger a booking click and a non-submitting form interaction, then confirm only non-sensitive event properties are emitted.
 
 If the preview is protected, use the workflow in `docs/deployment-runbook.md` for CLI smoke checks, then validate browser-side analytics manually.
