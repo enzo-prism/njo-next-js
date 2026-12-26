@@ -1163,9 +1163,14 @@ for (const event of pastEvents) {
   );
 }
 assert.deepEqual(
-  pastEvents.filter((event) => event.soldOut).map((event) => event.id),
-  [],
-  "Sold out requires a source that says the date sold out or registration closed as full",
+  pastEvents.filter((event) => event.soldOut).map(({ id, city, lastDay }) => [id, city, lastDay]),
+  [["practice-blueprint-dinner-el-segundo-2026", "El Segundo", "2026-08-13"]],
+  "Only the August 13 El Segundo dinner has a confirmed sold-out notice",
+);
+assert.deepEqual(
+  archiveNov2[0].events.filter((event) => event.category === "dinner").map((event) => [event.dateLabel, event.city, event.soldOut]),
+  [["August 27, 2026", "Roseville", false], ["August 13, 2026", "El Segundo", true]],
+  "The two August dinner dates have independent capacity records",
 );
 const archiveDec10 = getPastEventYears(new Date("2026-12-10T12:00:00-08:00"));
 assert.deepEqual(

@@ -62,6 +62,16 @@ export const pastEvents: readonly PastEvent[] = [
     city: "Roseville",
     soldOut: false,
   },
+  // Dr. Njo's Aug 13 sold-out announcement applies to El Segundo only.
+  {
+    id: "practice-blueprint-dinner-el-segundo-2026",
+    title: "The Practice Blueprint Dinner",
+    category: "dinner",
+    dateLabel: "August 13, 2026",
+    lastDay: "2026-08-13",
+    city: "El Segundo",
+    soldOut: true,
+  },
   {
     id: "san-francisco-seminar-jul-2026",
     title: MASTERING,
