@@ -375,6 +375,10 @@ async function main() {
       errors.push(`Missing Second Edition video asset: public/${relativePath}`);
     }
   }
+  const captions = await readFile(path.join(publicDirectory, "videos/njo-handbook-second-edition.vtt"), "utf8");
+  if (!captions.includes("or selling one you've spent a lifetime of")) {
+    errors.push("Check the handbook caption against the narration at 1:34.");
+  }
   if (!booksSource.includes('id="book-trailer"') || !booksSource.includes("scroll-mt-28")) {
     errors.push(
       "The books hub must keep the #book-trailer anchor with scroll-mt-28 so it clears the sticky header.",

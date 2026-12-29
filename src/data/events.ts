@@ -114,14 +114,14 @@ export function getOccurrenceRegistrationPrice(
 }
 
 /**
- * Builds display-ready event programs without mutating the editorial source.
+ * Sorts cards by the next remaining date without mutating the editorial source.
  * Callers inject the reference date so rendering and tests use the same clock.
  */
 export function getUpcomingEventPrograms(
   referenceDate: Date,
   programs: readonly EventProgram[] = eventPrograms,
 ): UpcomingEventProgram[] {
-  return programs.flatMap((program) => {
+  const upcoming = programs.flatMap((program) => {
     const occurrences = getProgramOccurrences(program).sort(
       (left, right) => parseDateTime(left.startDateTime) - parseDateTime(right.startDateTime),
     );
@@ -153,6 +153,7 @@ export function getUpcomingEventPrograms(
       },
     ];
   });
+  return upcoming.sort((a, b) => parseDateTime(a.nextDateTime) - parseDateTime(b.nextDateTime));
 }
 
 export type PreviousEventProgram = EventProgram & {

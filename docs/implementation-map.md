@@ -211,8 +211,9 @@ This means author edits can change slugs. If you rename an author on an already-
 
 `src/data/events.ts` drives the event/news content on the Michael Njo profile page and also feeds event-related structured data through `src/seo/structured-data.ts`.
 
-`getUpcomingEventPrograms(referenceDate)` is the upcoming date-state helper, and `getPreviousEventPrograms(referenceDate)` builds the home page Previous Events grouping (completed occurrences by program, each past date badged Sold Out). It derives the next occurrence, removes
-completed programs from current-event UI/schema, and does not mutate editorial data. The home and profile routes use
+`getUpcomingEventPrograms(referenceDate)` orders cards by each program’s next remaining date and excludes completed programs. Event schema sorts individual dates across all programs. Neither operation mutates the editorial data.
+`getPreviousEventPrograms(referenceDate)` groups past occurrences by program on the home page. The separate News archive marks the August 13 El Segundo dinner Sold Out and the August 27 Roseville dinner Completed.
+The home and profile routes use
 hourly ISR so date state refreshes without requiring a deployment. Current registration details hand off to PTI via
 `registrationUrl` (seminar detail pages, or the PTI events hub when a program has no dedicated PTI route). Occurrence-level
 fields such as speakers and date-gated pricing belong to a specific date. The

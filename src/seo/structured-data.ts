@@ -248,8 +248,8 @@ export function buildEventPostalAddress(location: string) {
   };
 }
 
-export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[] =>
-  getUpcomingEventPrograms(referenceDate).flatMap((program) => {
+export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[] => {
+  const nodes = getUpcomingEventPrograms(referenceDate).flatMap((program) => {
     const eventType = program.category === "seminar" || program.category === "workshop" || program.category === "webinar" ? "EducationEvent" : "Event";
     const pageUrl = `${siteMetadata.siteUrl}/michael-njo-dds?tab=news`;
     const occurrences = program.upcomingDates?.length
@@ -280,6 +280,9 @@ export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[
       url: pageUrl,
     }));
   });
+  // A single card may contain dates on either side of another program.
+  return nodes.sort((a, b) => Date.parse(a.startDate) - Date.parse(b.startDate));
+};
 
 const getResourceNodes = (): SchemaNode[] =>
   resources.flatMap((resource): SchemaNode[] => {
