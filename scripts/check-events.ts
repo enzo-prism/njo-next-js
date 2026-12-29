@@ -101,40 +101,65 @@ assert.equal(beforeSeason[2].upcomingDates.length, 1);
 
 const augustView = getUpcomingEventPrograms(new Date("2026-08-17T12:00:00-07:00"));
 assert.equal(augustView.length, 7, "Completed programs must not render as upcoming");
-assert.equal(augustView[0].slug, "mastering-your-dental-transition");
-assert.equal(augustView[0].nextDateLabel, "October 2, 2026");
-assert.equal(
-  augustView[0].nextOccurrence.location,
-  "Sacramento, CA",
-);
-assert.equal(augustView[0].upcomingDates.length, 4);
-assert.equal(augustView[0].completedOccurrences.length, 2);
-assert.equal(augustView[0].scheduleLabel, "4 dates");
-assert.equal(augustView[0].completedEventsLabel, "2 completed dates");
-assert.equal(augustView[1].slug, "beyond-the-chair-anaheim");
-assert.equal(augustView[1].nextDateLabel, "September 25, 2026");
-assert.equal(augustView[1].locationLabel, "The Phillips Group, 2300 E. Katella Ave, Suite 405, Anaheim, CA");
+assert.equal(augustView[0].slug, "beyond-the-chair-anaheim");
+assert.equal(augustView[0].nextDateLabel, "September 25, 2026");
+assert.equal(augustView[0].locationLabel, "The Phillips Group, 2300 E. Katella Ave, Suite 405, Anaheim, CA");
+assert.equal(augustView[1].slug, "mastering-your-dental-transition");
+assert.equal(augustView[1].nextDateLabel, "October 2, 2026");
+assert.equal(augustView[1].nextOccurrence.location, "Sacramento, CA");
+assert.equal(augustView[1].upcomingDates.length, 4);
+assert.equal(augustView[1].completedOccurrences.length, 2);
+assert.equal(augustView[1].scheduleLabel, "4 dates");
+assert.equal(augustView[1].completedEventsLabel, "2 completed dates");
+
+const winter = new Date("2026-12-26T12:00:00-08:00");
+const winterOrder = [
+  "dental-entrepreneur-fest-2027",
+  "panel-of-experts-2027",
+  "mastering-your-dental-transition",
+  "gargle-growth-summit-2027",
+  "panel-of-experts-sacramento-2027",
+];
+for (const programs of [eventPrograms, [...eventPrograms].reverse()]) {
+  assert.deepEqual(
+    getUpcomingEventPrograms(winter, programs).map((program) => program.slug),
+    winterOrder,
+    "Sort cards by their next remaining occurrence, independent of the source order",
+  );
+}
 
 const afterSeason = getUpcomingEventPrograms(new Date("2026-10-03T00:00:00-07:00"));
 assert.equal(afterSeason.length, 6, "The 2027 Anaheim seminar should remain available after the 2026 dates");
-assert.equal(afterSeason[0].nextDateLabel, "March 12, 2027");
-assert.equal(afterSeason[0].upcomingDates.length, 3);
+const afterSeasonSeminar = afterSeason.find((program) => program.slug === seminar.slug);
+assert.ok(afterSeasonSeminar);
+assert.equal(afterSeasonSeminar.nextDateLabel, "March 12, 2027");
+assert.equal(afterSeasonSeminar.upcomingDates.length, 3);
 
 const afterAnaheim = getUpcomingEventPrograms(new Date("2027-03-13T00:00:00-08:00"));
 assert.equal(afterAnaheim.length, 4, "2027 San Francisco and Sacramento seminar dates remain after Anaheim");
-assert.equal(afterAnaheim[0].nextDateLabel, "July 30, 2027");
+const afterAnaheimSeminar = afterAnaheim.find((program) => program.slug === seminar.slug);
+assert.ok(afterAnaheimSeminar);
+assert.equal(afterAnaheimSeminar.nextDateLabel, "July 30, 2027");
 assert.equal(
-  afterAnaheim[0].nextOccurrence.location,
+  afterAnaheimSeminar.nextOccurrence.location,
   "San Francisco, CA",
 );
-assert.equal(afterAnaheim[0].upcomingDates.length, 2);
+assert.equal(afterAnaheimSeminar.upcomingDates.length, 2);
 
 const afterSanFrancisco = getUpcomingEventPrograms(new Date("2027-07-31T00:00:00-07:00"));
 assert.equal(afterSanFrancisco.length, 4, "Sacramento October 15, 2027 should remain after San Francisco");
-assert.equal(afterSanFrancisco[0].nextDateLabel, "October 15, 2027");
+const afterSanFranciscoSeminar = afterSanFrancisco.find((program) => program.slug === seminar.slug);
+assert.ok(afterSanFranciscoSeminar);
+assert.equal(afterSanFranciscoSeminar.nextDateLabel, "October 15, 2027");
 assert.equal(
-  afterSanFrancisco[0].nextOccurrence.location,
+  afterSanFranciscoSeminar.nextOccurrence.location,
   "Sacramento, CA",
+);
+
+assert.deepEqual(
+  afterSanFrancisco.map((program) => program.nextDateTime.slice(0, 10)),
+  ["2027-09-23", "2027-10-14", "2027-10-15", "2027-10-21"],
+  "Summer dates must roll off and the later dinner must move behind the seminar",
 );
 
 const afterFinal = getUpcomingEventPrograms(new Date("2027-10-16T00:00:00-07:00"));

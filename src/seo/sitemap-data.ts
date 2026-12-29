@@ -15,7 +15,7 @@ export function buildSitemapEntries(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = INDEXABLE_STATIC_SITE_PATHS.map((path) => ({
     url: buildCanonicalUrl(path),
     ...(["/", "/michael-njo-dds"].includes(path)
-      ? { lastModified: new Date(path === "/" ? "2026-12-25T00:00:00Z" : "2026-12-26T00:00:00Z") }
+      ? { lastModified: new Date("2026-12-29T00:00:00Z") }
       : ["/testimonials", "/books"].includes(path)
         ? { lastModified: new Date("2026-12-22T00:00:00Z") }
         : path === "/resources"

@@ -100,6 +100,8 @@ Use these checks on the preview deployment and repeat the read-only checks on th
 - Confirm HTTP 200, the canonical detail URL, sitemap inclusion, and the `llms.txt` resource links. The recommendation is a `BlogPosting` by Michael; its separate `Book` node credits the three book authors. Do not invent a cover, book release date, publisher, or rating.
 - Match the production deployment’s Git commit to the released `main` commit and confirm `michaelnjodds.com` resolves to that ready deployment. A successful build or merged commit alone does not establish that the feature is live.
 
+Verify that Home and News list programs by next date, with individual schema dates in order. On News check the August 13, 2026 El Segundo sellout and the completed August 27 Roseville dinner. Neither past dinner should offer registration.
+
 ## 4. Production Deployment
 
 ### November 18, 2026 bestseller news release
