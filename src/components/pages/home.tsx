@@ -166,9 +166,9 @@ export default function Home({
     bookReviews.find((review) => review.body.length < 220) ?? bookReviews[0];
   const upcomingEventPrograms = getUpcomingEventPrograms(referenceDate);
   const previousEventPrograms = getPreviousEventPrograms(referenceDate);
-  // The greeting stays in News after the Pacific holiday week.
+  // The greeting stays in News after Christmas Day in Pacific time.
   const greeting = referenceDate >= new Date("2026-12-25T00:00:00-08:00") &&
-    referenceDate < new Date("2027-01-01T00:00:00-08:00")
+    referenceDate < new Date("2026-12-26T00:00:00-08:00")
     ? getCommunityPostBySlug("merry-christmas-2026")
     : undefined;
 
