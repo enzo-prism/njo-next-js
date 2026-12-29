@@ -17,6 +17,7 @@ import {
   SEASON_OPT_OUT_KEY,
   SEASON_PHASE_ATTRIBUTE,
   SEASON_PREVIEW_KEY,
+  activeSeason,
   buildSeasonScript,
   christmas2026,
   isSeasonInRange,
@@ -46,6 +47,9 @@ const root = process.cwd();
 const at = (iso: string) => new Date(iso);
 
 // Pacific is UTC-8 in late November and December 2026.
+assert.ok(activeSeason);
+assert.equal(isSeasonInRange(activeSeason, at("2026-12-26T07:59:59Z")), true);
+assert.equal(isSeasonInRange(activeSeason, at("2026-12-26T08:00:00Z")), false);
 assert.equal(isSeasonInRange(christmas2026, at("2026-11-27T07:59:59Z")), false, "Nov 26 23:59 PT is off");
 assert.equal(isSeasonInRange(christmas2026, at("2026-11-27T08:00:00Z")), true, "Nov 27 00:00 PT is on");
 assert.equal(isSeasonInRange(christmas2026, at("2026-12-25T18:00:00Z")), true, "Christmas Day is on");

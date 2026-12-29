@@ -131,6 +131,13 @@ What makes Michael truly special is that he genuinely cares about his clients an
 
 If you are looking for someone who will go above and beyond to get you to the finish line, Michael Njo is the person you want by your side. I cannot recommend him highly enough!`;
 
+// Use the same three complete opening paragraphs as PTI.
+const sierk = testimonialPages.find(({ slug }) => slug === "jon-sierk");
+assert.ok(sierk);
+assert.equal(sierk.quote.split("\n\n").length, 3);
+assert.equal(sierk.quote.length, 1191);
+assert.ok(sierk.quote.endsWith("deliver an exceptional patient experience."));
+
 const valentina = testimonialPages.find((testimonial) => testimonial.author === "Valentina Holina");
 assert.ok(valentina, "Valentina Holina's supplied Google review must be included.");
 assert.equal(valentina.source, "google");
