@@ -69,6 +69,43 @@ const nextLevelCeoPressReleaseLink = {
 
 export const communityPosts: CommunityPost[] = [
   {
+    slug: "dental-entrepreneur-fest-2027-kickoff",
+    showNewsSummary: true,
+    title: "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando",
+    description: "Looking for a strong way to kick off 2027? Join me on Saturday, January 16 at Dental Entrepreneur Fest 2027 at the Renaissance Orlando at SeaWorld.",
+    publishedAt: "2026-12-29",
+    image: {
+      src: "/media/dental-entrepreneur-fest-2027-panelist.webp",
+      width: 1254,
+      height: 1254,
+      alt: "Dr. Michael Njo, DDS, on the Dental Entrepreneur Fest 2027 panelist flyer with a QR code for the January 16–17 event in Orlando.",
+      caption: "Dr. Michael Njo joins the January 16 panel at Dental Entrepreneur Fest 2027.",
+    },
+    links: [
+      {
+        href: "https://dentalentrepreneurfest.com/",
+        label: "View the festival program and registration",
+      },
+      {
+        href: "https://www.facebook.com/photo/?fbid=122161460715179596",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/Dhi6iP6Bbsz/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:share:7543716609631350785/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      "Looking for a strong way to kick off 2027? Join me on Saturday, January 16 at Dental Entrepreneur Fest 2027 at the Renaissance Orlando at SeaWorld.",
+      "I'm excited to be on the panel alongside fellow practice owners, coaches, consultants, speakers, and industry builders. Whether you're growing a practice, building a dental business, or exploring what's next in your career, it's a great room to exchange ideas, ask real questions, and discover new collaborations.",
+      "Check out DentalEntrepreneurFest.com or scan the QR code on the graphic to grab your spot—hope to see you in Orlando!",
+    ],
+  },
+  {
     slug: "merry-christmas-2026",
     showNewsSummary: true,
     title: "Merry Christmas 2026",

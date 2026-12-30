@@ -434,6 +434,10 @@ export const eventPrograms: EventProgram[] = [
     archiveLabel: "Completed",
     relatedLinks: [
       {
+        label: "Read Dr. Njo’s December 29 invitation to Orlando",
+        href: "/blog/dental-entrepreneur-fest-2027-kickoff",
+      },
+      {
         label: "Read Dr. Njo’s panelist announcement",
         href: "/blog/dental-entrepreneur-fest-2027-panelist",
       },

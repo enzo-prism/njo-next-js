@@ -540,7 +540,30 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 44, "Community inventory through Christmas 2026");
+assert.equal(communityPosts.length, 45, "Community inventory through December 29 Festival invitation");
+{
+  const post = communityPosts.find((item) => item.slug === "dental-entrepreneur-fest-2027-kickoff");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.title, "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando");
+  assert.equal(post.publishedAt, "2026-12-29");
+  assert.equal(post.image.src, "/media/dental-entrepreneur-fest-2027-panelist.webp");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  assert.deepEqual(post.body, [
+      "Looking for a strong way to kick off 2027? Join me on Saturday, January 16 at Dental Entrepreneur Fest 2027 at the Renaissance Orlando at SeaWorld.",
+      "I'm excited to be on the panel alongside fellow practice owners, coaches, consultants, speakers, and industry builders. Whether you're growing a practice, building a dental business, or exploring what's next in your career, it's a great room to exchange ideas, ask real questions, and discover new collaborations.",
+      "Check out DentalEntrepreneurFest.com or scan the QR code on the graphic to grab your spot—hope to see you in Orlando!",
+    ]);
+  for (const href of ["https://www.facebook.com/photo/?fbid=122161460715179596", "https://www.instagram.com/p/Dhi6iP6Bbsz/", "https://www.linkedin.com/feed/update/urn:li:share:7543716609631350785/"]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href === href), href);
+  }
+  const festival = eventPrograms.filter((item) => item.title === "Dental Entrepreneur Fest 2027" && item.nextDateLabel === "January 16, 2027");
+  assert.equal(festival.length, 1);
+  assert.ok(!eventPrograms.some((item) => item.slug === post.slug), "The December 29 invitation reuses the existing Festival event");
+  for (const href of [buildCommunityPostPath(post.slug), "/blog/dental-entrepreneur-fest-2027-panelist"]) {
+    assert.ok(festival[0].relatedLinks?.some((link) => link.href === href), href);
+  }
+}
 assert.equal(new Set(communityPosts.map((post) => post.slug)).size, communityPosts.length);
 {
   const post = communityPosts.find((item) => item.slug === "merry-christmas-2026");
