@@ -1,6 +1,7 @@
 export type ProfileTab = "overview" | "news";
 
 const newsSectionIds = new Set([
+  "dental-entrepreneur-fest-2027-kickoff",
   "merry-christmas-2026",
   "testimonial-justus-williams-dec-24",
   "backstage-business-spotlight-dec-23",
