@@ -1,4 +1,4 @@
-import { getUpcomingEventPrograms } from "@/data/events";
+import { getUpcomingEventPrograms, type EventProgram } from "@/data/events";
 import { bookTrailer } from "@/data/book-trailer";
 import { interviewVideo as interviewVideoAssets } from "@/data/interview-video";
 import { boomCloudPodcastEpisode, PODCAST_PATH } from "@/data/podcast-episode";
@@ -72,6 +72,12 @@ export const organizationProfile = {
   logo: siteMetadata.logo,
 };
 
+export const practiceTransitionsInstitute = {
+  id: `${siteMetadata.siteUrl}#pti`,
+  name: "Practice Transitions Institute",
+  url: "https://practicetransitionsinstitute.com/",
+};
+
 export const faqItems: FAQItem[] = [
   {
     question: "Who is Dr. Michael Njo?",
@@ -137,10 +143,10 @@ export const resources: ResourceHighlight[] = [
   },
   {
     type: "EducationalOrganization",
-    name: "Practice Transitions Institute",
+    name: practiceTransitionsInstitute.name,
     description:
       "Specialized education and training for dental professionals on practice transitions and growth strategies.",
-    url: "https://practicetransitionsinstitute.com/",
+    url: practiceTransitionsInstitute.url,
   },
 ];
 
@@ -248,6 +254,29 @@ export function buildEventPostalAddress(location: string) {
   };
 }
 
+function buildEventOrganizer(program: Pick<EventProgram, "conferenceHost" | "onlineHost" | "category">): SchemaNode | undefined {
+  const host = program.conferenceHost ?? program.onlineHost;
+  if (host) {
+    return {
+      "@type": "Organization",
+      name: host.name,
+      url: host.url,
+    };
+  }
+
+  if (program.category === "dinner") {
+    // Unconfirmed dinner hosts stay omitted rather than inventing an organizer.
+    return undefined;
+  }
+
+  return {
+    "@type": "Organization",
+    "@id": practiceTransitionsInstitute.id,
+    name: practiceTransitionsInstitute.name,
+    url: practiceTransitionsInstitute.url,
+  };
+}
+
 export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[] => {
   const nodes = getUpcomingEventPrograms(referenceDate).flatMap((program) => {
     const eventType = program.category === "seminar" || program.category === "workshop" || program.category === "webinar" ? "EducationEvent" : "Event";
@@ -270,9 +299,7 @@ export const buildUpcomingEventNodes = (referenceDate = new Date()): SchemaNode[
         name: occurrence.location,
         address: program.venueAddress ? { "@type": "PostalAddress", ...program.venueAddress } : buildEventPostalAddress(occurrence.location),
       },
-      organizer: program.conferenceHost ? { "@type": "Organization", ...program.conferenceHost } : program.onlineHost ? { "@type": "Organization", ...program.onlineHost } : program.category === "dinner" ? undefined : {
-        "@id": `${siteMetadata.siteUrl}#pti`,
-      },
+      organizer: buildEventOrganizer(program),
       performer: program.category === "dinner" || (program.conferenceHost && !program.confirmedPanelist) ? undefined : {
         "@id": personProfile.id,
       },
@@ -296,7 +323,7 @@ const getResourceNodes = (): SchemaNode[] =>
     return [
       {
         "@type": "EducationalOrganization",
-        "@id": `${siteMetadata.siteUrl}#pti`,
+        "@id": practiceTransitionsInstitute.id,
         name: resource.name,
         description: resource.description,
         url: resource.url,
@@ -339,7 +366,7 @@ const getCoreGraphNodes = (): SchemaNode[] => {
     url: siteMetadata.siteUrl,
     image: heroImage.url,
     sameAs: siteMetadata.sameAs,
-    affiliation: { "@type": "Organization", "@id": "https://practicetransitionsinstitute.com/#business", name: "Practice Transitions Institute", url: "https://practicetransitionsinstitute.com/" },
+    affiliation: { "@type": "Organization", "@id": "https://practicetransitionsinstitute.com/#business", name: practiceTransitionsInstitute.name, url: practiceTransitionsInstitute.url },
     worksFor: {
       "@id": organizationProfile.id,
     },
