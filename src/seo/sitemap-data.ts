@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { INDEXABLE_STATIC_SITE_PATHS } from "@/config/routes";
 import { buildResourceArticlePath, resourceArticles } from "@/data/resource-articles";
-import { buildCommunityPostPath, communityPosts } from "@/data/community-posts";
+import { buildCommunityPostPath, communityPosts, getCommunityPostUpdatedAt } from "@/data/community-posts";
 import { buildCanonicalUrl } from "@/seo/canonical";
 
 function parseLastModified(value?: string): Date | undefined {
@@ -34,7 +34,7 @@ export function buildSitemapEntries(): MetadataRoute.Sitemap {
 
   const communityPostEntries: MetadataRoute.Sitemap = communityPosts.map((post) => ({
     url: buildCanonicalUrl(buildCommunityPostPath(post.slug)),
-    lastModified: parseLastModified(post.publishedAt),
+    lastModified: parseLastModified(getCommunityPostUpdatedAt(post)),
     changeFrequency: "monthly",
     priority: 0.6,
   }));

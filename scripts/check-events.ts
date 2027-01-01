@@ -8,7 +8,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { withIrReplaceableTitle } from "@/components/irreplaceable-book-title";
 import { IrreplaceableNewsCard } from "@/components/irreplaceable-news-card";
 import CommunityPostDetailPage from "@/components/pages/community-post-detail";
-import { buildCommunityPostPath, communityPosts, getCommunityPostLinks } from "@/data/community-posts";
+import {
+  buildCommunityPostPath,
+  communityPosts,
+  getCommunityPostArchiveLinks,
+  getCommunityPostLinks,
+  getCommunityPostUpdatedAt,
+} from "@/data/community-posts";
 import {
   eventPrograms,
   getOccurrenceRegistrationPrice,
@@ -379,13 +385,15 @@ assert.equal(
 );
 assert.equal(sanFrancisco2027?.endDateTime, "2027-07-30T15:00:00-07:00");
 // Dr. Njo's December 22, 2026 PTI 2027 Seminar Series announcement is the one
-// requested post that names the 2027 seminar dates; calendar additions alone still must not.
+// requested post that names the 2027 seminar dates; the December 30 last-chance
+// social post is archived on that same page. Calendar additions alone still must not
+// become separate news posts.
 assert.deepEqual(
   communityPosts
     .filter((post) => /july 30, 2027|october 15, 2027/i.test(`${post.slug} ${post.title} ${post.body.join(" ")}`))
     .map((post) => post.slug),
   ["pti-2027-seminar-series"],
-  "2027 calendar dates must not become news/community posts, except Dr. Njo's December 22 seminar series announcement",
+  "2027 calendar dates must not become news/community posts, except Dr. Njo's PTI 2027 Seminar Series announcement",
 );
 
 const fortyOverFortyPost = communityPosts.find((post) => post.slug === "dental-lifestyles-40-over-40-2026");
@@ -655,24 +663,51 @@ assert.equal(new Set(communityPosts.map((post) => post.slug)).size, communityPos
 {
   const post = communityPosts.find((item) => item.slug === "pti-2027-seminar-series");
   assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.heroImageLabel, "December 22, 2026 announcement graphic");
   assert.equal(post.publishedAt, "2026-12-22");
-  assert.equal(post.title, "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)");
+  assert.equal(getCommunityPostUpdatedAt(post), "2026-12-30");
+  assert.equal(post.title, "PTI 2027 Seminar Series — Mastering Your Dental Transition");
+  assert.equal(post.category, "Events and Webinars");
   assert.equal(resolveProfileTab("", "#" + post.slug), "news");
   assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  assert.match(post.description, /ended December 31, 2026/i);
+  assert.equal(/don't miss out/i.test(`${post.title} ${post.description} ${post.body.join(" ")}`), false);
+  assert.equal(/\boffer ends december 31, 2026\b/i.test(post.body.join(" ")), false);
   const text = post.body.join("\n");
   for (const fragment of [
+    "The $150 end-of-year savings offer ended December 31, 2026",
+    "Registration remains open at the standard rate",
     "Anaheim — March 12, 2027",
     "San Francisco — July 30, 2027",
     "Sacramento — October 15, 2027",
-    "$247 for the first participant ($150 off the regular $397)",
-    "$197 for each additional attendee",
-    "Offer ends December 31, 2026.",
   ]) {
     assert.ok(text.includes(fragment), fragment);
+  }
+  const lastChance = post.archives?.find((archive) => archive.publishedAt === "2026-12-30");
+  assert.ok(lastChance, "December 30 last-chance social post must be archived on the seminar series page");
+  assert.equal(lastChance?.title, "PTI 2027 Seminar Series — Last Chance to Save $150");
+  assert.equal(lastChance?.image?.src, "/media/pti-2027-seminar-series-last-chance-dec-30.webp");
+  assert.ok(existsSync(path.join(process.cwd(), "public", lastChance?.image?.src ?? "")));
+  const archiveText = lastChance?.body.join("\n") ?? "";
+  for (const fragment of [
+    "On December 30, 2026",
+    "That offer ended the next day, December 31, 2026.",
+    "$247 for the first participant ($150 off the regular $397)",
+    "$197 for each additional attendee",
+    "standard registration",
+  ]) {
+    assert.ok(archiveText.includes(fragment), fragment);
+  }
+  for (const id of ["122161558767179596", "DhlewGwNUj9", "7544079229693444096"]) {
+    assert.ok(getCommunityPostArchiveLinks(lastChance!).some((link) => link.href.includes(id)), id);
   }
   const seminarProgram = eventPrograms.filter((item) => item.slug === "mastering-your-dental-transition");
   assert.equal(seminarProgram.length, 1);
   assert.ok(seminarProgram[0].relatedLinks?.some((link) => link.href === buildCommunityPostPath(post.slug)));
+  assert.equal(
+    seminarProgram[0].relatedLinks?.find((link) => link.href === buildCommunityPostPath(post.slug))?.label,
+    "Read the PTI 2027 Seminar Series announcement",
+  );
   for (const id of ["pfbid0FjUhW79ecZWPXxLGi9gcntS3ADXCVpxdTTAZhHpRaNHL6zoczv5sC4zyiTu1kMvSl", "DhQ4NPXNbqi", "7541180120640843779"]) {
     assert.ok(getCommunityPostLinks(post).some((link) => link.href.includes(id)), id);
   }
@@ -962,13 +997,30 @@ function countBodyMeasure(html: string) {
 
 for (const post of communityPosts) {
   const html = renderCommunityPost(post.slug);
-  const expected = post.body.length + getCommunityPostLinks(post).length;
+  const archiveMeasure = (post.archives ?? []).reduce(
+    (count, archive) => count + archive.body.length + getCommunityPostArchiveLinks(archive).length,
+    0,
+  );
+  const expected = post.body.length + getCommunityPostLinks(post).length + archiveMeasure;
   assert.equal(
     countBodyMeasure(html),
     expected,
     `${post.slug} must put 54ch on every body paragraph and labeled link`,
   );
   assert.equal(html.includes("max-w-[68ch]"), false, `${post.slug} must not use the 68ch measure`);
+}
+
+{
+  const html = renderCommunityPost("pti-2027-seminar-series");
+  assert.ok(html.includes("December 22, 2026 announcement graphic"), "December 22 savings graphic must be labeled as a dated announcement");
+  assert.ok(html.includes("December 30, 2026 archive"), "Last-chance graphic must be framed as a dated archive");
+  assert.ok(html.includes("Dated December 30, 2026 archive graphic"));
+  assert.ok(html.includes("%2Fmedia%2Fpti-2027-seminar-series-last-chance-dec-30.webp"));
+  assert.ok(html.includes("id=\"archive-2026-12-30\""));
+  assert.ok(html.includes("href=\"https://www.facebook.com/photo/?fbid=122161558767179596\""));
+  assert.ok(html.includes("href=\"https://www.instagram.com/p/DhlewGwNUj9/\""));
+  assert.ok(html.includes("href=\"https://www.linkedin.com/feed/update/urn:li:share:7544079229693444096/\""));
+  assert.equal(html.includes("Don't miss out on end-of-year savings"), false);
 }
 
 const nextLevelCeoHtml = renderCommunityPost("dr-michael-njo-featured-on-next-level-ceo-tv");

@@ -220,9 +220,12 @@ fields such as speakers and date-gated pricing belong to a specific date. The
 October 2, 2026 Sacramento seminar stays on the existing Mastering Your Dental Transition program
 with its speakers and pricing but no public flyer; do not duplicate that date or add a news/community post for it.
 The 2027 seminar calendar adds San Francisco on July 30, 2027 and Sacramento on October 15, 2027
-as ordinary city-date occurrences. Mastering Your Dental Transition seminar locations are city and state only,
+as ordinary city-date occurrences. Do not add news/community posts for those dates, except Dr. Njo's
+`/blog/pti-2027-seminar-series` announcement, which also archives his December 30, 2026 last-chance
+social post. The $150 end-of-year offer ended December 31, 2026 and must not be presented as live.
+Mastering Your Dental Transition seminar locations are city and state only,
 with no venue or host firm in public program/occurrence prose (including titles, headlines, labels, and flyer alt text) and no occurrence `guestLabel`
-(Dr. Njo, Nov 2 2026); do not add news/community posts for those dates. Beyond the Chair is a `workshop`:
+(Dr. Njo, Nov 2 2026). Beyond the Chair is a `workshop`:
 it retains The Phillips Group venue/address and its visible workshop badge. Seminars and workshops both emit
 `EducationEvent`. Dinners and the Leadership Retreat may also name venues. Every Event `Place` includes a
 city-only `PostalAddress` derived from the final city/state pair in its location, never a street or suite;
