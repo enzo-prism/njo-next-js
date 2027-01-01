@@ -1,6 +1,6 @@
 import { buildResourceArticlePath, getResourceArticleByPath, resourceArticles } from "@/data/resource-articles";
 import { buildSecondEditionBookNode } from "@/data/books";
-import { getCommunityPostByPath, getCommunityPostCategory } from "@/data/community-posts";
+import { getCommunityPostByPath, getCommunityPostCategory, getCommunityPostUpdatedAt } from "@/data/community-posts";
 import { testimonialPages } from "@/data/testimonials";
 import { LEGACY_TESTIMONIAL_SLUGS } from "@/config/routes";
 import { CANONICAL_ORIGIN, SOCIAL_SHARE_IMAGE } from "@/config/site";
@@ -484,7 +484,7 @@ function buildCommunityPostStructuredData(pathname: string): SchemaNode | null {
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: getCommunityPostUpdatedAt(post),
     inLanguage: "en",
     articleSection: getCommunityPostCategory(post),
     image: imageId ? { "@id": imageId } : undefined,

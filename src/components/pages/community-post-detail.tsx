@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { PhotoStory } from "@/components/PhotoStory";
 import { ReinventionFilm } from "@/components/ReinventionFilm";
 import Link from "next/link";
@@ -10,13 +11,22 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CONTACT_PATH } from "@/config/site";
-import { getCommunityPostCategory, getCommunityPostLinks, type CommunityPost } from "@/data/community-posts";
+import {
+  getCommunityPostArchiveLinks,
+  getCommunityPostCategory,
+  getCommunityPostLinks,
+  type CommunityPost,
+} from "@/data/community-posts";
 import { eventPrograms } from "@/data/events";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${value}T00:00:00Z`),
   );
+}
+
+function CommunityPostParagraph({ children }: { children: ReactNode }) {
+  return <p className="max-w-[54ch] break-words [overflow-wrap:anywhere]">{children}</p>;
 }
 
 export default function CommunityPostDetailPage({ post }: { post: CommunityPost }) {
@@ -85,13 +95,21 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
             <EpisodePlayer videoId={post.youtubeId} title={post.title} poster={post.image.src} alt={post.image.alt} />
           </div>
         ) : post.image ? (
-          <figure className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
-            <CommunityPostGraphic
-              image={post.image}
-              priority
-              sizes="(max-width: 768px) 100vw, 896px"
-            />
-          </figure>
+          <div className="space-y-3">
+            {post.heroImageLabel ? (
+              <p className="inline-flex items-center gap-2 text-sm uppercase tracking-wide text-muted-foreground">
+                <CalendarDays className="h-4 w-4" />
+                {post.heroImageLabel}
+              </p>
+            ) : null}
+            <figure className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
+              <CommunityPostGraphic
+                image={post.image}
+                priority
+                sizes="(max-width: 768px) 100vw, 896px"
+              />
+            </figure>
+          </div>
         ) : null}
 
         {post.embedUrl ? (
@@ -111,12 +129,12 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
         {!post.moments && <Card className="border-border/80 bg-background">
           <CardContent className="space-y-5 p-6 text-lg leading-relaxed text-slate-700 md:p-8">
             {post.body.map((paragraph) => (
-              <p key={paragraph} className="max-w-[54ch] break-words [overflow-wrap:anywhere]">
+              <CommunityPostParagraph key={paragraph}>
                 {withIrReplaceableTitle(paragraph)}
-              </p>
+              </CommunityPostParagraph>
             ))}
             {postLinks.map((item) => (
-              <p key={item.href} className="max-w-[54ch] break-words [overflow-wrap:anywhere]">
+              <CommunityPostParagraph key={item.href}>
                 <a
                   href={item.href}
                   target="_blank"
@@ -125,10 +143,62 @@ export default function CommunityPostDetailPage({ post }: { post: CommunityPost 
                 >
                   {item.label}
                 </a>
-              </p>
+              </CommunityPostParagraph>
             ))}
           </CardContent>
         </Card>}
+
+        {post.archives?.map((archive) => {
+          const archiveLinks = getCommunityPostArchiveLinks(archive);
+          const headingId = `archive-${archive.publishedAt}-title`;
+          return (
+            <section
+              key={archive.publishedAt}
+              id={`archive-${archive.publishedAt}`}
+              aria-labelledby={headingId}
+              className="space-y-5"
+            >
+              <header className="space-y-2">
+                <p className="inline-flex items-center gap-2 text-sm uppercase tracking-wide text-muted-foreground">
+                  <CalendarDays className="h-4 w-4" />
+                  {formatDate(archive.publishedAt)} archive
+                </p>
+                <h2 id={headingId} className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+                  {withIrReplaceableTitle(archive.title)}
+                </h2>
+              </header>
+              {archive.image ? (
+                <figure className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
+                  <CommunityPostGraphic
+                    image={archive.image}
+                    sizes="(max-width: 768px) 100vw, 896px"
+                  />
+                </figure>
+              ) : null}
+              <Card className="border-border/80 bg-background">
+                <CardContent className="space-y-5 p-6 text-lg leading-relaxed text-slate-700 md:p-8">
+                  {archive.body.map((paragraph) => (
+                    <CommunityPostParagraph key={paragraph}>
+                      {withIrReplaceableTitle(paragraph)}
+                    </CommunityPostParagraph>
+                  ))}
+                  {archiveLinks.map((item) => (
+                    <CommunityPostParagraph key={item.href}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-brand underline underline-offset-4"
+                      >
+                        {item.label}
+                      </a>
+                    </CommunityPostParagraph>
+                  ))}
+                </CardContent>
+              </Card>
+            </section>
+          );
+        })}
 
         <div className="flex flex-wrap gap-3">
           {matchingEvent?.registrationUrl ? (

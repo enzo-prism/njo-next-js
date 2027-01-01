@@ -277,7 +277,7 @@ export const eventPrograms: EventProgram[] = [
     registrationUrl: "https://practicetransitionsinstitute.com/events/practice-transition-seminar",
     relatedLinks: [
       {
-        label: "Read the PTI 2027 Seminar Series end-of-year savings announcement",
+        label: "Read the PTI 2027 Seminar Series announcement",
         href: "/blog/pti-2027-seminar-series",
       },
     ],
