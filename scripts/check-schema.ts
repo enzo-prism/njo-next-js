@@ -3,7 +3,11 @@ import { buildResourceArticlePath, resourceArticles } from "@/data/resource-arti
 import { buildCommunityPostPath } from "@/data/community-posts";
 import { testimonialPages } from "@/data/testimonials";
 import { buildPageStructuredData } from "@/seo/route-structured-data";
-import { buildEventPostalAddress, buildUpcomingEventNodes } from "@/seo/structured-data";
+import {
+  buildEventPostalAddress,
+  buildUpcomingEventNodes,
+  practiceTransitionsInstitute,
+} from "@/seo/structured-data";
 
 const forbiddenTypes = new Set(["Review", "AggregateRating", "Rating"]);
 
@@ -146,15 +150,57 @@ const expectedEventCities: Record<string, [string, string]> = {
   "The Phillips Group, 2300 E. Katella Ave, Suite 405, Anaheim, CA": ["Anaheim", "CA"],
 };
 // Start before the season so completed workshops/retreats are also covered.
+function assertEventOrganizerUrl(node: Record<string, unknown>) {
+  if (node.name === "Panel of Experts Dinner") {
+    assert.equal(node.organizer, undefined, "No unconfirmed dinner organizer");
+    return;
+  }
+
+  const organizer = node.organizer as Record<string, unknown> | undefined;
+  assert.ok(organizer, `${node.name} must emit an organizer`);
+  assert.equal(organizer["@type"], "Organization", `${node.name} organizer must be an Organization`);
+  assert.equal(typeof organizer.name, "string", `${node.name} organizer is missing name`);
+  assert.match(
+    String(organizer.url),
+    /^https:\/\//,
+    `${node.name} organizer is missing a valid https url`,
+  );
+
+  const expectedOrganizerByName: Record<string, { name: string; url: string; id?: string }> = {
+    "The 2027 Insurance Playbook": {
+      name: "Insurance Untangled",
+      url: "https://www.insuranceuntangled.com/events/",
+    },
+    "Dental Entrepreneur Fest 2027": {
+      name: "Dental Entrepreneur Fest",
+      url: "https://dentalentrepreneurfest.com/",
+    },
+    "GARGLE: The Growth Summit": {
+      name: "Gargle",
+      url: "https://gargle.com/",
+    },
+  };
+  const expected = expectedOrganizerByName[String(node.name)] ?? {
+    name: practiceTransitionsInstitute.name,
+    url: practiceTransitionsInstitute.url,
+    id: practiceTransitionsInstitute.id,
+  };
+  assert.equal(organizer.name, expected.name, `${node.name} organizer name drifted`);
+  assert.equal(organizer.url, expected.url, `${node.name} organizer url drifted`);
+  if (expected.id) {
+    assert.equal(organizer["@id"], expected.id, `${node.name} organizer @id drifted`);
+  }
+}
+
 const allEventNodes = buildUpcomingEventNodes(new Date("2026-01-01T00:00:00-08:00"));
 assert.equal(allEventNodes.length, 16);
 for (const node of [...allEventNodes, ...buildUpcomingEventNodes()]) {
   const place = node.location as Record<string, unknown>;
+  assertEventOrganizerUrl(node);
   if (node.name === "The 2027 Insurance Playbook") {
     assert.equal(place["@type"], "VirtualLocation");
     assert.equal(node.eventAttendanceMode, "https://schema.org/OnlineEventAttendanceMode");
     assert.equal(node.endDate, "2026-12-09T11:00:00-08:00");
-    assert.equal((node.organizer as Record<string, unknown>).name, "Insurance Untangled");
     continue;
   }
   assert.equal(place["@type"], "Place");
@@ -202,7 +248,17 @@ for (const node of dinnerNodes) {
   assert.equal(node["@type"], "Event");
   assert.equal(node.endDate, undefined);
   assert.equal(node.performer, undefined, "No unconfirmed dinner speakers");
-  assert.equal(node.organizer, undefined, "No unconfirmed dinner organizer");
+  assertEventOrganizerUrl(node);
+}
+
+const profileEventGraph = buildPageStructuredData("/michael-njo-dds")?.["@graph"] as Array<Record<string, unknown>>;
+const profileEventNodes = profileEventGraph.filter((node) => {
+  const type = node["@type"];
+  return type === "Event" || type === "EducationEvent";
+});
+assert.ok(profileEventNodes.length > 0, "The profile page must emit Event JSON-LD");
+for (const node of profileEventNodes) {
+  assertEventOrganizerUrl(node);
 }
 assert.ok(!JSON.stringify(augustEventNodes).includes("2026-04-10"), "Past April event must not remain in schema");
 assert.ok(!JSON.stringify(augustEventNodes).includes("2026-07-17"), "Past July event must not remain in schema");

@@ -40,6 +40,14 @@ function fileSha256(relativePath: string) {
 
 const sourceSnapshot = JSON.stringify(eventPrograms);
 
+for (const program of eventPrograms) {
+  for (const host of [program.conferenceHost, program.onlineHost]) {
+    if (!host) continue;
+    assert.ok(host.name.trim(), `${program.slug} host name is required`);
+    assert.match(host.url, /^https:\/\//, `${program.slug} host url must be an https URL`);
+  }
+}
+
 function normalizeVenueText(value: string): string {
   return value.normalize("NFKC")
     .replace(/\p{Cf}/gu, "")

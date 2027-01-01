@@ -137,6 +137,7 @@ For implementation workflow details, also read `docs/implementation-map.md`. `AG
   - 2027 Mastering Your Dental Transition dates include San Francisco on July 30, 2027 and Sacramento on October 15, 2027; city/state only, calendar only, no news posts. Exception: Dr. Njo's December 22, 2026 "PTI 2027 Seminar Series — Mastering Your Dental Transition (End-of-Year Savings)" post (/blog/pti-2027-seminar-series) names these dates at his request and is linked from the seminar card in Upcoming events
   - Beyond the Chair is a workshop and retains The Phillips Group venue/address; seminars and workshops both emit EducationEvent. Dinners and the Leadership Retreat are outside the MYDT city-only rule
   - Every Event Place has a city-only PostalAddress parsed from the final city/state pair, never a street/suite; invalid locations throw rather than omitting the address
+  - Every Event organizer that is emitted must include `name` and `url`. PTI-hosted programs use `https://practicetransitionsinstitute.com/`; named conference/webinar hosts supply their canonical URL on `conferenceHost` / `onlineHost`. Unconfirmed dinners omit organizer.
 - `src/lib/profile-tabs.ts`
   - Keeps profile tabs, `?tab=news`, news hashes, browser history, and campaign parameters synchronized
 - `src/components/book-launch-feature.tsx`
