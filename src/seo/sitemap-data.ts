@@ -14,9 +14,9 @@ function parseLastModified(value?: string): Date | undefined {
 export function buildSitemapEntries(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = INDEXABLE_STATIC_SITE_PATHS.map((path) => ({
     url: buildCanonicalUrl(path),
-    ...(["/", "/michael-njo-dds"].includes(path)
-      ? { lastModified: new Date("2026-12-29T00:00:00Z") }
-      : ["/testimonials", "/books"].includes(path)
+    ...(["/", "/michael-njo-dds", "/books"].includes(path)
+      ? { lastModified: new Date("2026-12-31T00:00:00Z") }
+      : path === "/testimonials"
         ? { lastModified: new Date("2026-12-22T00:00:00Z") }
         : path === "/resources"
           ? { lastModified: new Date("2026-11-30T00:00:00Z") }

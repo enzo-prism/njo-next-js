@@ -230,6 +230,9 @@ it retains The Phillips Group venue/address and its visible workshop badge. Semi
 `EducationEvent`. Dinners and the Leadership Retreat may also name venues. Every Event `Place` includes a
 city-only `PostalAddress` derived from the final city/state pair in its location, never a street or suite;
 the builder throws if that pair cannot be parsed. Place names retain their published location wording.
+Every emitted Event `organizer` is an Organization with `name` and `url`. PTI-hosted programs use
+`https://practicetransitionsinstitute.com/`; named conference/webinar hosts supply their own canonical URL
+in `events.ts`. Unconfirmed dinners still omit `organizer`.
 News-tab copy in `src/components/pages/michael-njo-dds.tsx` and recaps in `src/data/community-posts.ts` must not advertise
 completed dinners as upcoming.
 `src/lib/profile-tabs.ts` keeps `?tab=news`, direct news-section hashes, browser history, and unrelated campaign query
@@ -490,7 +493,7 @@ Future changes should preserve the single-mount model. Do not add a second measu
 - `check:route-head-snapshots`
   - validates important route titles, descriptions, canonical URLs, and OG types
 - `check:schema`
-  - validates JSON-LD exists on expected routes and blocks forbidden review/rating types; checks every event Place has an exact city/state/country PostalAddress without streetAddress, including Anaheim for Beyond the Chair and Sacramento for Frank Fat's, and preserves workshop EducationEvent typing
+  - validates JSON-LD exists on expected routes and blocks forbidden review/rating types; checks every event Place has an exact city/state/country PostalAddress without streetAddress, including Anaheim for Beyond the Chair and Sacramento for Frank Fat's, preserves workshop EducationEvent typing, and requires every emitted Event organizer to include `name` and `url`
 - `check:sitemap`
   - validates indexable sitemap coverage and ensures campaign, testimonial-detail, and `/contact/success` URLs are excluded
 - `check:seo-http`

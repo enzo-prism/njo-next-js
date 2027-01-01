@@ -29,11 +29,16 @@ export type EventOccurrence = {
   registrationPhoneDisplay?: string;
 };
 
+export type EventHostOrganization = {
+  name: string;
+  url: string;
+};
+
 export type EventProgram = {
   slug: string;
   category: "seminar" | "workshop" | "conference" | "dinner" | "webinar";
-  onlineHost?: { name: string; url: string };
-  conferenceHost?: { name: string; url?: string };
+  onlineHost?: EventHostOrganization;
+  conferenceHost?: EventHostOrganization;
   venueAddress?: { addressLocality: string; addressRegion: string; addressCountry: string };
   relatedLinks?: { label: string; href: string }[];
   archiveLabel?: "Completed";
@@ -461,6 +466,7 @@ export const eventPrograms: EventProgram[] = [
     title: "GARGLE: The Growth Summit",
     conferenceHost: {
       name: "Gargle",
+      url: "https://gargle.com/",
     },
     venueAddress: {
       addressLocality: "Cancún",

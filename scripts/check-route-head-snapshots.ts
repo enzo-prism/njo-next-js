@@ -47,6 +47,12 @@ const cases = [
     ogType: "website",
   },
   {
+    path: "/blog/mouthpiece-life-cycles-article",
+    title: "Mouthpiece Life Cycles Article — The Life Cycles of a Dentist: Are You Preparing for What Comes Next? | Michael Njo, DDS",
+    descriptionIncludes: "Fall 2026 issue of Mouthpiece",
+    ogType: "article",
+  },
+  {
     path: "/blog/howard-farran-dentaltown-review",
     title: "Howard Farran Dentaltown Review | Michael Njo, DDS",
     descriptionIncludes: "Howard Farran",
