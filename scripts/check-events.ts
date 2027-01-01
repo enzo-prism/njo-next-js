@@ -14,6 +14,7 @@ import {
   getCommunityPostArchiveLinks,
   getCommunityPostLinks,
   getCommunityPostUpdatedAt,
+  getFeaturedHolidayGreeting,
 } from "@/data/community-posts";
 import {
   eventPrograms,
@@ -556,7 +557,31 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 46, "Community inventory through December 31 Mouthpiece article");
+assert.equal(communityPosts.length, 47, "Community inventory through January 1 New Year greeting");
+{
+  const post = communityPosts.find((item) => item.slug === "happy-new-year-2027");
+  assert.ok(post?.showNewsSummary && post.image);
+  assert.equal(post.title, "Happy New Year 2027");
+  assert.equal(post.category, "Holidays and Personal");
+  assert.equal(post.publishedAt, "2027-01-01");
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.equal(post.image.src, "/media/happy-new-year-2027.jpg");
+  assert.equal(post.image.width, 1254);
+  assert.equal(post.image.height, 1254);
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  assert.ok(post.body.includes("As I have shared with so many of you over the years, “Retire as you go.” Don't wait until retirement to enjoy the life you are working so hard to build."));
+  assert.deepEqual(getCommunityPostLinks(post).map((link) => link.href), [
+    "https://www.facebook.com/permalink.php?story_fbid=pfbid02cNeLRpcMj2knmpBsgZTq4E8ED74GQ7rckcR7Dkvy7QnA1g9p1k56ykygv4NLFGbsl&id=61585387898445",
+    "https://www.instagram.com/njodentalstrategies/p/DhqoWHnhRcw/",
+    "https://www.linkedin.com/feed/update/urn:li:activity:7544803077573488641/",
+  ]);
+  assert.equal(getFeaturedHolidayGreeting(new Date("2027-01-01T07:59:59Z")), undefined);
+  assert.equal(getFeaturedHolidayGreeting(new Date("2027-01-01T08:00:00Z"))?.slug, post.slug);
+  assert.equal(getFeaturedHolidayGreeting(new Date("2027-01-08T07:59:59Z"))?.slug, post.slug);
+  assert.equal(getFeaturedHolidayGreeting(new Date("2027-01-08T08:00:00Z")), undefined);
+  assert.equal(getFeaturedHolidayGreeting(new Date("2026-12-25T08:00:00Z"))?.slug, "merry-christmas-2026");
+  assert.ok(!eventPrograms.some((item) => item.slug === post.slug));
+}
 {
   const post = communityPosts.find((item) => item.slug === "mouthpiece-life-cycles-article");
   assert.ok(post?.showNewsSummary && post.image && post.images);

@@ -13,8 +13,8 @@ for (const path of INDEXABLE_STATIC_SITE_PATHS) {
   assert.ok(urls.has(buildCanonicalUrl(path)), `Missing static sitemap URL: ${path}`);
 }
 
-// The Christmas greeting appeared on the homepage and in the profile's News tab.
-const greeting = communityPosts.find((post) => post.slug === "merry-christmas-2026");
+// The latest holiday greeting appears on the homepage and in the profile's News tab.
+const greeting = communityPosts.find((post) => post.slug === "happy-new-year-2027");
 assert.ok(greeting);
 for (const path of ["/", "/michael-njo-dds"]) {
   const entry = entries.find((item) => item.url === buildCanonicalUrl(path));

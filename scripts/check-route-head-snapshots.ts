@@ -47,6 +47,12 @@ const cases = [
     ogType: "website",
   },
   {
+    path: "/blog/happy-new-year-2027",
+    title: "Happy New Year 2027 | Michael Njo, DDS",
+    descriptionIncludes: "A New Year greeting from Dr. Michael Njo",
+    ogType: "article",
+  },
+  {
     path: "/blog/mouthpiece-life-cycles-article",
     title: "Mouthpiece Life Cycles Article — The Life Cycles of a Dentist: Are You Preparing for What Comes Next? | Michael Njo, DDS",
     descriptionIncludes: "Fall 2026 issue of Mouthpiece",
