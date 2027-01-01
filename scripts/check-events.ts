@@ -548,7 +548,37 @@ assert.equal(
   false,
   "Community posts must not carry a bodyMeasure opt-in",
 );
-assert.equal(communityPosts.length, 45, "Community inventory through December 29 Festival invitation");
+assert.equal(communityPosts.length, 46, "Community inventory through December 31 Mouthpiece article");
+{
+  const post = communityPosts.find((item) => item.slug === "mouthpiece-life-cycles-article");
+  assert.ok(post?.showNewsSummary && post.image && post.images);
+  assert.equal(post.title, "Mouthpiece Life Cycles Article — The Life Cycles of a Dentist: Are You Preparing for What Comes Next?");
+  assert.equal(post.category, "Writing");
+  assert.equal(post.publishedAt, "2026-12-31");
+  assert.equal(post.imageLayout, "stacked-hero");
+  assert.equal(post.image.src, "/media/mouthpiece-life-cycles-article.webp");
+  assert.deepEqual(post.images.map((image) => image.src), [
+    "/media/mouthpiece-life-cycles-article.webp",
+    "/media/mouthpiece-life-cycles-article-square-instagram.webp",
+  ]);
+  assert.equal(resolveProfileTab("", "#" + post.slug), "news");
+  assert.ok(existsSync(path.join(process.cwd(), "public", post.image.src)));
+  assert.ok(existsSync(path.join(process.cwd(), "public/media/mouthpiece-life-cycles-article-square-instagram.webp")));
+  assert.deepEqual(post.body, [
+    'My article, "The Life Cycles of a Dentist: Are You Preparing for What Comes Next?", is in the Fall 2026 issue of Mouthpiece from The Peninsula Dental Society.',
+    "A dental career isn't one straight line. It moves through eight life cycles: Formation, Launch, the Ownership Decision, Growth, Peak Performance, Conversion, Exit, and Renewal. Each stage should prepare you for the one that follows.",
+    "A transition isn't one transaction at the end of a career. It's the result of hundreds, if not thousands, of decisions made along the way. The question isn't whether your career looks traditional. It's whether today's decisions are building the life, and the options, you'll want tomorrow.",
+    "As we head into a new year, give your career an annual checkup. What comes next for you?",
+  ]);
+  for (const href of [
+    "https://www.facebook.com/photo/?fbid=122161668717179596",
+    "https://www.instagram.com/p/DhoDy31uNC5/",
+    "https://www.linkedin.com/feed/update/urn:li:activity:7544441110463631360/",
+  ]) {
+    assert.ok(getCommunityPostLinks(post).some((link) => link.href === href), href);
+  }
+  assert.ok(!eventPrograms.some((item) => item.slug === post.slug), "December 31 Mouthpiece article is news only and must not become an event listing");
+}
 {
   const post = communityPosts.find((item) => item.slug === "dental-entrepreneur-fest-2027-kickoff");
   assert.ok(post?.showNewsSummary && post.image);
@@ -806,6 +836,11 @@ assert.ok(
     booksSource.includes("Howard Farran Dentaltown Review"),
   "Books page must include a Press & Reviews mention that links to the Farran post",
 );
+assert.ok(
+  booksSource.includes('href="/blog/mouthpiece-life-cycles-article"') &&
+    booksSource.includes("The Life Cycles of a Dentist: Are You Preparing for What Comes Next?"),
+  "Books page Selected writing must link the Mouthpiece life-cycles article",
+);
 assert.equal(
   booksSource.includes("/blog/dr-howard-farran-reviews-second-edition"),
   false,
@@ -832,9 +867,32 @@ assert.equal(
 );
 assert.deepEqual(
   communityPosts.filter((post) => post.imageLayout === "stacked-hero").map((post) => post.slug),
-  ["dental-practice-transitions-handbook-second-edition-bestseller", "dental-lifestyles-40-over-40-2026"],
-  "The bestseller and 40 Over 40 posts use the stacked hero layout",
+  [
+    "mouthpiece-life-cycles-article",
+    "dental-practice-transitions-handbook-second-edition-bestseller",
+    "dental-lifestyles-40-over-40-2026",
+  ],
+  "The Mouthpiece article, bestseller, and 40 Over 40 posts use the stacked hero layout",
 );
+{
+  const html = renderCommunityPost("mouthpiece-life-cycles-article");
+  assert.ok(
+    html.includes("mouthpiece-life-cycles-article.webp") &&
+      html.includes("mouthpiece-life-cycles-article-square-instagram.webp"),
+    "Mouthpiece detail page must show the magazine page and the Instagram graphic",
+  );
+  assert.ok(
+    html.includes('href="https://www.facebook.com/photo/?fbid=122161668717179596"') &&
+      html.includes('href="https://www.instagram.com/p/DhoDy31uNC5/"') &&
+      html.includes('href="https://www.linkedin.com/feed/update/urn:li:activity:7544441110463631360/"'),
+    "Mouthpiece detail page must link the December 31 Facebook, Instagram, and LinkedIn posts",
+  );
+  assert.equal(
+    countBodyMeasure(html),
+    7,
+    "Rendered Mouthpiece body must put 54ch on all four paragraphs and three labeled links",
+  );
+}
 const bestsellerPost = communityPosts.find((post) => post.slug === "dental-practice-transitions-handbook-second-edition-bestseller");
 assert.deepEqual(bestsellerPost?.images?.map((image) => image.src), [
   "/media/handbook-bestseller-circled-close-up.jpg",
