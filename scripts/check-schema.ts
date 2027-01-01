@@ -208,6 +208,21 @@ assert.ok(!JSON.stringify(augustEventNodes).includes("2026-04-10"), "Past April 
 assert.ok(!JSON.stringify(augustEventNodes).includes("2026-07-17"), "Past July event must not remain in schema");
 assert.ok(!JSON.stringify(augustEventNodes).includes("leadership-retreat"), "Past retreat must not remain in schema");
 
+const mouthpiecePath = buildCommunityPostPath("mouthpiece-life-cycles-article");
+const mouthpieceSchema = buildPageStructuredData(mouthpiecePath);
+assert.ok(mouthpieceSchema, "Expected structured data for the Mouthpiece life-cycles community post");
+const mouthpieceGraph = mouthpieceSchema["@graph"] as Array<Record<string, unknown>>;
+const mouthpieceArticle = mouthpieceGraph.find((node) => node["@type"] === "BlogPosting");
+assert.equal(
+  mouthpieceArticle?.headline,
+  "Mouthpiece Life Cycles Article — The Life Cycles of a Dentist: Are You Preparing for What Comes Next?",
+);
+assert.equal(mouthpieceArticle?.datePublished, "2026-12-31");
+assert.equal(mouthpieceArticle?.articleSection, "Writing");
+assert.ok(!JSON.stringify(mouthpieceSchema).includes("sold-out"), "Do not claim sold-out for a writing news post");
+assert.ok(!JSON.stringify(mouthpieceSchema).includes("Registration"), "Do not add registration claims for a writing news post");
+assert.ok(!JSON.stringify(mouthpieceSchema).includes("Eventbrite"), "Do not invent Eventbrite language for a writing news post");
+
 const farranReviewPath = buildCommunityPostPath("howard-farran-dentaltown-review");
 const farranReviewSchema = buildPageStructuredData(farranReviewPath);
 assert.ok(farranReviewSchema, "Expected structured data for the Howard Farran Dentaltown Review community post");

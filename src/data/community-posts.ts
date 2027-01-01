@@ -69,6 +69,59 @@ const nextLevelCeoPressReleaseLink = {
 
 export const communityPosts: CommunityPost[] = [
   {
+    slug: "mouthpiece-life-cycles-article",
+    showNewsSummary: true,
+    title: "Mouthpiece Life Cycles Article — The Life Cycles of a Dentist: Are You Preparing for What Comes Next?",
+    description:
+      'My article, "The Life Cycles of a Dentist: Are You Preparing for What Comes Next?", is in the Fall 2026 issue of Mouthpiece from The Peninsula Dental Society.',
+    category: "Writing",
+    publishedAt: "2026-12-31",
+    imageLayout: "stacked-hero",
+    image: {
+      src: "/media/mouthpiece-life-cycles-article.webp",
+      width: 1700,
+      height: 2200,
+      alt: "Page 41 of Mouthpiece, Fall 2026: Dr. Michael Njo’s article “The Life Cycles of a Dentist: Are You Preparing for What Comes Next?”",
+      caption: "The Life Cycles of a Dentist, Mouthpiece, Fall 2026, page 41.",
+    },
+    images: [
+      {
+        src: "/media/mouthpiece-life-cycles-article.webp",
+        width: 1700,
+        height: 2200,
+        alt: "Page 41 of Mouthpiece, Fall 2026: Dr. Michael Njo’s article “The Life Cycles of a Dentist: Are You Preparing for What Comes Next?”",
+        caption: "The Life Cycles of a Dentist, Mouthpiece, Fall 2026, page 41.",
+      },
+      {
+        src: "/media/mouthpiece-life-cycles-article-square-instagram.webp",
+        width: 1080,
+        height: 1080,
+        alt: "Instagram graphic of Dr. Michael Njo’s Mouthpiece article, “The Life Cycles of a Dentist: Are You Preparing for What Comes Next?”",
+        caption: "Instagram graphic for the Mouthpiece life-cycles article.",
+      },
+    ],
+    links: [
+      {
+        href: "https://www.facebook.com/photo/?fbid=122161668717179596",
+        label: "Facebook",
+      },
+      {
+        href: "https://www.instagram.com/p/DhoDy31uNC5/",
+        label: "Instagram",
+      },
+      {
+        href: "https://www.linkedin.com/feed/update/urn:li:activity:7544441110463631360/",
+        label: "LinkedIn",
+      },
+    ],
+    body: [
+      'My article, "The Life Cycles of a Dentist: Are You Preparing for What Comes Next?", is in the Fall 2026 issue of Mouthpiece from The Peninsula Dental Society.',
+      "A dental career isn't one straight line. It moves through eight life cycles: Formation, Launch, the Ownership Decision, Growth, Peak Performance, Conversion, Exit, and Renewal. Each stage should prepare you for the one that follows.",
+      "A transition isn't one transaction at the end of a career. It's the result of hundreds, if not thousands, of decisions made along the way. The question isn't whether your career looks traditional. It's whether today's decisions are building the life, and the options, you'll want tomorrow.",
+      "As we head into a new year, give your career an annual checkup. What comes next for you?",
+    ],
+  },
+  {
     slug: "dental-entrepreneur-fest-2027-kickoff",
     showNewsSummary: true,
     title: "Dental Entrepreneur Fest 2027 — Kick Off 2027 in Orlando",

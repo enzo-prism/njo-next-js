@@ -388,6 +388,10 @@ export default function BooksPage() {
           <h3 className="text-xl font-semibold">Selected writing by Dr. Njo</h3>
           <ul className="list-disc space-y-2 pl-5">
             <li>
+              <Link href="/blog/mouthpiece-life-cycles-article" className="underline underline-offset-4">The Life Cycles of a Dentist: Are You Preparing for What Comes Next?</Link>
+              {" "}— Dr. Njo’s article in the Fall 2026 issue of <i>Mouthpiece</i> from The Peninsula Dental Society.
+            </li>
+            <li>
               <a className="underline underline-offset-4" href="https://pub.marq.com/45c508b4-9a64-4c06-bf91-e566626a23df/document.pdf#page=28">Goals</a>
               {" "}— Dr. Njo on setting personal and professional goals in the Winter 2025 issue of <i>The Mouthpiece</i>, pages 28–29 (PDF).
             </li>
